@@ -1,0 +1,48 @@
+{
+ "cap": 0.09533333333333334,
+ "no_answer": 0.09533333333333334,
+ "N=1": {
+  "objective": 0.45329903651746917,
+  "splits": {
+   "seen": 0.47250000000000003,
+   "harder": 0.392,
+   "unseen": 0.49
+  },
+  "families": {
+   "seen/arith": 0.74,
+   "seen/blood": 0.4,
+   "seen/calendar": 0.5,
+   "seen/coding": 0.36,
+   "seen/direction": 0.32,
+   "seen/scheduling": 0.36,
+   "seen/seating": 0.44,
+   "seen/series": 0.66,
+   "harder/ages": 0.88,
+   "harder/arith": 0.8,
+   "harder/blood": 0.2,
+   "harder/calendar": 0.28,
+   "harder/coding": 0.16,
+   "harder/counting": 1.0,
+   "harder/direction": 0.4,
+   "harder/inequality": 0.48,
+   "harder/letters": 0.12,
+   "harder/machine": 0.32,
+   "harder/mixture": 0.56,
+   "harder/ranking": 0.52,
+   "harder/scheduling": 0.04,
+   "harder/seating": 0.2,
+   "harder/series": 0.28,
+   "harder/syllogism": 0.76,
+   "harder/symbols": 0.2,
+   "harder/truth": 0.36,
+   "harder/venn": 0.28,
+   "harder/work": 0.0,
+   "unseen/alibi": 0.54,
+   "unseen/balance": 0.9,
+   "unseen/dice": 0.27,
+   "unseen/gridpaths": 0.37,
+   "unseen/jugs": 0.09,
+   "unseen/paintedcube": 0.77
+  }
+ }
+}
