@@ -1,0 +1,20 @@
+# local files that do not belong in the repository
+/data/
+/submission/
+/starter_kit/
+/for_unstop/
+/iithack*
+/results*
+/PLANS_EXPLAINED.md
+/evaluate.py
+/validate.py
+/train_sft.py
+/quickstart.ipynb
+/*.pdf
+weights/
+out/
+*.safetensors
+*_upload.zip
+*.zip
+__pycache__/
+.env

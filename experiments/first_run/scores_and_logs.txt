@@ -1,0 +1,92 @@
+##### /kaggle/working/sweep/b1 scale 0.0
+1500 puzzles, 1 sample(s), mean 414 tokens, hit 1024 cap 9.5%, no ANSWER line 9.6%
+N=1: score 0.3782  splits {'seen': 0.45, 'harder': 0.314, 'unseen': 0.3817}
+   {'seen/arith': 0.78, 'seen/blood': 0.3, 'seen/calendar': 0.54, 'seen/coding': 0.26, 'seen/direction': 0.2, 'seen/scheduling': 0.48, 'seen/seating': 0.4, 'seen/series': 0.64, 'harder/ages': 0.96, 'harder/arith': 0.76, 'harder/blood': 0.2, 'harder/calendar': 0.2, 'harder/coding': 0.16, 'harder/counting': 0.16, 'harder/direction': 0.08, 'harder/inequality': 0.36, 'harder/letters': 0.2, 'harder/machine': 0.24, 'harder/mixture': 0.56, 'harder/ranking': 0.4, 'harder/scheduling': 0.08, 'harder/seating': 0.52, 'harder/series': 0.32, 'harder/syllogism': 0.6, 'harder/symbols': 0.0, 'harder/truth': 0.32, 'harder/venn': 0.16, 'harder/work': 0.0, 'unseen/alibi': 0.5, 'unseen/balance': 0.66, 'unseen/dice': 0.17, 'unseen/gridpaths': 0.26, 'unseen/jugs': 0.06, 'unseen/paintedcube': 0.64}
+Loading weights: 100%|██████████| 311/311 [00:02<00:00, 125.63it/s]
+--
+##### /kaggle/working/sweep/b1 scale 1.0
+1500 puzzles, 1 sample(s), mean 370 tokens, hit 1024 cap 6.6%, no ANSWER line 6.9%
+N=1: score 0.3838  splits {'seen': 0.38, 'harder': 0.328, 'unseen': 0.435}
+   {'seen/arith': 0.74, 'seen/blood': 0.3, 'seen/calendar': 0.38, 'seen/coding': 0.24, 'seen/direction': 0.18, 'seen/scheduling': 0.28, 'seen/seating': 0.28, 'seen/series': 0.64, 'harder/ages': 0.88, 'harder/arith': 0.68, 'harder/blood': 0.12, 'harder/calendar': 0.32, 'harder/coding': 0.12, 'harder/counting': 0.08, 'harder/direction': 0.2, 'harder/inequality': 0.52, 'harder/letters': 0.16, 'harder/machine': 0.24, 'harder/mixture': 0.68, 'harder/ranking': 0.32, 'harder/scheduling': 0.08, 'harder/seating': 0.28, 'harder/series': 0.24, 'harder/syllogism': 0.72, 'harder/symbols': 0.0, 'harder/truth': 0.56, 'harder/venn': 0.32, 'harder/work': 0.04, 'unseen/alibi': 0.52, 'unseen/balance': 0.79, 'unseen/dice': 0.27, 'unseen/gridpaths': 0.3, 'unseen/jugs': 0.05, 'unseen/paintedcube': 0.68}
+Loading weights: 100%|██████████| 311/311 [00:02<00:00, 121.48it/s]
+--
+##### /kaggle/working/sweep/b1 scale 0.5
+1500 puzzles, 1 sample(s), mean 400 tokens, hit 1024 cap 9.2%, no ANSWER line 9.6%
+N=1: score 0.3873  splits {'seen': 0.4225, 'harder': 0.344, 'unseen': 0.3967}
+   {'seen/arith': 0.76, 'seen/blood': 0.26, 'seen/calendar': 0.5, 'seen/coding': 0.36, 'seen/direction': 0.18, 'seen/scheduling': 0.32, 'seen/seating': 0.34, 'seen/series': 0.66, 'harder/ages': 0.96, 'harder/arith': 0.72, 'harder/blood': 0.24, 'harder/calendar': 0.2, 'harder/coding': 0.04, 'harder/counting': 0.16, 'harder/direction': 0.28, 'harder/inequality': 0.52, 'harder/letters': 0.28, 'harder/machine': 0.16, 'harder/mixture': 0.6, 'harder/ranking': 0.44, 'harder/scheduling': 0.16, 'harder/seating': 0.36, 'harder/series': 0.28, 'harder/syllogism': 0.64, 'harder/symbols': 0.04, 'harder/truth': 0.6, 'harder/venn': 0.16, 'harder/work': 0.04, 'unseen/alibi': 0.5, 'unseen/balance': 0.73, 'unseen/dice': 0.18, 'unseen/gridpaths': 0.21, 'unseen/jugs': 0.09, 'unseen/paintedcube': 0.67}
+Loading weights: 100%|██████████| 311/311 [00:02<00:00, 128.78it/s]
+--
+##### /kaggle/working/sweep/b1 scale 0.75
+1500 puzzles, 1 sample(s), mean 374 tokens, hit 1024 cap 5.9%, no ANSWER line 6.7%
+N=1: score 0.3965  splits {'seen': 0.4275, 'harder': 0.33, 'unseen': 0.43}
+   {'seen/arith': 0.76, 'seen/blood': 0.32, 'seen/calendar': 0.44, 'seen/coding': 0.2, 'seen/direction': 0.22, 'seen/scheduling': 0.36, 'seen/seating': 0.42, 'seen/series': 0.7, 'harder/ages': 0.96, 'harder/arith': 0.76, 'harder/blood': 0.32, 'harder/calendar': 0.36, 'harder/coding': 0.12, 'harder/counting': 0.04, 'harder/direction': 0.24, 'harder/inequality': 0.4, 'harder/letters': 0.24, 'harder/machine': 0.24, 'harder/mixture': 0.56, 'harder/ranking': 0.4, 'harder/scheduling': 0.12, 'harder/seating': 0.32, 'harder/series': 0.2, 'harder/syllogism': 0.68, 'harder/symbols': 0.0, 'harder/truth': 0.44, 'harder/venn': 0.2, 'harder/work': 0.0, 'unseen/alibi': 0.53, 'unseen/balance': 0.8, 'unseen/dice': 0.24, 'unseen/gridpaths': 0.27, 'unseen/jugs': 0.06, 'unseen/paintedcube': 0.68}
+Loading weights: 100%|██████████| 311/311 [00:02<00:00, 141.61it/s]
+--
+##### /kaggle/working/sweep/b1 scale 0.25
+1500 puzzles, 1 sample(s), mean 406 tokens, hit 1024 cap 8.7%, no ANSWER line 9.1%
+N=1: score 0.3964  splits {'seen': 0.47, 'harder': 0.308, 'unseen': 0.4217}
+   {'seen/arith': 0.78, 'seen/blood': 0.3, 'seen/calendar': 0.54, 'seen/coding': 0.34, 'seen/direction': 0.28, 'seen/scheduling': 0.46, 'seen/seating': 0.36, 'seen/series': 0.7, 'harder/ages': 0.88, 'harder/arith': 0.6, 'harder/blood': 0.28, 'harder/calendar': 0.2, 'harder/coding': 0.04, 'harder/counting': 0.12, 'harder/direction': 0.24, 'harder/inequality': 0.36, 'harder/letters': 0.2, 'harder/machine': 0.24, 'harder/mixture': 0.64, 'harder/ranking': 0.4, 'harder/scheduling': 0.08, 'harder/seating': 0.28, 'harder/series': 0.24, 'harder/syllogism': 0.72, 'harder/symbols': 0.0, 'harder/truth': 0.4, 'harder/venn': 0.2, 'harder/work': 0.04, 'unseen/alibi': 0.5, 'unseen/balance': 0.78, 'unseen/dice': 0.27, 'unseen/gridpaths': 0.26, 'unseen/jugs': 0.05, 'unseen/paintedcube': 0.67}
+--
+##### /kaggle/working/sweep/kit_only scale 1.0
+1500 puzzles, 1 sample(s), mean 161 tokens, hit 1024 cap 2.9%, no ANSWER line 3.0%
+N=1: score 0.2753  splits {'seen': 0.6175, 'harder': 0.188, 'unseen': 0.2}
+   {'seen/arith': 0.82, 'seen/blood': 0.76, 'seen/calendar': 0.58, 'seen/coding': 0.48, 'seen/direction': 0.66, 'seen/scheduling': 0.42, 'seen/seating': 0.28, 'seen/series': 0.94, 'harder/ages': 0.0, 'harder/arith': 0.28, 'harder/blood': 0.36, 'harder/calendar': 0.16, 'harder/coding': 0.16, 'harder/counting': 0.4, 'harder/direction': 0.48, 'harder/inequality': 0.32, 'harder/letters': 0.08, 'harder/machine': 0.2, 'harder/mixture': 0.2, 'harder/ranking': 0.24, 'harder/scheduling': 0.2, 'harder/seating': 0.04, 'harder/series': 0.16, 'harder/syllogism': 0.24, 'harder/symbols': 0.0, 'harder/truth': 0.24, 'harder/venn': 0.0, 'harder/work': 0.0, 'unseen/alibi': 0.29, 'unseen/balance': 0.24, 'unseen/dice': 0.14, 'unseen/gridpaths': 0.01, 'unseen/jugs': 0.1, 'unseen/paintedcube': 0.42}
+6000 examples, 0 too long, mean 224 tokens
+--
+##### /kaggle/working/sweep/b1_nomask scale 1.0
+1500 puzzles, 1 sample(s), mean 205 tokens, hit 1024 cap 7.4%, no ANSWER line 7.5%
+N=1: score 0.2377  splits {'seen': 0.33, 'harder': 0.202, 'unseen': 0.21}
+   {'seen/arith': 0.56, 'seen/blood': 0.22, 'seen/calendar': 0.34, 'seen/coding': 0.12, 'seen/direction': 0.34, 'seen/scheduling': 0.18, 'seen/seating': 0.26, 'seen/series': 0.62, 'harder/ages': 0.0, 'harder/arith': 0.2, 'harder/blood': 0.2, 'harder/calendar': 0.16, 'harder/coding': 0.08, 'harder/counting': 0.6, 'harder/direction': 0.12, 'harder/inequality': 0.68, 'harder/letters': 0.24, 'harder/machine': 0.36, 'harder/mixture': 0.08, 'harder/ranking': 0.28, 'harder/scheduling': 0.0, 'harder/seating': 0.2, 'harder/series': 0.04, 'harder/syllogism': 0.52, 'harder/symbols': 0.2, 'harder/truth': 0.08, 'harder/venn': 0.0, 'harder/work': 0.0, 'unseen/alibi': 0.31, 'unseen/balance': 0.38, 'unseen/dice': 0.17, 'unseen/gridpaths': 0.05, 'unseen/jugs': 0.09, 'unseen/paintedcube': 0.26}
+Loading weights: 100%|██████████| 311/311 [00:02<00:00, 128.66it/s]
+--
+##### /kaggle/working/sweep/b1_nomask scale 0.5
+1500 puzzles, 1 sample(s), mean 243 tokens, hit 1024 cap 12.5%, no ANSWER line 12.7%
+N=1: score 0.2549  splits {'seen': 0.345, 'harder': 0.21, 'unseen': 0.235}
+   {'seen/arith': 0.7, 'seen/blood': 0.28, 'seen/calendar': 0.38, 'seen/coding': 0.18, 'seen/direction': 0.18, 'seen/scheduling': 0.22, 'seen/seating': 0.26, 'seen/series': 0.56, 'harder/ages': 0.16, 'harder/arith': 0.4, 'harder/blood': 0.12, 'harder/calendar': 0.2, 'harder/coding': 0.08, 'harder/counting': 0.76, 'harder/direction': 0.2, 'harder/inequality': 0.44, 'harder/letters': 0.04, 'harder/machine': 0.2, 'harder/mixture': 0.0, 'harder/ranking': 0.24, 'harder/scheduling': 0.12, 'harder/seating': 0.24, 'harder/series': 0.08, 'harder/syllogism': 0.4, 'harder/symbols': 0.0, 'harder/truth': 0.48, 'harder/venn': 0.04, 'harder/work': 0.0, 'unseen/alibi': 0.31, 'unseen/balance': 0.49, 'unseen/dice': 0.17, 'unseen/gridpaths': 0.05, 'unseen/jugs': 0.05, 'unseen/paintedcube': 0.34}
+6000 examples, 0 too long, mean 224 tokens
+masked 145650/511577 solution tokens (28.5%) in 326s
+6000 examples, 0 too long, mean 291 tokens
+6000 examples, 0 too long, mean 224 tokens
+{
+ "gpus": [
+  "Tesla T4"
+ ],
+ "wall_seconds": 2230,
+ "gpu_hours": 0.62,
+ "examples": 6000,
+ "too_long": 0,
+ "masked_token_share": 0.2847078738879973,
+ "global_steps": 375,
+ "train_loss": 0.010848046233256657,
+ "weight_sha256": {
+  "adapter/adapter_model.safetensors": "9253ce637be78b3d4a7196205c4a25bf460e36d1c496db03dd0316ca6158fe03"
+ }
+}{
+ "gpus": [
+  "Tesla T4"
+ ],
+ "wall_seconds": 2144,
+ "gpu_hours": 0.595,
+ "examples": 6000,
+ "too_long": 0,
+ "masked_token_share": 0.0,
+ "global_steps": 375,
+ "train_loss": 0.4912492551803589,
+ "weight_sha256": {
+  "adapter/adapter_model.safetensors": "3fb137dfa363cb71cfbb199e098ec7230c9d6350b4531e2774ef42c72f8e198f"
+ }
+}{
+ "gpus": [
+  "Tesla T4"
+ ],
+ "wall_seconds": 2689,
+ "gpu_hours": 0.747,
+ "examples": 6000,
+ "too_long": 0,
+ "masked_token_share": 0.0,
+ "global_steps": 375,
+ "train_loss": 0.14802897346019744,
+ "weight_sha256": {
+  "adapter/adapter_model.safetensors": "1a69148c9755d3cf32beb246b33ade760b0bda2f79664745e827b6672653c085"
+ }
+}total 2.26 h

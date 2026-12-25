@@ -57,6 +57,11 @@ Plain-language record of each major choice: what we chose, what else was possibl
 - **Evidence:** 594,000 random strange answers without a crash. For single answers the result was always the same as the official scorer's.
 - **Remaining risk:** the Plan 3 run started before the fix. If it stops because of this, all finished rounds are saved and can still be scored.
 
+## 10. Rehearse before the final choice, but open the final test only once
+- **Chosen:** Plan 3 gets a full timed rehearsal as soon as it is finished, so a valid submission exists early. The final test set (`lockbox`) stays closed until the winner is known.
+- **Why:** waiting for both plans would leave only one chance for the two-hour rehearsal before the deadline.
+- **Evidence:** Kaggle charged about 2 h 41 min for about 2 h 45 min of T4 x2 sessions, so two GPUs are not counted double, and there are enough hours for a second rehearsal.
+
 ## Results
 | Date | Model | Test set | Objective | Notes |
 |---|---|---|---|---|
