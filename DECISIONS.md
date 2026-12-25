@@ -33,6 +33,7 @@ Plain-language record of each major choice: what we chose, what else was possibl
 - **Evidence:** tokenizer files of both models are identical (checked). Published MMLU-Pro without thinking: 69.6 for the tutor, 40.2 for the small model. On our 400 check puzzles: 0.780 for the tutor, 0.566 for the small model, so the run went ahead.
 
 ## 5b. Rule for choosing between Plan 2 and Plan 3 (fixed on 25 Dec, 16:35, before any result was known)
+- *The tie-breakers below were replaced later the same day, see section 15.*
 - The version with the highest objective on `tune` is submitted.
 - If two versions are less than 2 points apart, the difference is within the statistical error. Then we take the one that is safer on the judges' machine: a Qwen3-1.7B version before a newer model type, because it loads faster in vLLM. If that is equal too, the one with fewer tokens per puzzle, which is the official tie-breaker.
 - If no trained version beats its untrained model by 2 points, we say so in the report and submit the best one anyway.
@@ -84,6 +85,22 @@ Plain-language record of each major choice: what we chose, what else was possibl
 - **Source:** the organisers' answer of 25 Dec. They also confirmed that the repository and the weights may become public right after the deadline.
 - **Effect:** the final test set stays closed until the last candidate is chosen. Repository and weights stay private until the deadline has passed.
 
+## 14. Plan 1 on the same puzzles (25 Dec, 20:50)
+- **One answer each:** Plan 1 scored 0.425, and 0.418 when the same model answered again in the voting run. Plan 3 has 0.426 and Plan 2 has 0.411. All three are less than 2 points apart, so by the rule in 5b this is a tie. The tie-breaker, fewer tokens, hardly separates Plan 2 (400) and Plan 1 (410).
+- **Five votes, as in the submitted program:** Plan 1 scored 0.495, the untrained model 0.457. The gain is 3.9 points (95% range +0.7 to +7.1). This confirms, on puzzles Ajay did not build, the gain he measured on his own test.
+- **Voting matters more than any training so far:** it adds about 7 points to both models. After 1, 2, 3, 4 and 5 votes Plan 1 has 0.418, 0.436, 0.466, 0.479 and 0.495.
+- **Time:** five votes on 2,000 puzzles would take Plan 1 about 92 minutes plus loading on a T4. Our `solve.py` would stop after four, because its time guard assumes that every pass is as long as the first. The fifth pass is much shorter. To be corrected in the final version.
+- **Loading:** Plan 1 needed 19 minutes to load in this run, because Kaggle reads attached files over the network. From the local disk the same model size loads in under 2 minutes.
+- **Still missing:** Plans 2 and 3 with voting (`experiments/compare_votes.ipynb`). There is no winner before that.
+
+## 15. New tie-breaker: the score with voting (25 Dec, 23:41)
+- **Rule in 5b, still valid:** the highest `tune` score with one answer wins if it leads by 2 points or more.
+- **New, if plans are within 2 points:** the higher `tune` score with voting wins. We count only the votes that fit in the time limit for 2,000 puzzles on a T4.
+- **If they are still within 2 points:** the faster plan wins, because it is safer on the judges' machine.
+- **Replaces:** the old tie-breakers in 5b (safer model type, then fewer tokens per puzzle).
+- **Why:** the judges run our program with voting, so this score measures what they measure. The old tie-breaker would have decided between Plans 1 and 2 on a difference of 10 tokens (410 against 400).
+- **What we knew when we changed it:** the change was proposed before any voting score on `tune` was known. It was approved after Plan 1's voting score (0.495) and the untrained model's (0.457) were in, and before those of Plans 2 and 3. The report shows both scores for every plan and says when the rule changed.
+
 ## Results
 | Date | Model | Test set | Objective | Notes |
 |---|---|---|---|---|
@@ -102,3 +119,6 @@ Plain-language record of each major choice: what we chose, what else was possibl
 | 25 Dec | Plan 2 "strong", strength 0.5 / 1 | tune, 960 | 0.404 / 0.411 | at strength 1: seen 0.383, harder 0.229, unseen 0.671; 10% cut off, 400 tokens |
 | 25 Dec | Plan 3 round 3, strength 0.5 | tune, 960 | 0.426 | seen 0.467, harder 0.188, unseen 0.735; 30% cut off, 636 tokens |
 | 25 Dec | Plan 3 round 1 / round 3, strength 1 | tune, 960 | 0.382 / 0.374 | 47% / 48% cut off, 739 tokens |
+| 25 Dec | Plan 1, one answer | tune, 960 | 0.425 | seen 0.450, harder 0.213, unseen 0.683; 12% cut off, 410 tokens |
+| 25 Dec | Plan 1, five votes | tune, 960 | 0.495 | seen 0.504, harder 0.275, unseen 0.760; 1,663 tokens |
+| 25 Dec | Qwen3-1.7B untrained, five votes | tune, 960 | 0.457 | seen 0.413, harder 0.258, unseen 0.756; 1,628 tokens |
