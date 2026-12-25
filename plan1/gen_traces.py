@@ -1,11 +1,11 @@
 """Collects verified model-written solutions: sample, check against the known answer, keep only clean short ones.
 Used first with the untrained Qwen3-1.7B, then with a larger teacher on puzzles the small model never solved.
 
-python selfgen.py --model <dir> --pool pool_r1.jsonl --kit <kit> --out kept.jsonl --shard 0/2 --minutes 100 [--prior kept_a.jsonl ...]
+python gen_traces.py --model <dir> --pool pool_r1.jsonl --kit <kit> --out kept.jsonl --shard 0/2 --minutes 100 [--prior kept_a.jsonl ...]
 """
 import argparse, json, os, random, re, sys, time
 from collections import Counter, defaultdict
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from solve import build_prompt, extract_answer, read_rows
 
 QUOTA = {"kit": 300, "own": 250, "gsm8k": 600}           # per family, both shards together: 6,000 in total

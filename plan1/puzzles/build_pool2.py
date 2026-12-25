@@ -3,7 +3,7 @@ Balanced blocks, so any prefix keeps the mix. Level 4 and the six held-out types
 import json, os, random, re
 from collections import Counter, defaultdict
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-KIT = os.path.join(ROOT, "small_brain_big_reasoning_starter_kit", "data")
+KIT = os.path.join(os.environ.get("KIT", os.path.join(ROOT, "..", "starter_kit")), "data")      # the organisers' starter kit
 load = lambda p: [json.loads(l) for l in open(p, encoding="utf-8")]
 BLOCKS, PER = 150, {"kit": 8, "own": 4}
 rng = random.Random(2028)

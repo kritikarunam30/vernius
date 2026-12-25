@@ -42,7 +42,7 @@ The seeds are fixed. The exact settings of the submitted run are in `logs/train_
 | `eval_models.py` | scores models with the official scorer |
 | `kaggle_env.py` | installation, pinned model versions, both-GPU job runner |
 | `puzzles/` | the code that made the extra puzzle types and the test sets |
-| `data/pool.jsonl` | 10,000 training puzzles: 4,000 from the kit, 5,000 from our own 8 types, 1,000 from GSM8K |
+| `data/pool.jsonl` | 10,000 training puzzles: 4,000 from the kit, 5,000 from our own 8 types, 1,000 from GSM8K. Use this saved file: building it again gives about 4% different puzzles |
 | `eval/tune.jsonl` | 960 puzzles for making decisions |
 | `eval/lockbox.jsonl` | 800 puzzles, opened once at the very end |
 | `eval/rehearsal_2000.jsonl` | 2,000 puzzles for timing |

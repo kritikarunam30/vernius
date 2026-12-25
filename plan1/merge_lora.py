@@ -1,5 +1,5 @@
 """Merge an adapter into the base at a chosen strength and save fp16 with tied weights.
-python merge.py --model <base> --adapter runs/a1/adapter --scale 0.5 --out weights/base"""
+python merge_lora.py --model <base> --adapter runs/a1/adapter --scale 0.5 --out weights/base"""
 import argparse, torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer

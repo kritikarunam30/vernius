@@ -1,0 +1,2 @@
+# keep data files byte for byte, so the recorded SHA-256 values stay valid on every system
+*.jsonl -text

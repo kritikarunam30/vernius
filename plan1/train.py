@@ -1,6 +1,6 @@
 """LoRA SFT on verified traces (rows need `question` and `solution`; loss on the solution only).
 
-python train_lora.py --model <base> --train data.jsonl --out runs/a1 [--mask-ppl 2.5] [--lr 5e-5] [--seed 0]
+python train.py --model <base> --train data.jsonl --out runs/a1 [--mask-ppl 2.5] [--lr 5e-5] [--seed 0]
 
 Based on the kit's train_sft.py. Differences: seeds are set BEFORE the LoRA is created (the kit's are not), alpha = rank,
 optional masking of tokens the base model finds surprising (Selective Token Masking), periodic checkpoints, data hash in the logs.

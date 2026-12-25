@@ -1,5 +1,5 @@
 """a2.jsonl: every verified model-written solution, without duplicates, shuffled.
-python build_a2.py --kept self0.jsonl self1.jsonl teacher0.jsonl ... --out a2.jsonl"""
+python build_data.py --kept self0.jsonl self1.jsonl teacher0.jsonl ... --out a2.jsonl"""
 import argparse, json, os, random
 from collections import Counter
 ap = argparse.ArgumentParser()

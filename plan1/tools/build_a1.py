@@ -1,9 +1,9 @@
 """a1.jsonl: verified model-written solutions only. m1.jsonl: the same, with each family topped up to its quota by code-written solutions.
-python build_a.py --pool pool_r1.jsonl --kept a.jsonl b.jsonl ... --out-dir data/"""
+python tools/build_a1.py --pool pool_r1.jsonl --kept a.jsonl b.jsonl ... --out-dir data/"""
 import argparse, json, os, random, sys
 from collections import Counter, defaultdict
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from selfgen import QUOTA, read_rows
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from gen_traces import QUOTA, read_rows
 ap = argparse.ArgumentParser()
 ap.add_argument("--pool", required=True); ap.add_argument("--kept", nargs="+", required=True); ap.add_argument("--out-dir", required=True)
 a = ap.parse_args()

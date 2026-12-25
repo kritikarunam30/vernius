@@ -13,14 +13,15 @@ Score = seen^0.3 × harder^0.3 × unseen^0.4, computed with the official scorer.
 
 ## The idea
 
-Training on ready-made solutions made the model better at practised puzzles (45% → 62%) and much worse at new types (38% → 20%). It copied the short style and stopped reasoning. So our model only trains on answers **it writes itself**.
+Training on ready-made solutions made the model better at practised puzzles (45% → 62%) and much worse at new types (38% → 20%). It copied the short style and stopped reasoning. So we train on solutions written by language models, mostly by **the small model itself**, and never on solutions written by code.
 
-We built two methods and submit the better one, by a rule fixed before the results ([DECISIONS.md](DECISIONS.md)):
+We built three methods and submit the best one. All are compared on the same 960 puzzles, by a rule fixed before any trained model was scored on them ([DECISIONS.md](DECISIONS.md)):
 
+- **[Plan 1](plan1/README.md), verified solutions:** the model trains on 8,574 checked solutions. It wrote 88% of them; Qwen3-8B wrote the rest, for puzzles the small model had missed.
 - **[Plan 2](plan2/README.md), own correct answers:** the model solves up to 10,000 puzzles and is fine-tuned on its own correct, short solutions.
 - **[Plan 3](plan3/README.md), word-by-word coaching:** a larger open model (Qwen3-4B) gives its probabilities for every token of the small model's answers, and the small model moves towards them. The larger model is used only in training.
 
-**Submitted: [FILL: Plan 2 or Plan 3, run, strength].** Details, ablations and error analysis are in the [report](report/).
+**Submitted: [FILL: Plan 1, 2 or 3, run, strength].** Details, ablations and error analysis are in the [report](report/).
 
 ## Run it
 
@@ -66,7 +67,7 @@ The puzzle text is only passed to the model. There is no solver, lookup, tool or
 
 ## Reproduce the weights
 
-Everything runs on free Kaggle GPUs (T4 x2). Step-by-step instructions are in [plan2/README.md](plan2/README.md) and [plan3/README.md](plan3/README.md), under "Run it on Kaggle" and "Reproduce the weights".
+Everything runs on free Kaggle GPUs (T4 x2). Step-by-step instructions are in the README of [Plan 1](plan1/README.md), [Plan 2](plan2/README.md) and [Plan 3](plan3/README.md), under "Run it on Kaggle" and "Reproduce the weights".
 
 - Generated training data: `generated_data/`
 - Settings, loss and learning-rate log, hardware, GPU hours and hash of the final weights: `logs/`
@@ -76,7 +77,7 @@ Everything runs on free Kaggle GPUs (T4 x2). Step-by-step instructions are in [p
 | Path | Contents |
 |---|---|
 | `solve.py`, `requirements.txt` | the submitted program and its packages |
-| `plan2/`, `plan3/` | the two methods: code, notebooks, training puzzles, test sets, puzzle generators |
+| `plan1/`, `plan2/`, `plan3/` | the three methods: code, notebooks, training puzzles, test sets, puzzle generators |
 | `logs/`, `generated_data/` | from the run that produced the submitted weights |
 | `experiments/` | logs of the earlier experiments and of the model comparison |
 | `report/` | technical report |
@@ -88,10 +89,12 @@ Everything runs on free Kaggle GPUs (T4 x2). Step-by-step instructions are in [p
 |---|---|---|
 | [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) | starting model | Apache 2.0 |
 | [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) | tutor in Plan 3, training only | Apache 2.0 |
+| [Qwen3-8B-AWQ](https://huggingface.co/Qwen/Qwen3-8B-AWQ) | wrote 1,057 training solutions in Plan 1, training only | Apache 2.0 |
 | [Noema-2B](https://huggingface.co/NoemaAI-labs/Noema-2B), [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) | compared, not submitted | Apache 2.0 |
 | [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) | compared, not submitted | LFM Open License 1.0 |
 | Organisers' starter kit | 4,000 training puzzles, scorer, validator, parts of the inference template | competition material |
-| [GSM8K](https://huggingface.co/datasets/openai/gsm8k) | 1,000 training problems | MIT |
-| Our own generators (`plan2/puzzles/`) | 5,000 training puzzles and the test sets | ours |
+| [GSM8K](https://huggingface.co/datasets/openai/gsm8k) | 1,000 training problems (600 in Plan 1) | MIT |
+| Our own generators (`puzzles/` in each plan) | 5,000 training puzzles (4,639 in Plan 1) and the test sets | ours |
+| [Reasoning Gym](https://github.com/open-thought/reasoning-gym) 0.1.25 | Plan 1's lockbox test, never training | Apache 2.0 |
 | vLLM, PyTorch, Transformers, PEFT, Accelerate | software | open source |
 | Claude Code (Anthropic) | AI assistant: wrote and tested code, helped with planning and documentation | – |

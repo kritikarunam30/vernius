@@ -16,9 +16,9 @@ from concurrent.futures import ProcessPoolExecutor
 sys.dont_write_bytecode = True
 os.environ["OMP_NUM_THREADS"] = os.environ["OPENBLAS_NUM_THREADS"] = "1"   # one core per worker
 HERE = os.path.dirname(os.path.abspath(__file__))
-KIT = os.path.join(HERE, "..", "..", "data")
+KIT = os.path.join(os.environ.get("KIT", os.path.join(HERE, "..", "..", "starter_kit")), "data")      # the organisers' starter kit
 EVAL, TRAIN = os.path.join(HERE, "..", "eval"), os.path.join(HERE, "..", "data")
-sys.path[:0] = [HERE, os.path.join(HERE, "..", "..")]
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "kit")]
 from evaluate import normalize_answer
 from heldout_types import LOCKBOX_TYPES, UNSEEN_TYPES
 from kit_harder import HARDER_TYPES

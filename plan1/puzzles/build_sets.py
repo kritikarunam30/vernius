@@ -3,7 +3,7 @@ keeps the mix. data/kit_only_r1.jsonl: 6,000 kit puzzles. eval/proxy.jsonl: loca
 import json, os, random, re, sys
 from collections import Counter, defaultdict
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-KIT = os.path.join(ROOT, "small_brain_big_reasoning_starter_kit", "data")
+KIT = os.path.join(os.environ.get("KIT", os.path.join(ROOT, "..", "starter_kit")), "data")      # the organisers' starter kit
 load = lambda p: [json.loads(l) for l in open(p, encoding="utf-8")]
 
 

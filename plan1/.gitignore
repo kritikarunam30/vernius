@@ -1,3 +1,5 @@
-__pycache__/
-*.safetensors
 weights/
+*.safetensors
+*_upload.zip
+__pycache__/
+*.tmp

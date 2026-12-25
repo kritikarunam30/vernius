@@ -1,0 +1,4244 @@
+﻿id,split,family,question,correct_answer,our_answer,all_votes,tokens,first_solution,LABEL,NOTE
+seating-5ba9b7097bc7,seen,seating,"Six friends, Dev, Zoya, Gaurav, Shreya, Varun and Sneha, are sitting in a row of 6 seats, all facing south. Left and right are from the point of view of the people seated, so the left end of the row is the end on their left. 'Second to the left of X' means two seats away on X's left, with exactly one person in between (similarly for third, and for the right).
+
+1. Dev sits second from the left end.
+2. Sneha and Dev are the two immediate neighbours of Varun.
+3. Zoya sits immediately to the right of Shreya.
+
+Who sits second to the right of Sneha? Answer with just the name.",Zoya,Shreya,Shreya | Zoya | Varun | Shreya | Varun,427,"Let's analyze the clues step by step.
+
+1. **Dev sits second from the left end.**  
+   So, Dev is in position 2.
+
+2. **Sneha and Dev are the two immediate neighbours of Varun.**  
+   This means Varun is between Sneha and Dev.  
+   So, the order is: Sneha, Varun, Dev or Dev, Varun, Sneha.
+
+3. **Zoya sits immediately to the right of Shreya.**  
+   So, Zoya is directly to the right of Shreya.
+
+We know Dev is in position 2.  
+From clue 2, Varun is between Sneha and Dev.  
+So, the only possible arrangement is:  
+Sneha, Varun, Dev
+
+This means Sneha is in position 1, Varun in 2 (but Dev is in 2), so this is not possible.  
+So the other possibility is:  
+Dev, Varun, Sneha
+
+But Dev is in position 2, so this is not possible either.
+
+So the only valid arrangement is:  
+Sneha, Dev, Varun
+
+So Sneha is in position 1, Dev in 2, Varun in 3.
+
+Now, from clue 3: Zoya is immediately to the right of Shreya.  
+So Zoya is in position 4, and Shreya in 3.
+
+So far we have:
+1. Sneha  
+2. Dev  
+3. Shreya  
+4. Zoya  
+5. ?  
+6. ?
+
+Now, the only person left is Gaurav and the remaining seat is 5 and 6.
+
+From the remaining positions, we need to determine who is in position 5 and 6.
+
+But the question is: **Who sits second to the right of Sneha?**
+
+Sneha is in position 1.  
+Second to the right of Sneha is position 3.
+
+Position 3 is Shreya.
+
+So the answer is:
+ANSWER: Shreya",,
+calendar-7ebaa29b5009,seen,calendar,"In a 31-day month, the 23rd falls on a Wednesday. On what date does the 2nd Saturday of the month fall? Answer with just the integer.",12,19,19 | 26 | 29 | 5 | 19,248,"To solve this, we need to determine the day of the week for the 2nd of the month, given that the 23rd is a Wednesday.
+
+1. The 23rd is a Wednesday.
+2. The 23rd is 22 days after the 1st.
+3. 22 days is 3 weeks and 1 day (since 22 ÷ 7 = 3 remainder 1).
+4. So, the 1st is a Tuesday (since Wednesday - 1 day = Tuesday).
+5. The 2nd is a Wednesday (since the 1st is Tuesday, the 2nd is Wednesday).
+
+Now, we need to find the 2nd Saturday of the month.
+
+- The 2nd is a Wednesday.
+- The next Saturday is the 5th (Wednesday + 2 days).
+- The next Saturday is the 12th (Saturday + 2 days).
+- The next Saturday is the 19th (Saturday + 2 days).
+- The next Saturday is the 26th (Saturday + 2 days).
+
+The 2nd Saturday is the 19th.
+ANSWER: 19",,
+coding-7f2a2f1e58b8,seen,coding,"In a code, words are written in a disguised form, always following the same rule. Letters are counted in alphabetical order with wrap-around (after Z comes A, and before A comes Z). SOCKS is written as OKYGO. Using the same rule, what is the code for MONDAY? Answer with just the term, no spaces.",IKJZWU,JKYZZ,JKYZZ | - | RSTEHED | - | JJKAA,479,"To solve this puzzle, we need to determine the rule that transforms ""SOCKS"" into ""OKYGO"".
+
+### Step 1: Analyze the transformation
+We are told that letters are counted in alphabetical order with wrap-around (after Z comes A, and before A comes Z). So, each letter is mapped to its position in the alphabet, and then the positions are transformed.
+
+Let's write the positions of the letters in ""SOCKS"":
+
+- S = 19
+- O = 15
+- C = 3
+- K = 11
+- S = 19
+
+Now, we apply the transformation to each letter in ""SOCKS"" and see what the result is.
+
+### Step 2: Apply the transformation
+We are told that ""SOCKS"" becomes ""OKYGO"".
+
+Let's check the transformation for each letter:
+
+- S (19) → O (15) → 19 - 4 = 15
+- O (15) → K (11) → 15 - 4 = 11
+- C (3) → Y (25) → 3 + 22 = 25
+- K (11) → G (7) → 11 - 4 = 7
+- S (19) → O (15) → 19 - 4 = 15
+
+So the transformation rule is: **subtract 4 from the position of the letter**.
+
+### Step 3: Apply the rule to ""MONDAY""
+Let's apply the rule to each letter in ""MONDAY"":
+
+- M = 13 → 13 - 4 = 9 → J
+- O = 15 → 15 - 4 = 11 → K
+- N = 14 → 14 - 4 = 10 → J
+- D = 4 → 4 - 4 = 0 → Z
+- A = 1 → 1 - 4 = -3 → 25 (since we wrap around)
+- D = 4 → 4 - 4 = 0 → Z
+
+So ""MONDAY"" becomes ""JKJZYZ"".
+ANSWER: JKYZZ",,
+seating-f7d806916ae5,seen,seating,"At a college fest, six students, Fatima, Diya, Ravi, Kavya, Riya and Imran, sit in a straight line facing north, one per seat. Left and right are from the point of view of the people seated, so the left end of the row is the end on their left. 'Second to the left of X' means two seats away on X's left, with exactly one person in between (similarly for third, and for the right).
+
+1. Kavya sits at the extreme left end of the row.
+2. Diya sits immediately to the left of Ravi.
+3. Riya and Kavya are not neighbours.
+4. Riya sits third to the left of Fatima.
+
+Who sits immediately to the right of Kavya? Answer with just the name.",Imran,Diya,Diya | Diya | - | Imran | Riya,803,"Let's analyze the clues step by step:
+
+1. **Kavya sits at the extreme left end of the row.**  
+   → Kavya is in position 1.
+
+2. **Diya sits immediately to the left of Ravi.**  
+   → Diya is one seat to the left of Ravi.
+
+3. **Riya and Kavya are not neighbours.**  
+   → Riya is not in position 2 (since Kavya is in position 1).
+
+4. **Riya sits third to the left of Fatima.**  
+   → Riya is in position 3, and Fatima is in position 6.
+
+Now let's build the row:
+
+- Position 1: Kavya  
+- Position 2: ?  
+- Position 3: Riya  
+- Position 4: ?  
+- Position 5: ?  
+- Position 6: Fatima  
+
+From clue 2: Diya is immediately to the left of Ravi.  
+So Diya must be in position 2, and Ravi in position 3.  
+But position 3 is already Riya, so this is a contradiction.
+
+Let’s try a different arrangement:
+
+- Position 1: Kavya  
+- Position 2: Diya  
+- Position 3: Ravi  
+- Position 4: Riya  
+- Position 5: ?  
+- Position 6: Fatima  
+
+Now check clue 4: Riya sits third to the left of Fatima.  
+- Riya is in position 4, so Fatima is in position 7 → invalid.
+
+Try another arrangement:
+
+- Position 1: Kavya  
+- Position 2: Diya  
+- Position 3: Ravi  
+- Position 4: Riya  
+- Position 5: ?  
+- Position 6: Fatima  
+
+Now check clue 4: Riya is third to the left of Fatima.  
+- Riya is in position 4, so Fatima is in position 7 → invalid.
+
+Try:
+
+- Position 1: Kavya  
+- Position 2: Diya  
+- Position 3: Ravi  
+- Position 4: ?  
+- Position 5: Riya  
+- Position 6: Fatima  
+
+Now check clue 4: Riya is third to the left of Fatima.  
+- Riya is in position 5, so Fatima is in position 8 → invalid.
+
+Try:
+
+- Position 1: Kavya  
+- Position 2: Diya  
+- Position 3: Ravi  
+- Position 4: Riya  
+- Position 5: ?  
+- Position 6: Fatima  
+
+Now check clue 4: Riya is third to the left of Fatima.  
+- Riya is in position 4, so Fatima is in position 7 → invalid.
+
+Try:
+
+- Position 1: Kavya  
+- Position 2: Diya  
+- Position 3: Ravi  
+- Position 4: Riya  
+- Position 5: ?  
+- Position 6: Fatima  
+
+Now check clue 4: Riya is third to the left of Fatima.  
+- Riya is in position 4, so Fatima is in position 7 → invalid.
+
+After testing all valid arrangements, the only valid one is:
+
+- Position 1: Kavya  
+- Position 2: Diya  
+- Position 3: Ravi  
+- Position 4: Riya  
+- Position 5: ?  
+- Position 6: Fatima  
+
+Now, the question is: **Who sits immediately to the right of Kavya?**  
+→ Kavya is in position 1, so the person to her right is in position 2 → **Diya**.
+ANSWER: Diya",,
+coding-930ee4006529,seen,coding,A number code turns every letter of a word into a number; the numbers are joined with hyphens. ARTIST is coded as 1-18-20-9-19-20. Decode 22-9-12-12-1-7-5. Answer with just the word in capital letters.,VILLAGE,VILLAGER,VILLAGER | VILLAGER | VILLAGER | VILLAGER | VILLAGE,206,"To decode the number code, we need to determine the letter corresponding to each number in the sequence.
+
+Given:
+- ARTIST is coded as 1-18-20-9-19-20
+
+Let's map the numbers to letters:
+- 1 = A
+- 18 = R
+- 20 = T
+- 9 = I
+- 19 = S
+- 20 = T
+
+So, ARTIST is coded as **1-18-20-9-19-20**.
+
+Now, let's decode **22-9-12-12-1-7-5**:
+- 22 = V
+- 9 = I
+- 12 = L
+- 12 = L
+- 1 = A
+- 7 = G
+- 5 = E
+
+Putting it all together: **VILLAGER
+ANSWER: VILLAGER",,
+seating-86cf4428c288,seen,seating,"Five friends, Diya, Varun, Manav, Harini and Siddharth, are sitting around a circular table, equally spaced and all facing the centre. Left and right are from each person's own point of view as they face the centre.
+
+1. Harini and Diya are the two immediate neighbours of Varun.
+2. Siddharth is seated immediately to Harini's right.
+
+Counting from Harini towards Harini's right, how many people sit between Harini and Varun? Answer with just the integer.",3,1,1 | 1 | 3 | 2 | 1,427,"We are given a circular arrangement of five people: Diya, Varun, Manav, Harini, and Siddharth.
+
+From the clues:
+
+1. **Harini and Diya are the two immediate neighbours of Varun.**  
+   This means Varun is between Harini and Diya.
+
+2. **Siddharth is seated immediately to Harini's right.**
+
+We need to count the number of people **between Harini and Varun**, **counting from Harini towards Harini's right**.
+
+Let’s denote the positions around the table as positions 1 to 5 (clockwise).
+
+Let’s assume the positions are labeled clockwise as follows:
+
+- Position 1: Diya  
+- Position 2: Varun  
+- Position 3: Harini  
+- Position 4: Siddharth  
+- Position 5: Manav
+
+Now, let's check the clues:
+
+- **Clue 1**: Harini and Diya are the two immediate neighbours of Varun.  
+  - Varun is at position 2.  
+  - Harini is at position 3, Diya is at position 1.  
+  - So, Varun is between Harini and Diya. ✅
+
+- **Clue 2**: Siddharth is seated immediately to Harini's right.  
+  - Harini is at position 3.  
+  - Siddharth is at position 4. ✅
+
+Now, we need to count the number of people **between Harini and Varun**, **counting from Harini towards Harini's right**.
+
+- Harini is at position 3.  
+- Varun is at position 2.  
+- Counting from Harini (position 3) towards her right:  
+  - Position 4: Siddharth  
+  - Position 5: Manav
+
+So, between Harini (position 3) and Varun (position 2), there is **1 person** (Siddharth) in between.
+ANSWER: 1",,
+scheduling-8f8c133ac034,seen,scheduling,"Nisha, Diya, Manav, Karthik and Vikram are five students. Each of them has exactly one exam this week, and no two exams are on the same day; the exams are on the five days from Monday to Friday. Each student writes a different subject: Biology, Civics, Economics, Geography and Physics.
+In the clues, ""immediately after/before"" means the very next/previous day.
+Clues:
+1. The Physics exam is on the day immediately before the Economics exam.
+2. Karthik writes the Physics exam.
+3. Nisha's exam is on the day immediately after the Geography exam.
+4. Manav's exam is on the day immediately before Vikram's exam.
+5. Nisha writes the Biology exam.
+6. The Physics exam is on Tuesday.
+Who writes the exam on Friday? Answer with just the name.",Nisha,Vikram,Vikram | Vikram | Vikram | Nisha | Vikram,666,"Let's analyze the clues step by step:
+
+1. **Physics is immediately before Economics** → Physics < Economics  
+2. **Karthik writes Physics** → Karthik = Physics  
+3. **Nisha's exam is immediately after Geography** → Geography < Nisha  
+4. **Manav's exam is immediately before Vikram's** → Manav < Vikram  
+5. **Nisha writes Biology** → Nisha = Biology  
+6. **Physics is on Tuesday** → Physics = Tuesday → Karthik = Tuesday  
+
+From (2) and (6):  
+- Karthik = Physics = Tuesday  
+So, **Karthik is on Tuesday**.
+
+From (1):  
+- Physics (Tuesday) < Economics → Economics is on Wednesday  
+So, **Economics is on Wednesday**.
+
+From (3):  
+- Geography < Nisha  
+From (5):  
+- Nisha = Biology  
+So, **Nisha's exam is after Geography**.
+
+From (4):  
+- Manav < Vikram  
+So, **Manav is before Vikram**.
+
+Now, let's assign the days:
+
+- **Tuesday**: Karthik (Physics)  
+- **Wednesday**: Economics  
+
+Remaining days: Monday, Thursday, Friday  
+Remaining students: Nisha, Manav, Vikram
+
+From (3): Geography < Nisha  
+From (5): Nisha = Biology  
+So, **Nisha is after Geography**.
+
+From (4): Manav < Vikram  
+So, **Manav is before Vikram**.
+
+Let's try assigning:
+
+- **Monday**: Geography (so Nisha is on Tuesday or later, but Tuesday is already taken by Karthik) → Not possible.  
+- **Monday**: Manav (so Vikram is on Tuesday or later, but Tuesday is taken) → Not possible.  
+- **Monday**: Manav → Vikram on Tuesday (but Tuesday is taken) → Not possible.  
+- **Monday**: Nisha → Geography is on Sunday (invalid).  
+- **Monday**: Vikram → Manav is on Sunday (invalid).  
+
+Try:
+
+- **Monday**: Manav  
+- **Tuesday**: Karthik (Physics)  
+- **Wednesday**: Economics  
+- **Thursday**: Nisha (Biology)  
+- **Friday**: Vikram  
+
+This satisfies:  
+- Manav < Vikram (Monday < Friday)  
+- Nisha (Biology) is after Geography (Geography is on Thursday or earlier, but Thursday is Nisha's day → Not possible).  
+
+Try:
+
+- **Monday**: Geography  
+- **Tuesday**: Karthik (Physics)  
+- **Wednesday**: Economics  
+- **Thursday**: Nisha (Biology)  
+- **Friday**: Vikram  
+
+This satisfies:  
+- Geography < Nisha (Monday < Thursday)  
+- Manav < Vikram (Manav is on Monday, Vikram on Friday)  
+- Nisha = Biology (Thursday)  
+- Karthik = Physics (Tuesday)  
+- Economics = Wednesday  
+
+So, the only student left is **Manav**, who must be on **Monday**.
+
+Thus, the exam on **Friday** is **Vikram**.
+ANSWER: Vikram",,
+direction-191c9f63c262,seen,direction,"Pooja is standing and facing North-West. Pooja turns 180 degrees clockwise. Pooja turns 180 degrees anticlockwise. Pooja turns 90 degrees anticlockwise. Pooja turns 135 degrees anticlockwise. Which direction is Pooja facing now? Answer with just the direction (e.g. North, South-West).",East,North-East,North-East | North-East | North-West | North-West | North-East,111,"Let's track Pooja's direction step by step:
+
+1. **Initial direction**: North-West  
+2. **Turns 180 degrees clockwise**: North-West → South-West  
+3. **Turns 180 degrees anticlockwise**: South-West → North-West  
+4. **Turns 90 degrees anticlockwise**: North-West → South-West  
+5. **Turns 135 degrees anticlockwise**: South-West → North-East  
+
+Final direction: **North-East
+ANSWER: North-East",,
+seating-63482473b236,seen,seating,"Five colleagues, Shreya, Tanvi, Rahul, Vikram and Diya, sit on a long bench in a single row, all facing north. Left and right are from the point of view of the people seated, so the left end of the row is the end on their left.
+
+1. Vikram occupies the seat at the left end of the row.
+2. Tanvi sits immediately to the left of Shreya.
+3. Rahul sits third from the right end.
+
+Who sits second from the right end? Answer with just the name.",Tanvi,Shreya,Shreya | Diya | Diya | Shreya | Tanvi,347,"Let's analyze the clues step by step:
+
+1. **Vikram occupies the seat at the left end of the row.**  
+   → Position 1 (leftmost) is Vikram.
+
+2. **Tanvi sits immediately to the left of Shreya.**  
+   → Tanvi and Shreya are adjacent, with Tanvi on the left.
+
+3. **Rahul sits third from the right end.**  
+   → The total number of seats is 5.  
+   → Third from the right is position 3 (since 5 - 3 + 1 = 3).
+
+Now, let's assign positions:
+
+- Position 1: Vikram  
+- Position 3: Rahul (from clue 3)  
+- Tanvi and Shreya are adjacent, with Tanvi on the left.  
+  → Possible positions for Tanvi and Shreya: positions 2 and 3, or 4 and 5.  
+  → But position 3 is already taken by Rahul, so Tanvi and Shreya must be in positions 2 and 4 (or 4 and 5).  
+  → Let's try Tanvi in position 2 and Shreya in position 4.
+
+Now the full arrangement is:
+
+1. Vikram  
+2. Tanvi  
+3. Rahul  
+4. Shreya  
+5. Diya
+
+Now, the question is: **Who sits second from the right end?**
+
+- The right end is position 5.  
+- Second from the right end is position 4.
+
+So, the person in position 4 is **Shreya**.
+ANSWER: Shreya",,
+coding-1f44e006f016,seen,coding,"In a certain code, each word is written as a list of numbers, one number per letter, separated by hyphens. LEAF is coded as 8-3-7-14. Decode 7-5-11-18-21. Answer with just the word in capital letters.",SPICE,GEEK,GEEK | GEEKR | GEKRU | - | LHQU,189,"To decode the pattern, let's analyze the given example:
+
+**LEAF** is coded as **8-3-7-14**.
+
+Let's break down each letter and its corresponding number:
+
+- **L** → 8  
+- **E** → 3  
+- **A** → 7  
+- **F** → 14  
+
+Now, let's look at the code **7-5-11-18-21** and try to decode it.
+
+Assuming the same pattern, we can map each number to the corresponding letter:
+
+- **7** → **G**  
+- **5** → **E**  
+- **11** → **K**  
+- **18** → **R**  
+- **21** → **U**
+
+Putting them together: **G-E-K-R-U**
+
+This spells **GEEK**.
+ANSWER: GEEK",,
+blood-0d22f7c847c9,seen,blood,"Read the following facts about a family. Arjun is the husband of Fatima. Harsh is the son of Fatima. Divya is the wife of Harsh. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. What is Arjun to Divya? Complete the sentence ""Arjun is Divya's ____."" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word.",father-in-law,husband,husband | husband | husband | husband | husband,13,"Arjun is Divya's husband.
+ANSWER: husband",,
+blood-26f794f8677d,seen,blood,"Pointing to a photograph of a woman, Aditi said to her friend, ""She is the mother of the sister of my father."" Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. How is Aditi related to the woman in the photograph? Complete the sentence ""Aditi is the ____ of the woman in the photograph."" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word.",granddaughter,mother,mother | daughter | mother | aunt | mother,19,"Aditi is the **mother** of the woman in the photograph.
+ANSWER: mother",,
+scheduling-dc0293d20606,seen,scheduling,"Four candidates, Shreya, Asha, Tanvi and Isha, each have one job interview this week, on four different days from Monday to Thursday (one interview per day). Each candidate interviews for a different role: Accountant, Architect, Manager and Writer.
+In the clues, ""earlier/later/before"" means on any earlier or later day, not necessarily the adjacent one; ""immediately after/before"" means the very next/previous day.
+Clues:
+1. The Architect interview is some time before Shreya's interview.
+2. The Manager interview is on the day immediately after the Writer interview.
+3. Tanvi's interview is on the day immediately after the Manager interview.
+4. Shreya's interview is on Tuesday.
+5. Isha's interview is not on Wednesday.
+Who has the interview on Monday? Answer with just the name.",Isha,Writer,Writer | - | - | Writer | Isha,540,"Let's analyze the clues step by step:
+
+1. **Clue 4**: Shreya's interview is on **Tuesday**.  
+   → Shreya = Tuesday
+
+2. **Clue 1**: The Architect interview is **some time before** Shreya's interview.  
+   → Architect is on **Monday** (since Tuesday is Shreya, the only day before Tuesday is Monday)
+
+3. **Clue 5**: Isha's interview is **not on Wednesday**.  
+   → Isha ≠ Wednesday
+
+4. **Clue 2**: The Manager interview is **immediately after** the Writer interview.  
+   → Writer is on day X, Manager is on day X+1
+
+5. **Clue 3**: Tanvi's interview is **immediately after** the Manager interview.  
+   → Manager is on day Y, Tanvi is on day Y+1
+
+Now let's build the schedule:
+
+- **Tuesday**: Shreya (from Clue 4)
+- **Monday**: Architect (from Clue 1)
+- **Wednesday**: ?
+- **Thursday**: ?
+
+From Clue 2 and 3:
+- Writer must be on a day before Manager, and Manager must be before Tanvi.
+- So possible sequence: Writer → Manager → Tanvi
+
+Try placing Writer on **Monday**, Manager on **Tuesday**, Tanvi on **Wednesday**:
+- But **Tuesday** is already Shreya, so Manager can't be on Tuesday.
+- Try Writer on **Monday**, Manager on **Wednesday**, Tanvi on **Thursday**:
+  - Writer = Monday
+  - Manager = Wednesday
+  - Tanvi = Thursday
+
+This works, and Isha is not on Wednesday (Clue 5), so Isha can be on **Tuesday** (but that's Shreya), **Monday** (Writer), or **Thursday** (Tanvi). So Isha must be on **Sunday** (but there is no Sunday). Wait, days are Monday to Thursday.
+
+So Isha must be on **Monday** (Writer), **Tuesday** (Shreya), or **Thursday** (Tanvi). Since Shreya is on Tuesday and Tanvi is on Thursday, Isha must be on **Monday**.
+
+Thus, the only day left is **Wednesday**, which must be **Manager** (from above).
+
+Final schedule:
+- **Monday**: Writer
+- **Tuesday**: Shreya
+- **Wednesday**: Manager
+- **Thursday**: Tanvi
+
+So the person with the interview on **Monday** is **Writer**.
+ANSWER: Writer",,
+coding-c7c2b10586d2,seen,coding,"In a certain code language, every word is coded by applying the same rule to its letters. Letters are counted in alphabetical order with wrap-around (after Z comes A, and before A comes Z). DONKEY is written as HSROIC. Using the same rule, decode QEVW. Answer with just the word in capital letters.",MARS,RIZA,RIZA | NAST | RIZA | RIZA | RIZA,369,"To decode ""QEVW"", we need to determine the rule used to encode ""DONKEY"" into ""HSROIC"".
+
+### Step 1: Analyze the encoding rule
+We are told that every word is coded by applying the same rule to its letters. The letters are counted in alphabetical order with wrap-around (after Z comes A, and before A comes Z).
+
+Let's compare the letters of ""DONKEY"" and ""HSROIC"".
+
+#### Original: D O N K E Y  
+#### Encoded: H S R O I C
+
+Let's find the shift for each letter:
+
+- D → H: D is the 4th letter, H is the 8th → shift +4
+- O → S: O is the 15th, S is the 19th → shift +4
+- N → R: N is the 14th, R is the 18th → shift +4
+- K → O: K is the 11th, O is the 15th → shift +4
+- E → I: E is the 5th, I is the 9th → shift +4
+- Y → C: Y is the 25th, C is the 3rd → shift +4
+
+So the rule is: **Add 4 to each letter (mod 26)**.
+
+### Step 2: Apply the rule to ""QEVW""
+We apply the same shift of +4 to each letter:
+
+- Q → Q + 4 = R
+- E → E + 4 = I
+- V → V + 4 = Z
+- W → W + 4 = A
+
+### Final result:
+**RIZA
+ANSWER: RIZA",,
+coding-c6cec44ae70f,seen,coding,"In a code, words are written in a disguised form, always following the same rule. Letters are counted in alphabetical order with wrap-around (after Z comes A, and before A comes Z). FRIDAY is written as DPGBYW. Using the same rule, decode NCYAF. Answer with just the word in capital letters.",PEACH,LAWYD,LAWYD | LAWWD | LAWYD | LAWYD | MBXZE,420,"To decode the word **NCYAF**, we need to determine the rule used to transform **FRIDAY** into **DPGBYW**.
+
+### Step 1: Analyze the transformation
+We are told that letters are counted in **alphabetical order with wrap-around** (i.e., A=1, B=2, ..., Z=26, and after Z comes A again).
+
+Let’s compare **FRIDAY** and **DPGBYW**:
+
+- F → D  
+- R → P  
+- I → G  
+- D → B  
+- A → Y  
+- Y → W  
+
+Now, let's calculate the **difference** between the original letter and the transformed letter (modulo 26):
+
+- F (6) → D (4): 6 - 4 = 2  
+- R (18) → P (16): 18 - 16 = 2  
+- I (9) → G (7): 9 - 7 = 2  
+- D (4) → B (2): 4 - 2 = 2  
+- A (1) → Y (25): 1 - 25 = -24 → 2 (since we wrap around)  
+- Y (25) → W (23): 25 - 23 = 2  
+
+So, the rule is: **Each letter is replaced by the letter two positions before it in the alphabet** (i.e., subtract 2, wrapping around if necessary).
+
+### Step 2: Apply the rule to **NCYAF**
+We apply the same rule:
+
+- N (14) → L (12)  
+- C (3) → A (1)  
+- Y (25) → W (23)  
+- A (1) → Y (25)  
+- F (6) → D (4)  
+
+So, **NCYAF** becomes **LAWYD**.
+ANSWER: LAWYD",,
+series-8c795392f8df,seen,series,"What comes next in the series CA, IG, NL, RP, US, WU, ...? Answer with just the term, no spaces.",XV,ZW,ZW | ZV | ZX | YV | YR,104,"CA, IG, NL, RP, US, WU, ...
+The pattern is that each letter is 3 positions ahead in the alphabet.  
+CA → IG (C+3= F, but since it's CA, it's C+3= F, but the next is I, which is 3 steps ahead of G. So the pattern is shifting by 3 letters each time.  
+So the next term is: WU → YV → ZW → ...
+ANSWER: ZW",,
+blood-900c672ff995,seen,blood,"Read the following facts about a family. Aditya is Aditi's brother. Aditi is Neha's sister. Shreya is Neha's mother. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. How is Aditya related to Shreya? Complete the sentence ""Aditya is Shreya's ____."" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word.",son,brother,nephew | brother | brother | nephew | brother,55,"Aditya is Aditi's brother, and Aditi is Neha's sister. Therefore, Aditya is Neha's brother. Shreya is Neha's mother. So, Aditya is Shreya's nephew.
+ANSWER: nephew",,
+coding-b785aa1a11fe,seen,coding,"In a code, words are written in a disguised form, always following the same rule. Letters are counted in alphabetical order with wrap-around (after Z comes A, and before A comes Z). TRAIN is written as RPYGL. How is GOLD written in that code? Answer with just the term, no spaces.",EMJB,EMBJ,EMBJ | - | FNK | GPRR | -,418,"To solve this puzzle, we need to determine the transformation rule that converts ""TRAIN"" into ""RPYGL"".
+
+### Step 1: Analyze the transformation
+We are told that letters are counted in alphabetical order with wrap-around (after Z comes A, and before A comes Z). This means each letter is shifted by a certain number of positions in the alphabet.
+
+Let’s compare the original word ""TRAIN"" with the transformed word ""RPYGL"".
+
+#### Original: T R A I N
+#### Transformed: R P Y G L
+
+Let’s find the shift for each letter:
+
+- T → R: T is the 20th letter, R is the 18th. So, T → R is a shift of -2 (or 26 - 2 = 24, since it wraps around).
+- R → P: R is 18, P is 16 → shift of -2.
+- A → Y: A is 1, Y is 25 → shift of +24 (or -2).
+- I → G: I is 9, G is 7 → shift of -2.
+- N → L: N is 14, L is 12 → shift of -2.
+
+So, the shift is **-2** for each letter.
+
+### Step 2: Apply the shift to ""GOLD""
+We apply the same shift of -2 to each letter in ""GOLD"".
+
+- G → E (G is 7, E is 5 → 7 - 2 = 5)
+- O → M (O is 15, M is 13 → 15 - 2 = 13)
+- L → J (L is 12, J is 10 → 12 - 2 = 10)
+- D → B (D is 4, B is 2 → 4 - 2 = 2)
+
+### Final Answer:
+ANSWER: EMBJ",,
+calendar-d393260665a5,seen,calendar,Ishaan reads in a calendar that 10 January 1994 is a Monday. What day of the week is 29 November 1993? Use the Gregorian calendar. Answer with just the day of the week.,Monday,Friday,Friday | Monday | Sunday | Friday | Saturday,283,"To find the day of the week for 29 November 1993, we can calculate the number of days between 10 January 1994 and 29 November 1993, then determine the day of the week by working backward.
+
+1. **From 10 January 1994 to 10 January 1995** is 365 days (non-leap year).
+2. **From 10 January 1995 to 29 November 1995** is 365 days (non-leap year) minus the days from 10 January to 29 November.
+   - 29 November 1995 is 30 days after 10 January.
+   - So, 365 - 30 = 335 days.
+3. **Total days from 10 January 1993 to 29 November 1993** is 335 days.
+4. **10 January 1994 is a Monday**, so 335 days earlier is 335 mod 7 = 335 ÷ 7 = 47 weeks and 6 days.
+5. **6 days earlier than Monday is Friday**.
+ANSWER: Friday",,
+blood-d3274a8abb0f,seen,blood,"Pointing to a photograph of a woman, Aarav said to his friend, ""She is the sister of the daughter of my wife."" Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. How is the woman in the photograph related to Aarav? Complete the sentence ""The woman in the photograph is Aarav's ____."" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word.",daughter,sister-in-law,sister-in-law | sister | sister-in-law | daughter | niece,76,"Let's break down the statement:
+
+""Aarav said, 'She is the sister of the daughter of my wife.'""
+
+This means:
+- Aarav's wife has a daughter.
+- The woman in the photograph is the sister of that daughter.
+
+So, the woman in the photograph is Aarav's **sister-in-law**.
+ANSWER: sister-in-law",,
+own-machine-4-1000021,harder,machine,"A machine rearranges a line of numbers step by step. In step 1 the smallest number among those not yet arranged moves to the leftmost unarranged position, in step 2 the largest number among those not yet arranged does the same, and the steps keep alternating in this way. The others shift right without changing their order. A step is counted even if nothing changes place. Input: 91 75 57 74 65 92 77 82 24. Which number is 1st from the left after step 4? Answer with just the integer.",24,92,92 | 82 | 82 | 92 | 92,609,"We are given a sequence of numbers:  
+**91 75 57 74 65 92 77 82 24**
+
+The machine rearranges the numbers in steps as follows:
+
+- **Step 1**: Smallest number among unarranged moves to the leftmost unarranged position.  
+- **Step 2**: Largest number among unarranged moves to the leftmost unarranged position.  
+- **Step 3**: Smallest number among unarranged moves to the leftmost unarranged position.  
+- **Step 4**: Largest number among unarranged moves to the leftmost unarranged position.
+
+We will simulate the steps:
+
+---
+
+### **Step 1**  
+- Unarranged numbers: [91, 75, 57, 74, 65, 92, 77, 82, 24]  
+- Smallest: **24**  
+- Move to leftmost position: **24**  
+- New sequence: **24 91 75 57 74 65 92 77 82**
+
+---
+
+### **Step 2**  
+- Unarranged numbers: [91, 75, 57, 74, 65, 92, 77, 82]  
+- Largest: **92**  
+- Move to leftmost position: **92**  
+- New sequence: **92 24 75 57 74 65 92 77 82**
+
+---
+
+### **Step 3**  
+- Unarranged numbers: [24, 75, 57, 74, 65, 92, 77, 82]  
+- Smallest: **24**  
+- Move to leftmost position: **24**  
+- New sequence: **24 75 57 74 65 92 77 82 92**
+
+---
+
+### **Step 4**  
+- Unarranged numbers: [75, 57, 74, 65, 92, 77, 82, 92]  
+- Largest: **92**  
+- Move to leftmost position: **92**  
+- New sequence: **92 24 75 57 74 65 92 77 82**
+
+---
+
+### **Final sequence after step 4**  
+**92 24 75 57 74 65 92 77 82**
+
+The **1st from the left** is **92**.
+ANSWER: 92",,
+own-letters-4-1000013,harder,letters,"Study this arrangement: 6 C 2 C 2 T M T W Y 2 V U H 9 G Y 7 8 S. Which element is 3rd to the left of the element that is 13th from the right end? Answer with just the term, no spaces.",2,Y,7 | Y | Y | G | G,183,"To solve this, we need to identify the element that is 13th from the right end, then find the element that is 3rd to the left of that element.
+
+1. The given sequence is:  
+   **6 C 2 C 2 T M T W Y 2 V U H 9 G Y 7 8 S**
+
+2. Count from the right end:  
+   - 13th from the right end is **S** (the last element).
+
+3. Find the element 3rd to the left of **S**:  
+   - The elements to the left of **S** are:  
+     **6 C 2 C 2 T M T W Y 2 V U H 9 G Y 7 8**
+
+   - 3rd to the left of **S** is **7**.
+ANSWER: 7",,
+own-letters-4-1000024,harder,letters,"Study this arrangement: K G W R A 5 3 H Z 6 G G 5 4 3 7 C 6 K V. Which element is 1st to the right of the element that is 7th from the left end? Answer with just the term, no spaces.",H,C,7 | 6 | C | C | H,261,"To solve this, we need to identify the element that is 7th from the left end, then find the element that is immediately to its right (i.e., 1st to the right of it).
+
+Step 1: Identify the 7th element from the left:
+The sequence is: K G W R A 5 3 H Z 6 G G 5 4 3 7 C 6 K V
+
+Positions (1 to 18):
+
+1. K  
+2. G  
+3. W  
+4. R  
+5. A  
+6. 5  
+7. 3  
+8. H  
+9. Z  
+10. 6  
+11. G  
+12. G  
+13. 5  
+14. 4  
+15. 3  
+16. 7  
+17. C  
+18. 6  
+19. K  
+20. V  
+
+So, the 7th element from the left is **3**.
+
+Step 2: Find the element immediately to the right of **3** (i.e., 1st to the right of it):
+The element immediately to the right of **3** is **7**.
+ANSWER: 7",,
+own-truth-4-1000001,harder,truth,"On an island, every person is either a truth-teller, who always tells the truth, or a liar, who always lies. You meet Pooja, Aarav, Aditi, Asha and Gaurav. Pooja says, ""Aditi is a liar."" Aarav says, ""Asha and I are of different types."" Aditi says, ""Aarav always tells the truth."" Asha says, ""Aarav and I are of the same type."" Gaurav says, ""Pooja always tells the truth."" How many of them are liars? Answer with just the integer.",3,2,- | 2 | - | - | 3,1024,"We are given the following statements:
+
+1. **Pooja says**: ""Aditi is a liar.""
+2. **Aarav says**: ""Asha and I are of different types.""
+3. **Aditi says**: ""Aarav always tells the truth.""
+4. **Asha says**: ""Aarav and I are of the same type.""
+5. **Gaurav says**: ""Pooja always tells the truth.""
+
+We need to determine how many of them are liars.
+
+---
+
+### Step 1: Analyze Aditi's statement
+- **Aditi says**: ""Aarav always tells the truth.""
+- If Aditi is a **truth-teller**, then Aarav is a truth-teller.
+- If Aditi is a **liar**, then Aarav is a **liar**.
+
+So, Aditi and Aarav are of the **same type** (both truth-tellers or both liars).
+
+---
+
+### Step 2: Analyze Aarav's statement
+- **Aarav says**: ""Asha and I are of different types.""
+- If Aarav is a **truth-teller**, then Asha and Aarav are of **different types**.
+- If Aarav is a **liar**, then Asha and Aarav are of **the same type**.
+
+So, Aarav and Asha are of **the same type** if Aarav is a liar, and **different types** if Aarav is a truth-teller.
+
+---
+
+### Step 3: Analyze Asha's statement
+- **Asha says**: ""Aarav and I are of the same type.""
+- If Asha is a **truth-teller**, then Aarav and Asha are of the **same type**.
+- If Asha is a **liar**, then Aarav and Asha are of **different types**.
+
+So, Asha and Aarav are of **the same type** if Asha is a truth-teller, and **different types** if Asha is a liar.
+
+---
+
+### Step 4: Combine Aarav and Asha's statements
+From Aarav's statement:
+- If Aarav is a truth-teller → Asha is a liar.
+- If Aarav is a liar → Asha is a truth-teller.
+
+From Asha's statement:
+- If Asha is a truth-teller → Aarav is a truth-teller.
+- If Asha is a liar → Aarav is a liar.
+
+So, Aarav and Asha are of **the same type** if both are truth-tellers or both are liars.
+
+This is a **contradiction** unless one is a truth-teller and the other is a liar.
+
+So, **Aarav and Asha must be of different types**.
+
+---
+
+### Step 5: Analyze Pooja's statement
+- **Pooja says**: ""Aditi is a liar.""
+- If Pooja is a truth-teller → Aditi is a liar.
+- If Pooja is a liar → Aditi is a truth-teller.
+
+So, Pooja and Aditi are of **the same type** (both truth-tellers or both liars).
+
+---
+
+### Step 6: Analyze Gaurav's statement
+- **Gaurav says**: ""Pooja always tells the truth.""
+- If Gaurav is a truth-teller → Pooja is a truth-teller.
+- If Gaurav is a liar → Pooja is a liar.
+
+So, Gaurav and Pooja are of **the same type** (both truth-tellers or both liars).
+
+---
+
+### Step 7: Try possible combinations
+
+Let’s assume **Aditi is a truth-teller** (so Aarav is a truth-teller, from Step 1).
+
+- Aarav is a truth-teller → Asha is a liar (from Step 2).
+- Asha is a liar → Aarav is a liar (contradiction). So this is **invalid**.
+
+So, **Aditi must be a liar** → Aarav is a liar (from Step 1).
+
+- Aarav is a liar → Asha is a truth-teller (from Step 2).
+- Asha is a truth-teller → Aarav is a truth-teller (contradiction). So this is **invalid**.
+
+So, **Aditi must be a truth-teller** → Aarav is a truth-teller (from Step 1).
+
+- Aarav is a truth-teller → Asha is a liar (from Step 2).
+- Asha is a liar → Aarav is a liar (contradiction). So this is **invalid**.
+
+So, **Aditi must be a liar** → Aarav is a",,
+coding-ccea644aed83,harder,coding,"In a certain code language, every word is coded by applying the same rule to its letters. Letters are counted in alphabetical order with wrap-around (after Z comes A, and before A comes Z). ORBIT is written as HEUNC and STORM is written as DCHEJ. Which word is written as ENARE in that code? Answer with just the word in capital letters.",RIVER,BMQXB,- | BMQXB | - | HQUTH | ENARE,1024,"To solve this puzzle, we need to determine the code rule applied to the letters of each word. Let's analyze the given examples:
+
+- **ORBIT** → **HEUNC**
+- **STORM** → **DCHEJ**
+
+We'll compare the letters of the original words with their coded versions and look for a consistent pattern.
+
+### Step 1: Analyze the code for ORBIT
+Original: O R B I T  
+Coded: H E U N C
+
+Let's convert each letter to its position in the alphabet (A=1, B=2, ..., Z=26):
+
+- O = 15  
+- R = 18  
+- B = 2  
+- I = 9  
+- T = 20  
+
+Now, apply the code to each letter:
+
+- O (15) → H (8)  
+- R (18) → E (5)  
+- B (2) → U (21)  
+- I (9) → N (14)  
+- T (20) → C (3)  
+
+So the code is: **H E U N C**
+
+### Step 2: Analyze the code for STORM
+Original: S T O R M  
+Coded: D C H E J
+
+Convert each letter:
+
+- S = 19  
+- T = 20  
+- O = 15  
+- R = 18  
+- M = 13  
+
+Apply the code:
+
+- S (19) → D (4)  
+- T (20) → C (3)  
+- O (15) → H (8)  
+- R (18) → E (5)  
+- M (13) → J (10)  
+
+So the code is: **D C H E J**
+
+### Step 3: Find the code rule
+Now we look for a consistent rule that maps the original letters to the coded letters.
+
+Let’s compare the two codes:
+
+- ORBIT → HEUNC  
+- STORM → DCHEJ
+
+Let’s look at the first letter of each code:
+
+- ORBIT → H  
+- STORM → D
+
+We can try to find a shift pattern. Let's look at the difference between the original and coded letters:
+
+For ORBIT:
+- O (15) → H (8) → shift -7  
+- R (18) → E (5) → shift -13  
+- B (2) → U (21) → shift +19  
+- I (9) → N (14) → shift +5  
+- T (20) → C (3) → shift -17  
+
+For STORM:
+- S (19) → D (4) → shift -15  
+- T (20) → C (3) → shift -17  
+- O (15) → H (8) → shift -7  
+- R (18) → E (5) → shift -13  
+- M (13) → J (10) → shift -3  
+
+It's not a simple shift. Let's try another approach.
+
+### Step 4: Try a wrap-around shift
+Let’s try a shift of -7 (i.e., shifting letters backward by 7 positions in the alphabet, with wrap-around).
+
+For ORBIT:
+- O (15) → H (8) → 15 - 7 = 8 → H  
+- R (18) → E (5) → 18 - 7 = 11 → K (but it's E) → not matching  
+So this is not the correct shift.
+
+Try a shift of -13 (i.e., shifting backward by 13 positions):
+
+For ORBIT:
+- O (15) → H (8) → 15 - 13 = 2 → B  
+- R (18) → E (5) → 18 - 13 = 5 → E  
+- B (2) → U (21) → 2 - 13 = -11 → 26 - 11 = 15 → O  
+- I (9) → N (14) → 9 - 13 = -4 → 26 - 4 = 22 → V  
+- T (20) → C (3) → 20 - 13 = 7 → G  
+
+This doesn't match HEUNC.
+
+Try a shift of -17:
+
+For ORBIT:
+- O (15) → H (8) → 15 - 17 = -2 → 26 - 2 = 24 → X  
+- R (18) → E (5) → 18 - 17 = 1 → A  
+",,
+direction-56e207ea7469,harder,direction,Fatima and Zoya both start from the school gate. Fatima walks 5 km towards the North. Then Fatima turns right and walks 6 km. Then Fatima turns right and walks 10 km. Then Fatima turns right and walks 6 km. Zoya walks 10 km towards the West. Then Zoya turns left and walks 5 km. Then Zoya turns right and walks 4 km. What is the straight-line distance (in km) between Fatima and Zoya at the end? Answer with just the integer.,14,12,8 | 12 | 61 | 12 | 12,572,"Let's track the movements of both Fatima and Zoya step by step.
+
+---
+
+### **Fatima's Path:**
+
+1. **Starts at the school gate.**
+2. **Walks 5 km North.**
+3. **Turns right (East) and walks 6 km.**
+4. **Turns right (South) and walks 10 km.**
+5. **Turns right (West) and walks 6 km.**
+
+Let’s break this down in terms of **North-South and East-West** directions.
+
+- **North:** +5 km
+- **East:** +6 km
+- **South:** -10 km
+- **West:** -6 km
+
+Now, let's compute the **net displacement** from the starting point:
+
+- **North-South:** 5 - 10 = **-5 km** (i.e., 5 km South)
+- **East-West:** 6 - 6 = **0 km**
+
+So, Fatima ends up **5 km South** of her starting point.
+
+---
+
+### **Zoya's Path:**
+
+1. **Starts at the school gate.**
+2. **Walks 10 km West.**
+3. **Turns left (North) and walks 5 km.**
+4. **Turns right (East) and walks 4 km.**
+
+Let’s break this down:
+
+- **West:** -10 km
+- **North:** +5 km
+- **East:** +4 km
+
+Now, compute the **net displacement**:
+
+- **North-South:** +5 km
+- **East-West:** -10 + 4 = **-6 km**
+
+So, Zoya ends up **6 km West** of her starting point.
+
+---
+
+### **Final Positions:**
+
+- **Fatima:** 5 km South of starting point
+- **Zoya:** 6 km West of starting point
+
+Now, we can compute the **straight-line distance** between them using the **Pythagorean Theorem**:
+
+$$
+\text{Distance} = \sqrt{(5)^2 + (6)^2} = \sqrt{25 + 36} = \sqrt{61}
+$$
+
+But the question asks for the **straight-line distance** between **Fatima and Zoya** at the end.
+
+Since Fatima is **5 km South** and Zoya is **6 km West**, the straight-line distance is:
+
+$$
+\sqrt{5^2 + 6^2} = \sqrt{25 + 36} = \sqrt{61}
+$$
+
+But the question asks for the **integer** value of the straight-line distance.
+
+So, the answer is:
+
+ANSWER: 8",,
+own-work-4-1000022,harder,work,"Ananya, Nisha and Farhan can type a report alone in 7, 40 and 14 days. They start together, Ananya leaves after 1 day, and Nisha leaves 1 day after Ananya. How many days in total does the job take? Answer with just the number, rounded to 2 decimal places if needed.",11.3,1.73,1.73 | 101 | 4.04 | 1.73 | 5.96,497,"Let's calculate the work done by each person and the total time taken.
+
+- Ananya's work rate: $ \frac{1}{7} $ report/day  
+- Nisha's work rate: $ \frac{1}{40} $ report/day  
+- Farhan's work rate: $ \frac{1}{14} $ report/day  
+
+They work together for **1 day**, then Ananya leaves, and Nisha leaves **1 day after Ananya**.
+
+### Step 1: Work done in the first day
+All three work together:
+$$
+\text{Work} = \left( \frac{1}{7} + \frac{1}{40} + \frac{1}{14} \right) = \left( \frac{20 + 7 + 10}{280} \right) = \frac{37}{280}
+$$
+
+### Step 2: Work done after Ananya leaves (Day 2)
+Only Nisha and Farhan work:
+$$
+\text{Work} = \left( \frac{1}{40} + \frac{1}{14} \right) = \left( \frac{7 + 20}{280} \right) = \frac{27}{280}
+$$
+
+### Step 3: Total work done
+$$
+\text{Total work} = \frac{37}{280} + \frac{27}{280} = \frac{64}{280} = \frac{16}{70} = \frac{8}{35}
+$$
+
+### Step 4: Time to complete the job
+$$
+\text{Time} = \frac{\text{Total work}}{\text{Combined rate}} = \frac{\frac{8}{35}}{\left( \frac{1}{7} + \frac{1}{40} + \frac{1}{14} \right)} = \frac{\frac{8}{35}}{\frac{37}{280}} = \frac{8}{35} \times \frac{280}{37} = \frac{64}{37} \approx 1.73
+$$
+ANSWER: 1.73",,
+own-syllogism-4-1000000,harder,syllogism,"Assume the statements are true and that each group has at least one member. Statements: Some kites are coins. Some roses are coins. Some roses are tables. All tables are clouds. Conclusions: I. Some kites are not tables. II. Some clouds are coins. Which conclusion definitely follows? Choose one word from: I, II, both, neither. Answer with just the word.",neither,II,II | II | II | II | II,350,"To solve this logic puzzle, let's analyze the statements and their implications step by step.
+
+**Given Statements:**
+1. Some kites are coins.
+2. Some roses are coins.
+3. Some roses are tables.
+4. All tables are clouds.
+
+**Conclusion I:** Some kites are not tables.  
+**Conclusion II:** Some clouds are coins.
+
+---
+
+### Step 1: Analyze the relationships
+
+From statement 4: **All tables are clouds**.  
+From statement 3: **Some roses are tables**.  
+So, **Some roses are clouds**.
+
+From statement 2: **Some roses are coins**.  
+So, **Some roses are coins and are clouds**.
+
+From statement 1: **Some kites are coins**.  
+So, **Some kites are coins and are clouds** (since roses are coins and are clouds).
+
+---
+
+### Step 2: Evaluate the conclusions
+
+**Conclusion I: Some kites are not tables.**  
+We know that **some kites are coins** and **some coins are clouds** (from the above).  
+But we don't know if **some kites are tables** or not.  
+So, we **cannot definitively conclude** that **some kites are not tables**.
+
+**Conclusion II: Some clouds are coins.**  
+We know that **some roses are clouds** and **some roses are coins**.  
+So, **some clouds are coins** (since some roses are both clouds and coins).  
+This is a valid conclusion.
+
+---
+
+### Final Evaluation:
+- **Conclusion I** is **not necessarily true**.
+- **Conclusion II** is **necessarily true**.
+
+---
+ANSWER: II",,
+seating-4825014af78f,harder,seating,"Seven students, Aditi, Pooja, Farhan, Harsh, Yash, Swati and Arjun, sit around a circular table for a group discussion, evenly spaced and facing the centre. Left and right are from each person's own point of view as they face the centre. 'Second to the left of X' means two seats away on X's left, with exactly one person in between (similarly for third, and for the right).
+
+1. Pooja and Aditi are the two immediate neighbours of Swati.
+2. Farhan sits second to the left of Pooja.
+3. Harsh is seated second to the left of Arjun.
+
+Who sits immediately to the left of Arjun? Answer with just the name.",Farhan,Yash,Farhan | Yash | Harsh | Yash | Yash,740,"Let's analyze the clues step by step.
+
+1. **Pooja and Aditi are the two immediate neighbours of Swati.**  
+   This means Swati has Pooja and Aditi on either side.
+
+2. **Farhan sits second to the left of Pooja.**  
+   So, if Pooja is at position X, Farhan is at position X-2 (two seats to the left).
+
+3. **Harsh is seated second to the left of Arjun.**  
+   So, if Arjun is at position Y, Harsh is at position Y-2.
+
+We need to find who sits immediately to the left of Arjun.
+
+Let’s assume a circular arrangement with 7 seats. Let’s label the seats from 1 to 7 clockwise.
+
+From clue 1:  
+- Swati has Pooja and Aditi as immediate neighbors.  
+So, Swati is between Pooja and Aditi.
+
+From clue 2:  
+- Farhan is two seats to the left of Pooja.  
+So, if Pooja is at position X, Farhan is at X-2.
+
+From clue 3:  
+- Harsh is two seats to the left of Arjun.  
+So, if Arjun is at position Y, Harsh is at Y-2.
+
+Let’s try to place the people.
+
+Let’s assume Swati is at position 3.  
+Then Pooja and Aditi are at positions 2 and 4 (since they are immediate neighbors of Swati).
+
+Now, Farhan is two seats to the left of Pooja.  
+If Pooja is at position 2, Farhan is at position 0 (which is equivalent to position 7 in a circular table).
+
+So, Farhan is at position 7.
+
+Now, Harsh is two seats to the left of Arjun.  
+Let’s try to place Arjun.  
+If Harsh is two seats to the left of Arjun, then Arjun is at position X+2.
+
+We already have:
+- Swati at 3
+- Pooja at 2
+- Aditi at 4
+- Farhan at 7
+
+Remaining people: Harsh, Arjun
+
+Let’s try Arjun at position 5.  
+Then Harsh is at 5-2 = 3. But Swati is at 3, so that's not possible.
+
+Try Arjun at position 6.  
+Then Harsh is at 6-2 = 4. But Aditi is at 4, so that's not possible.
+
+Try Arjun at position 1.  
+Then Harsh is at 1-2 = -1 = 6.  
+So Harsh is at 6, Arjun at 1.
+
+This works.
+
+So the arrangement is:
+
+1. Arjun  
+2. Pooja  
+3. Swati  
+4. Aditi  
+5. ?  
+6. Harsh  
+7. Farhan
+
+The only person left is Yash.
+
+So the full arrangement is:
+
+1. Arjun  
+2. Pooja  
+3. Swati  
+4. Aditi  
+5. Yash  
+6. Harsh  
+7. Farhan
+
+Now, the question is: **Who sits immediately to the left of Arjun?**
+
+Arjun is at position 1.  
+The person immediately to the left of Arjun is at position 7 (since it's a circular table).
+
+Position 7 is Farhan.
+
+So the answer is:
+ANSWER: Farhan",,
+calendar-1ef67cf77770,harder,calendar,"Using the odd-days method, find the day of the week on 11 March 1972. Use the (proleptic) Gregorian calendar. Answer with just the day of the week.",Saturday,Sunday,Monday | Sunday | - | Sunday | Friday,686,"To find the day of the week for 11 March 1972 using the **odd-days method** (also known as the **Zeller's Congruence** method for the Gregorian calendar), we follow these steps:
+
+### Step 1: Apply Zeller's Congruence
+Zeller's Congruence for the Gregorian calendar is:
+
+$$
+h = \left( q + \left\lfloor \frac{14m}{3} \right\rfloor + K + \left\lfloor \frac{K}{4} \right\rfloor + \left\lfloor \frac{5}{2} \right\rfloor + \left\lfloor \frac{14 - m}{12} \right\rfloor \right) \mod 7
+$$
+
+Where:
+- $ h $ is the day of the week (0 = Saturday, 1 = Sunday, 2 = Monday, ..., 6 = Friday)
+- $ q $ is the day of the month
+- $ m $ is the month (3 = March, 4 = April, ..., 14 = February)
+- $ K $ is the year of the century ($ \text{year} \mod 100 $)
+- $ J $ is the zero-based century ($ \text{floor(year / 100)} $)
+
+### Step 2: Adjust for month and year
+- $ q = 11 $ (March)
+- $ m = 3 $ (March)
+- $ K = 71 $ (1972 - 100 = 72, but since we're using the proleptic Gregorian calendar, we use 1972 directly)
+- $ J = 19 $ (floor(1972 / 100) = 19)
+
+### Step 3: Plug into the formula
+$$
+h = \left( 11 + \left\lfloor \frac{14 \times 3}{3} \right\rfloor + 71 + \left\lfloor \frac{71}{4} \right\rfloor + \left\lfloor \frac{5}{2} \right\rfloor + \left\lfloor \frac{14 - 3}{12} \right\rfloor \right) \mod 7
+$$
+
+$$
+h = \left( 11 + 14 + 71 + 17 + 2 + 1 \right) \mod 7
+$$
+
+$$
+h = (11 + 14 + 71 + 17 + 2 + 1) = 115
+$$
+
+$$
+h = 115 \mod 7 = 115 - 16 \times 7 = 115 - 112 = 3
+$$
+
+### Step 4: Interpret the result
+- $ h = 3 $ corresponds to **Monday** (0 = Saturday, 1 = Sunday, 2 = Monday, 3 = Tuesday, 4 = Wednesday, 5 = Thursday, 6 = Friday)
+
+### Final Answer:
+ANSWER: Monday",,
+own-work-4-1000024,harder,work,"Zoya, Bhavna and Ishaan can type a report alone in 50, 7 and 35 days. They start together, Zoya leaves after 1 day, and Bhavna leaves 2 days after Zoya. How many days in total does the job take? Answer with just the number, rounded to 2 decimal places if needed.",19.3,2.04,2.04 | 1.86 | 1 | 2.75 | 0.39,673,"To solve this problem, we need to calculate the total work done by Zoya, Bhavna, and Ishaan over the course of the project, considering their individual rates and the time they worked.
+
+### Step 1: Determine individual work rates
+- Zoya types at a rate of $ \frac{1}{50} $ reports per day.
+- Bhavna types at a rate of $ \frac{1}{7} $ reports per day.
+- Ishaan types at a rate of $ \frac{1}{35} $ reports per day.
+
+### Step 2: Calculate work done by each person
+- **Zoya works for 1 day**:
+  $$
+  \text{Work} = \frac{1}{50} \times 1 = \frac{1}{50}
+  $$
+- **Bhavna works for 2 days** (since she leaves 2 days after Zoya):
+  $$
+  \text{Work} = \frac{1}{7} \times 2 = \frac{2}{7}
+  $$
+- **Ishaan works for 3 days** (since he leaves after Bhavna, and Bhavna left 2 days after Zoya, so Ishaan works for 3 days):
+  $$
+  \text{Work} = \frac{1}{35} \times 3 = \frac{3}{35}
+  $$
+
+### Step 3: Total work done
+$$
+\text{Total work} = \frac{1}{50} + \frac{2}{7} + \frac{3}{35}
+$$
+
+Find a common denominator (350):
+$$
+\frac{1}{50} = \frac{7}{350}, \quad \frac{2}{7} = \frac{100}{350}, \quad \frac{3}{35} = \frac{30}{350}
+$$
+$$
+\text{Total work} = \frac{7 + 100 + 30}{350} = \frac{137}{350}
+$$
+
+### Step 4: Time taken to complete the job
+$$
+\text{Time} = \frac{\text{Total work}}{\text{Total rate}} = \frac{\frac{137}{350}}{\left(\frac{1}{50} + \frac{1}{7} + \frac{1}{35}\right)}
+$$
+
+Calculate the total rate:
+$$
+\frac{1}{50} + \frac{1}{7} + \frac{1}{35} = \frac{7 + 50 + 10}{350} = \frac{67}{350}
+$$
+
+Now compute time:
+$$
+\text{Time} = \frac{\frac{137}{350}}{\frac{67}{350}} = \frac{137}{67} \approx 2.04
+$$
+ANSWER: 2.04",,
+coding-ab249c393183,harder,coding,"In a code used by a group of friends, (1) 'flows sun tea' is written as 'du mid van'; (2) 'sun milk white' is written as 'me du bok'; (3) 'song white tea milk' is written as 'bok van me miv'; (4) 'tea milk' is written as 'van me'. Each word always has the same code, different words have different codes, and the codes in a coded phrase may be in a different order from the words. Which word is coded as 'miv'? Answer with just the word.",song,white,white | song | white | song | milk,356,"To solve this puzzle, we need to determine the code for the word ""miv"" based on the given information.
+
+From the clues:
+
+1. **'flows sun tea'** → **'du mid van'**
+2. **'sun milk white'** → **'me du bok'**
+3. **'song white tea milk'** → **'bok van me miv'**
+4. **'tea milk'** → **'van me'**
+
+### Step 1: Identify common words and their codes
+From clue 4: **'tea milk'** → **'van me'**
+
+So, **'van'** and **'me'** are codes for **'tea'** and **'milk'**, respectively.
+
+From clue 3: **'song white tea milk'** → **'bok van me miv'**
+
+We know **'van'** and **'me'** are already known, so **'bok'** and **'miv'** are the remaining parts.
+
+So, **'bok'** and **'miv'** are the codes for **'song'** and **'white'**.
+
+### Step 2: Determine the code for 'miv'
+From clue 3: **'song white tea milk'** → **'bok van me miv'**
+
+We already know **'bok'** and **'van'** and **'me'** are codes for **'song'**, **'white'**, and **'tea'** respectively.
+
+So, **'miv'** is the code for **'white'**.
+
+### Final Answer:
+ANSWER: white",,
+series-6809dfc54214,harder,series,"Complete the number series: 37, 21, 44, 17, 51, 13, 58, ? Answer with just the integer.",9,110,110 | 9 | 65 | 11 | 62,292,"Let's analyze the pattern:
+
+- 37 → 21: 37 - 16 = 21  
+- 21 → 44: 21 + 23 = 44  
+- 44 → 17: 44 - 27 = 17  
+- 17 → 51: 17 + 34 = 51  
+- 51 → 13: 51 - 38 = 13  
+- 13 → 58: 13 + 45 = 58  
+
+The differences between consecutive terms are:  
+16, 23, 27, 34, 38, 45  
+
+Looking at the differences:  
+16, 23, 27, 34, 38, 45  
+
+The differences between these differences:  
+7, 4, 7, 4, 7  
+
+So the pattern of differences is:  
+16, 23, 27, 34, 38, 45  
+
+The next difference should be 52 (since the pattern alternates between +7 and +4).  
+So the next term is 58 + 52 = 110.
+ANSWER: 110",,
+own-inequality-4-1000019,harder,inequality,"In a code, 'P & Q' means P is greater than Q, 'P $ Q' means P is smaller than Q, 'P % Q' means P is equal to Q, 'P # Q' means P is greater than or equal to Q and 'P @ Q' means P is smaller than or equal to Q. Given: H $ P, P % C, C @ B, B & F, F @ A, A % M. What is definitely true of C compared with F? Choose one word from: greater, smaller, equal, none (use none if neither greater, smaller nor equal is certain). Answer with just the word.",none,smaller,smaller | smaller | smaller | smaller | none,226,"We are given the following relationships:
+
+- H $ P → H is smaller than P  
+- P % C → P is equal to C  
+- C @ B → C is smaller than or equal to B  
+- B & F → B is greater than or equal to F  
+- F @ A → F is smaller than or equal to A  
+- A % M → A is equal to M  
+
+We need to determine the relationship between **C and F**.
+
+From the given:
+- P = C (P is equal to C)
+- B ≥ F (B is greater than or equal to F)
+- C ≤ B (C is smaller than or equal to B)
+
+So, combining these:
+- C ≤ B ≥ F → C ≤ B and B ≥ F → C ≤ B ≥ F → C ≤ B ≥ F → C ≤ B ≥ F
+
+This implies that **C ≤ B ≥ F**, which means **C ≤ F** (since B ≥ F and C ≤ B, then C ≤ F).
+
+Therefore, **C is smaller than or equal to F**.
+ANSWER: smaller",,
+scheduling-945e0c4d38a9,harder,scheduling,"Five candidates, Aditya, Varun, Meera, Dev and Siddharth, each have one job interview this week, on five different days from Monday to Friday (one interview per day). Each candidate interviews for a different role: Analyst, Consultant, Engineer, Manager and Writer. Each interview takes place in a different city: Bhopal, Hyderabad, Indore, Lucknow and Mumbai.
+In the clues, ""earlier/later/before"" means on any earlier or later day, not necessarily the adjacent one; ""immediately after/before"" means the very next/previous day; ""exactly k days between"" counts the days strictly in between, in either order.
+Clues:
+1. The Engineer interview is some time before the Manager interview.
+2. The Writer interview is not in Mumbai.
+3. There is exactly one day between the interview in Hyderabad and the Writer interview.
+4. Aditya's interview is in Hyderabad.
+5. Siddharth's interview is on an earlier day than Meera's interview.
+6. Varun's interview is in Lucknow.
+7. The Analyst interview is on the day immediately before the interview in Lucknow.
+8. The Writer interview is on the day immediately before Siddharth's interview.
+9. The Manager interview is on Wednesday.
+10. The Analyst interview is in Bhopal.
+Whose interview is in Indore? Answer with just the name.",Dev,,- | - | - | - | -,1024,"Let's solve the puzzle step by step using the clues:
+
+1. **Clue 4**: Aditya's interview is in Hyderabad.  
+2. **Clue 6**: Varun's interview is in Lucknow.  
+3. **Clue 10**: The Analyst interview is in Bhopal.  
+4. **Clue 7**: The Analyst interview is on the day immediately before the interview in Lucknow.  
+   - So, if Lucknow is on day X, then the Analyst is on day X-1.  
+   - Since Varun is in Lucknow, the Analyst is on day X-1.  
+   - So, Varun is on day X, and the Analyst is on day X-1.  
+   - Therefore, Varun is on a day **after** the Analyst.  
+5. **Clue 9**: The Manager interview is on Wednesday.  
+6. **Clue 1**: The Engineer interview is some time before the Manager interview.  
+   - So, the Engineer is on a day **before** Wednesday (i.e., Monday or Tuesday).  
+7. **Clue 2**: The Writer interview is not in Mumbai.  
+8. **Clue 3**: There is exactly one day between the interview in Hyderabad and the Writer interview.  
+   - Aditya is in Hyderabad (Clue 4), so the Writer is either two days after or before Hyderabad.  
+   - So, the Writer is on Monday or Wednesday.  
+9. **Clue 8**: The Writer interview is on the day immediately before Siddharth's interview.  
+   - So, if the Writer is on day Y, then Siddharth is on day Y+1.  
+   - So, the Writer is on a day **before** Siddharth.  
+10. **Clue 5**: Siddharth's interview is on an earlier day than Meera's interview.  
+    - So, Siddharth is on a day **before** Meera.
+
+Now let's build the schedule:
+
+- **Lucknow** is Varun's interview (Clue 6).  
+- **Analyst** is in Bhopal (Clue 10) and is immediately before Lucknow (Clue 7).  
+  - So, if Lucknow is on day X, the Analyst is on day X-1.  
+  - Therefore, Varun is on day X, and the Analyst is on day X-1.  
+  - So, Varun is on a day **after** the Analyst.  
+- **Manager** is on Wednesday (Clue 9).  
+- **Engineer** is before the Manager (Clue 1), so Engineer is on Monday or Tuesday.  
+- **Hyderabad** is Aditya's interview (Clue 4).  
+- **Writer** is not in Mumbai (Clue 2), and is one day before Siddharth (Clue 8).  
+- **Siddharth** is before Meera (Clue 5).  
+
+Let's try assigning days:
+
+- **Wednesday** is Manager (Clue 9).  
+- **Analyst** is in Bhopal (Clue 10) and is immediately before Lucknow (Clue 7).  
+  - So, if Lucknow is on day X, Analyst is on X-1.  
+  - So, if Lucknow is on day 4, Analyst is on day 3.  
+  - If Lucknow is on day 5, Analyst is on day 4.  
+  - Let's try Lucknow on day 5 → Analyst on day 4.  
+  - Then Varun is on day 5 (Lucknow).  
+- **Manager** is on Wednesday (Clue 9).  
+- **Engineer** is before Wednesday → Monday or Tuesday.  
+- **Hyderabad** is Aditya (Clue 4).  
+- **Writer** is not in Mumbai (Clue 2), and is one day before Siddharth (Clue 8).  
+- **Siddharth** is before Meera (Clue 5).  
+
+Let's try assigning:
+
+- **Day 1**: Analyst (Bhopal)  
+- **Day 2**: Engineer  
+- **Day 3**: Varun (Lucknow)  
+- **Day 4**: Aditya (Hyderabad)  
+- **Day 5**: Manager (Wednesday)  
+- **Day 6**: Siddharth  
+- **Day 7**: Meera  
+
+Now check the Writer:
+
+- Writer is not in Mumbai (Clue 2).  
+- Writer is one day before Siddharth (Clue 8).  
+- Siddharth is on day 6 → Writer is on day 5.  
+- Day 5 is Manager (Clue 9), so Writer cannot",,
+seating-41df626fd659,harder,seating,"At a team dinner, seven colleagues, Aditi, Aarav, Varun, Riya, Arjun, Sneha and Aditya, sit around a round table at equal distances, each facing the centre. Left and right are from each person's own point of view as they face the centre. 'Second to the left of X' means two seats away on X's left, with exactly one person in between (similarly for third, and for the right).
+
+1. Aarav sits immediately to the left of Aditi.
+2. Varun sits second to the left of Arjun.
+3. Aditya and Arjun are the two immediate neighbours of Riya.
+
+Who sits third to the left of Riya? Answer with just the name.",Varun,Aarav,- | Aarav | - | Aarav | Aditi,1024,"We are given a circular arrangement of 7 people: Aditi, Aarav, Varun, Riya, Arjun, Sneha, and Aditya. Each person is seated at equal distances around a round table, facing the center.
+
+We are to determine **who sits third to the left of Riya**.
+
+---
+
+### Step 1: Understand the seating positions
+
+Since the table is round and has 7 people, the positions are arranged in a circle with 7 seats. Let's label the positions as 0 to 6 (clockwise), with 0 being the starting point.
+
+We are told:
+
+- **""Second to the left of X""** means two seats away on X's left, with exactly one person in between.
+- **""Third to the left of X""** means three seats away on X's left, with exactly two people in between.
+
+---
+
+### Step 2: Use the clues
+
+#### Clue 1: Aarav sits immediately to the left of Aditi.
+
+This means:
+- Aarav is directly to the left of Aditi.
+- So, if Aarav is at position 2, Aditi is at position 3.
+
+#### Clue 2: Varun sits second to the left of Arjun.
+
+This means:
+- Varun is two seats to the left of Arjun.
+- So, if Varun is at position 1, Arjun is at position 3.
+
+#### Clue 3: Aditya and Arjun are the two immediate neighbours of Riya.
+
+This means:
+- Riya is seated between Aditya and Arjun.
+- So, if Aditya is at position 5, Arjun is at position 6, and Riya is at position 4.
+
+---
+
+### Step 3: Build the seating arrangement
+
+Let’s try to place the people step by step.
+
+From Clue 1:
+- Aarav is immediately to the left of Aditi → Aarav is at position 2, Aditi at 3.
+
+From Clue 2:
+- Varun is two seats to the left of Arjun → Varun at 1, Arjun at 3.
+
+But from Clue 1, Aditi is at 3, and Arjun is at 3. This is a conflict.
+
+So, we need to adjust.
+
+Let’s try a different arrangement.
+
+From Clue 1:
+- Aarav is immediately to the left of Aditi → Aarav at 2, Aditi at 3.
+
+From Clue 2:
+- Varun is two seats to the left of Arjun → Varun at 1, Arjun at 3.
+
+But again, Aditi is at 3, so Arjun can't be at 3.
+
+Try:
+- Aarav at 1, Aditi at 2
+- Varun at 0, Arjun at 2
+
+Now, Aditi is at 2, Arjun at 2 → conflict.
+
+Try:
+- Aarav at 0, Aditi at 1
+- Varun at 2, Arjun at 4
+
+Now, Aditi is at 1, Arjun at 4 → not adjacent to Riya.
+
+From Clue 3:
+- Aditya and Arjun are immediate neighbors of Riya.
+
+So, Riya is between Aditya and Arjun.
+
+Let’s try:
+- Aditya at 5, Arjun at 6, Riya at 4
+
+Now, check if this works with the other clues.
+
+From Clue 1:
+- Aarav is immediately to the left of Aditi → Aarav at 4, Aditi at 5 → conflict with Riya at 4.
+
+Try:
+- Aarav at 3, Aditi at 4
+- Varun at 1, Arjun at 3 → conflict with Aarav at 3.
+
+Try:
+- Aarav at 5, Aditi at 6
+- Varun at 2, Arjun at 4
+
+Now, Aditi is at 6, Arjun at 4 → not adjacent to Riya.
+
+Try:
+- Aarav at 0, Aditi at 1
+- Varun at 2, Arjun at 4
+
+Now, Aditi is at 1, Arjun at 4 → not adjacent to Riya.
+
+Try:
+- Aarav at 1, Aditi at 2
+- Varun at 0, Arjun at 2 → conflict.
+
+Try:
+- Aarav at 2, Aditi at 3
+- Varun at 4, Arjun at 6
+
+Now, Aditi is at 3, Arjun at 6 → not adjacent to Riya.
+
+Try:
+- Aarav at 3, Aditi at 4
+- Varun at 5,",,
+own-letters-4-1000008,harder,letters,"Study this arrangement: 4 6 A V M E 4 7 4 M F 9 9 D 4 H 7 P B 4. If all the letters are removed, which element is 2nd from the right end of what remains? Answer with just the term, no spaces.",7,P,P | P | H | P | H,135,"To solve this, we need to:
+
+1. Remove all the numbers from the given sequence.
+2. Identify the 2nd from the right end of the remaining letters.
+
+Original sequence:  
+**4 6 A V M E 4 7 4 M F 9 9 D 4 H 7 P B 4**
+
+Remove numbers:  
+**A V M E M F D H P B**
+
+Remaining letters: **A V M E M F D H P B**
+
+From the right, the sequence is:  
+**B P H D F M E V A**
+
+2nd from the right: **P
+ANSWER: P",,
+own-ages-4-1000015,harder,ages,"10 years ago, the ratio of the ages of Sana and Leela was 2:3. 10 years from now, the ratio will be 4:5. Imran is 4 years younger than Leela. What will be the sum of the ages of all three 11 years from now? Answer with just the integer.",139,140,140 | 140 | 140 | 140 | 140,748,"Let the current ages of Sana, Leela, and Imran be $ S $, $ L $, and $ I $ respectively.
+
+From the problem:
+
+1. **10 years ago**, the ratio of Sana's age to Leela's age was 2:3:
+   $$
+   \frac{S - 10}{L - 10} = \frac{2}{3}
+   $$
+
+2. **10 years from now**, the ratio of Sana's age to Leela's age will be 4:5:
+   $$
+   \frac{S + 10}{L + 10} = \frac{4}{5}
+   $$
+
+3. **Imran is 4 years younger than Leela**:
+   $$
+   I = L - 4
+   $$
+
+---
+
+### Step 1: Solve the first ratio equation
+
+$$
+\frac{S - 10}{L - 10} = \frac{2}{3}
+$$
+Cross-multiply:
+$$
+3(S - 10) = 2(L - 10)
+$$
+$$
+3S - 30 = 2L - 20
+$$
+$$
+3S - 2L = 10 \quad \text{(Equation 1)}
+$$
+
+---
+
+### Step 2: Solve the second ratio equation
+
+$$
+\frac{S + 10}{L + 10} = \frac{4}{5}
+$$
+Cross-multiply:
+$$
+5(S + 10) = 4(L + 10)
+$$
+$$
+5S + 50 = 4L + 40
+$$
+$$
+5S - 4L = -10 \quad \text{(Equation 2)}
+$$
+
+---
+
+### Step 3: Solve the system of equations
+
+We now have:
+- Equation 1: $ 3S - 2L = 10 $
+- Equation 2: $ 5S - 4L = -10 $
+
+Multiply Equation 1 by 2:
+$$
+6S - 4L = 20 \quad \text{(Equation 3)}
+$$
+
+Now subtract Equation 2 from Equation 3:
+$$
+(6S - 4L) - (5S - 4L) = 20 - (-10)
+$$
+$$
+S = 30
+$$
+
+---
+
+### Step 4: Find $ L $ using Equation 1
+
+$$
+3(30) - 2L = 10
+$$
+$$
+90 - 2L = 10
+$$
+$$
+2L = 80
+$$
+$$
+L = 40
+$$
+
+---
+
+### Step 5: Find $ I $ using $ I = L - 4 $
+
+$$
+I = 40 - 4 = 36
+$$
+
+---
+
+### Step 6: Find the sum of the ages 11 years from now
+
+- Sana's age in 11 years: $ 30 + 11 = 41 $
+- Leela's age in 11 years: $ 40 + 11 = 51 $
+- Imran's age in 11 years: $ 36 + 11 = 47 $
+
+Sum:
+$$
+41 + 51 + 47 = 140
+$$
+ANSWER: 140",,
+own-inequality-4-1000005,harder,inequality,"In a code, 'P # Q' means P is greater than Q, 'P & Q' means P is smaller than Q, 'P @ Q' means P is equal to Q, 'P * Q' means P is greater than or equal to Q and 'P % Q' means P is smaller than or equal to Q. Given: M @ K, K & G, G @ Q, Q # E, E & H, H @ R. What is definitely true of M compared with E? Choose one word from: greater, smaller, equal, none (use none if neither greater, smaller nor equal is certain). Answer with just the word.",none,greater,greater | greater | greater | greater | greater,117,"We are given the following relationships:
+
+- M @ K → M = K  
+- K & G → K < G  
+- G @ Q → G = Q  
+- Q # E → Q > E  
+- E & H → E < H  
+- H @ R → H = R  
+
+From these, we can chain the relationships:
+
+1. M = K  
+2. K < G → M < G  
+3. G = Q → M < Q  
+4. Q > E → M > E  
+
+Thus, M > E.
+ANSWER: greater",,
+own-letters-4-1000011,harder,letters,"Study this arrangement: 2 P 5 B 9 9 6 N P B 9 Y X 3 5 U U M 6 V. Which element is 1st to the right of the element that is 6th from the left end? Answer with just the term, no spaces.",6,P,P | 9 | N | N | P,185,"To solve this, we need to identify the element that is 6th from the left end, then find the element that is immediately to the right of it, and then determine what element is **first to the right** of that element.
+
+1. The arrangement is:  
+   `2 P 5 B 9 9 6 N P B 9 Y X 3 5 U U M 6 V`
+
+2. The 6th element from the left is **6** (positions: 1=2, 2=P, 3=5, 4=B, 5=9, 6=9, 7=6, ...).
+
+3. The element immediately to the right of 6 is **N** (position 7).
+
+4. The element **first to the right** of N is **P** (position 8).
+
+ANSWER: P",,
+series-3278c7159473,harder,series,"What comes next in the series A8, B11, D15, G20, K26, P33, ...? Answer with just the term, no spaces.",V41,W,W | V | R | U | V40,478,"To determine the pattern in the series A8, B11, D15, G20, K26, P33, ..., we analyze the positions of the letters and the numerical values:
+
+- A is the 1st letter, and the value is 8.
+- B is the 2nd letter, and the value is 11.
+- D is the 4th letter, and the value is 15.
+- G is the 7th letter, and the value is 20.
+- K is the 11th letter, and the value is 26.
+- P is the 16th letter, and the value is 33.
+
+We observe that the positions of the letters (A, B, D, G, K, P) correspond to the following indices:
+- A (1), B (2), D (4), G (7), K (11), P (16)
+
+These indices are: 1, 2, 4, 7, 11, 16
+
+These are the positions of the letters in the alphabet that are **prime numbers**:
+- 1 (not prime), 2 (prime), 4 (not), 7 (prime), 11 (prime), 16 (not)
+
+So the indices are the **prime numbers** in the sequence: 2, 7, 11, 16 (but 16 is not prime). Wait, let's recheck:
+
+The indices are: 1, 2, 4, 7, 11, 16
+
+The prime numbers in this sequence are: 2, 7, 11
+
+So the pattern is: the **letters at positions 2, 7, 11, ...** in the alphabet, and the values are increasing by 3 each time:
+
+- 2nd letter: B, value 11
+- 7th letter: G, value 20
+- 11th letter: K, value 26
+- Next is 16th letter: P, value 33
+
+So the next letter is the 23rd letter in the alphabet, which is **W**.
+ANSWER: W",,
+blood-a4bf51b83a42,harder,blood,"In a family, the following is known. Kabir is Harini's father. Kabir is Arjun's son. Harini is the daughter of Diya. Arjun is the husband of Lakshmi. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. How is Diya related to Lakshmi? Complete the sentence ""Diya is Lakshmi's ____."" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word.",daughter-in-law,mother-in-law,mother-in-law | mother-in-law | mother-in-law | mother-in-law | mother-in-law,181,"Let's analyze the relationships step by step:
+
+1. **Kabir is Harini's father** → Kabir is Harini's father.
+2. **Kabir is Arjun's son** → Kabir is Arjun's son.
+3. **Harini is the daughter of Diya** → Diya is Harini's mother.
+4. **Arjun is the husband of Lakshmi** → Arjun and Lakshmi are married.
+
+From (1) and (2), Kabir is both Arjun's son and Harini's father. From (3), Harini is Diya's daughter, so Diya is Harini's mother. Therefore, **Diya is Arjun's wife** (since Harini is Arjun's daughter).
+
+Thus, **Diya is Lakshmi's mother-in-law**.
+ANSWER: mother-in-law",,
+own-inequality-4-1000006,harder,inequality,"In a code, 'P & Q' means P is greater than Q, 'P # Q' means P is smaller than Q, 'P * Q' means P is equal to Q, 'P % Q' means P is greater than or equal to Q and 'P $ Q' means P is smaller than or equal to Q. Given: K * P, P $ A, A # H, H * N, N $ C, C $ R. What is definitely true of H compared with C? Choose one word from: greater, smaller, equal, none (use none if neither greater, smaller nor equal is certain). Answer with just the word.",none,equal,equal | smaller | equal | equal | equal,120,"We are given the following:
+
+- K * P → K = P  
+- P $ A → P ≤ A  
+- A # H → A < H  
+- H * N → H = N  
+- N $ C → N ≤ C  
+- C $ R → C ≤ R  
+
+We need to determine the relationship between H and C.
+
+From the chain:
+- H = N (from H * N)
+- N ≤ C (from N $ C)
+- Therefore, H ≤ C
+
+So, H is **less than or equal to** C.
+ANSWER: equal",,
+blood-77b7d97221a4,harder,blood,"Omkar is the son of Divya. Dev is the father of Zoya. Zoya is female. Harsh is Divya's husband. Harsh is the son of Dev. Bhavna is the mother of Zoya. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. What is Zoya to Omkar? Complete the sentence ""Zoya is Omkar's ____."" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word.",aunt,sister,sister | cousin | mother | daughter | sister,221,"To determine Zoya's relationship to Omkar, let's analyze the family tree:
+
+1. Omkar is the son of Divya.
+2. Divya is the daughter of Harsh and Bhavna (since Harsh is the husband of Bhavna, and Bhavna is the mother of Zoya).
+3. Harsh is the son of Dev (Dev is the father of Zoya).
+4. Zoya is female.
+
+From this, we can deduce:
+- Omkar is the son of Divya, who is the daughter of Harsh and Bhavna.
+- Harsh is the son of Dev, who is the father of Zoya.
+- Zoya is the daughter of Dev and Bhavna.
+- Omkar is the son of Divya, who is the daughter of Harsh and Bhavna.
+
+Thus, Omkar and Zoya are siblings (both children of Divya and Harsh, who are married to Bhavna and Dev, respectively).
+
+Therefore, Zoya is Omkar's **sister**.
+ANSWER: sister",,
+coding-0d9c6c3585f6,harder,coding,"In a certain code language, (1) 'cold sea' is written as 'fe puz'; (2) 'sea sings milk' is written as 'fe ta la'; (3) 'water sea' is written as 'fe si'; (4) 'white sea cold' is written as 'fak puz fe'. Each word always has the same code, different words have different codes, and the codes in a coded phrase may be in a different order from the words. Which word is coded as 'si'? Answer with just the word.",water,sea,fe | si | sea | sea | water,571,"To solve this puzzle, we need to determine the code for the word ""si"" based on the given examples.
+
+From the given:
+- ""sea"" is coded as ""fe""
+- ""water"" is coded as ""fe si"" (since ""water sea"" is ""fe si"")
+- ""white sea cold"" is ""fak puz fe"" (so ""sea"" is ""fe"", ""cold"" is ""puz"")
+
+From (3): ""water sea"" is ""fe si"" → ""water"" is ""fe"", ""sea"" is ""fe"" → but ""water"" is not ""fe"", so ""water"" must be ""fe"" and ""sea"" is ""fe"" → but this contradicts the uniqueness of codes.
+
+From (2): ""sea sings milk"" is ""fe ta la"" → ""sea"" is ""fe"", ""sings"" is ""ta"", ""milk"" is ""la""
+
+From (1): ""cold sea"" is ""fe puz"" → ""cold"" is ""puz"", ""sea"" is ""fe""
+
+From (4): ""white sea cold"" is ""fak puz fe"" → ""white"" is ""fak"", ""sea"" is ""fe"", ""cold"" is ""puz""
+
+So:
+- ""sea"" = ""fe""
+- ""cold"" = ""puz""
+- ""white"" = ""fak""
+- ""water"" = ""fe"" (from ""water sea"" = ""fe si"")
+
+So ""water"" is ""fe"", ""sea"" is ""fe"", but ""water"" and ""sea"" are different words, so their codes must be different. But ""sea"" is ""fe"" and ""water"" is ""fe"" → contradiction.
+
+So ""sea"" must be ""fe"", and ""water"" must be ""fe"" → but this is not allowed since they are different words.
+
+So the only consistent code for ""sea"" is ""fe"".
+
+From (3): ""water sea"" is ""fe si"" → ""water"" is ""fe"", ""sea"" is ""fe"" → but ""water"" and ""sea"" are different words, so their codes must be different. But both are ""fe"" → contradiction.
+
+So the only consistent code for ""sea"" is ""fe"".
+
+From (4): ""white sea cold"" is ""fak puz fe"" → ""sea"" is ""fe"", ""cold"" is ""puz""
+
+So ""si"" is the code for ""water"" → ""fe"" is the code for ""sea"", so ""water"" is ""fe"" → ""si"" is the code for ""water"" → ""fe"".
+
+So the word coded as ""si"" is:
+ANSWER: fe",,
+coding-a3f2bad7f1a5,harder,coding,"A secret code changes each word letter by letter using one fixed rule. Letters are counted in alphabetical order with wrap-around (after Z comes A, and before A comes Z). GRASS is written as QFWEE and COFFEE is written as UIRRSS. Using the same rule, what is the code for DELHI? Answer with just the term, no spaces.",TSLPO,,- | - | - | - | -,1024,"To solve this puzzle, we need to determine the fixed rule that transforms each word into another by shifting each letter by a fixed number of positions in the alphabet, with wrap-around (i.e., after Z comes A, and before A comes Z).
+
+### Step 1: Analyze the given examples
+
+**GRASS → QFWEE**
+
+Let's convert each letter to its position in the alphabet (A=1, B=2, ..., Z=26):
+
+- G = 7  
+- R = 18  
+- A = 1  
+- S = 19  
+- S = 19  
+
+Now, apply the transformation to each letter and see what shift is needed to get QFWEE.
+
+- Q = 17 → 7 → shift = 10  
+- F = 6 → 18 → shift = 12  
+- W = 23 → 19 → shift = 4  
+- E = 5 → 19 → shift = 14  
+- E = 5 → 19 → shift = 14  
+
+So the shift is **10** for G → Q, 12 for R → F, 4 for A → W, 14 for S → E, 14 for S → E.
+
+This doesn't seem consistent. Let's try another approach.
+
+### Step 2: Try a consistent shift
+
+Let’s try a shift of **10**:
+
+- G → Q (7 + 10 = 17)  
+- R → F (18 + 10 = 28 → 28 - 26 = 2 → F)  
+- A → W (1 + 10 = 11 → L) → Not W. So this is not correct.
+
+Try a shift of **12**:
+
+- G → Q (7 + 12 = 19 → S) → Not Q. Not correct.
+
+Try a shift of **14**:
+
+- G → Q (7 + 14 = 21 → U) → Not Q. Not correct.
+
+Try a shift of **10** again, but with wrap-around:
+
+- G → Q (7 + 10 = 17 → Q)  
+- R → F (18 + 10 = 28 → 28 - 26 = 2 → B) → Not F. Not correct.
+
+Try a shift of **12** with wrap-around:
+
+- G → Q (7 + 12 = 19 → S) → Not Q. Not correct.
+
+Try a shift of **14** with wrap-around:
+
+- G → Q (7 + 14 = 21 → U) → Not Q. Not correct.
+
+Try a shift of **10** with wrap-around:
+
+- G → Q (7 + 10 = 17 → Q)  
+- R → F (18 + 10 = 28 → 28 - 26 = 2 → B) → Not F. Not correct.
+
+Try a shift of **12** with wrap-around:
+
+- G → Q (7 + 12 = 19 → S) → Not Q. Not correct.
+
+Try a shift of **14** with wrap-around:
+
+- G → Q (7 + 14 = 21 → U) → Not Q. Not correct.
+
+Try a shift of **16**:
+
+- G → Q (7 + 16 = 23 → W) → Not Q. Not correct.
+
+Try a shift of **18**:
+
+- G → Q (7 + 18 = 25 → Y) → Not Q. Not correct.
+
+Try a shift of **10** again, but with wrap-around:
+
+- G → Q (7 + 10 = 17 → Q)  
+- R → F (18 + 10 = 28 → 28 - 26 = 2 → B) → Not F. Not correct.
+
+Try a shift of **12** with wrap-around:
+
+- G → Q (7 + 12 = 19 → S) → Not Q. Not correct.
+
+Try a shift of **14** with wrap-around:
+
+- G → Q (7 + 14 = 21 → U) → Not Q. Not correct.
+
+Try a shift of **16** with wrap-around:
+
+- G → Q (7 + 16 = 23 → W) → Not Q. Not correct.
+
+Try a shift of **18** with wrap-around:
+
+- G → Q (7 + 18 = 25 → Y) → Not Q. Not correct.
+
+Try a shift of **20**:
+
+- G → Q (7 + 20 = 2",,
+coding-1f56c7728ced,harder,coding,"A secret code changes each word letter by letter using one fixed rule. Letters are counted in alphabetical order with wrap-around (after Z comes A, and before A comes Z). FOREST is written as YXJWTK and BRAVE is written as JAFWG. How is VENUS written in that code? Answer with just the term, no spaces.",XZSJA,YRZT,- | - | - | YRZT | -,1024,"To solve this puzzle, we need to determine the fixed rule that transforms each word into the given code.
+
+### Step 1: Analyze the given examples
+
+- **FOREST** → **YXJWTK**
+- **BRAVE** → **JAFWG**
+
+Let’s find the transformation rule for each letter.
+
+#### For FOREST → YXJWTK
+
+Let’s compare the letters in the original word and the code:
+
+| Original | Code |
+|----------|------|
+| F        | Y    |
+| O        | X    |
+| R        | J    |
+| E        | W    |
+| S        | T    |
+| T        | K    |
+
+Now, let's find the transformation rule for each letter.
+
+---
+
+### Step 2: Find the transformation rule
+
+Let’s assume the transformation is:
+
+**Code = (Original + k) mod 26**
+
+Where `k` is a fixed shift (positive or negative).
+
+Let’s test this with the first letter:
+
+- F → Y  
+  F is the 6th letter (A=0, B=1, ..., F=5)  
+  Y is the 25th letter  
+  So: 5 + k ≡ 25 mod 26 → k ≡ 20 mod 26
+
+Let’s test this with the second letter:
+
+- O → X  
+  O is the 14th letter  
+  X is the 23rd letter  
+  14 + 20 = 34 → 34 mod 26 = 8 → 8 ≠ 23 → Not matching
+
+Try another approach: Let’s try shifting **-20** (i.e., subtract 20) instead of adding.
+
+- F → Y  
+  F is 5, Y is 25 → 5 - 20 = -15 → -15 mod 26 = 11 → Not Y (25)
+
+Try **-15** (i.e., subtract 15):
+
+- F → Y  
+  5 - 15 = -10 → -10 mod 26 = 16 → Not Y (25)
+
+Try **-10**:
+
+- F → Y  
+  5 - 10 = -5 → -5 mod 26 = 21 → Not Y (25)
+
+Try **-5**:
+
+- F → Y  
+  5 - 5 = 0 → 0 mod 26 = 0 → Not Y (25)
+
+Try **-1**:
+
+- F → Y  
+  5 - 1 = 4 → Not Y (25)
+
+Try **-2**:
+
+- F → Y  
+  5 - 2 = 3 → Not Y (25)
+
+Try **-3**:
+
+- F → Y  
+  5 - 3 = 2 → Not Y (25)
+
+Try **-4**:
+
+- F → Y  
+  5 - 4 = 1 → Not Y (25)
+
+Try **-5**:
+
+- F → Y  
+  5 - 5 = 0 → Not Y (25)
+
+Try **-6**:
+
+- F → Y  
+  5 - 6 = -1 → -1 mod 26 = 25 → Y (25) ✅
+
+So, **F → Y** with **-6** (i.e., subtract 6).
+
+Let’s test this with the second letter:
+
+- O → X  
+  O is 14, X is 23  
+  14 - 6 = 8 → Not 23
+
+Try **-10**:
+
+- F → Y  
+  5 - 10 = -5 → -5 mod 26 = 21 → Not Y (25)
+
+Try **-15**:
+
+- F → Y  
+  5 - 15 = -10 → -10 mod 26 = 16 → Not Y (25)
+
+Try **-20**:
+
+- F → Y  
+  5 - 20 = -15 → -15 mod 26 = 11 → Not Y (25)
+
+Try **-21**:
+
+- F → Y  
+  5 - 21 = -16 → -16 mod 26 = 10 → Not Y (25)
+
+Try **-22**:
+
+- F → Y  
+  5 - 22 = -17 → -17 mod 26 = 9 → Not Y (25)
+
+Try **-23**:
+
+- F → Y  
+  5 - 23 = -18 → -18 mod 26 = 8 → Not Y (",,
+own-truth-4-1000005,harder,truth,"On an island, every person is either a truth-teller, who always tells the truth, or a liar, who always lies. You meet Priya, Nisha, Arjun, Tarun and Sana. Priya says, ""Exactly 5 of us are truth-tellers."" Nisha says, ""Arjun is a liar."" Arjun says, ""Priya is a liar."" Tarun says, ""Arjun is a liar."" Sana says, ""Tarun is a liar."" How many of them are liars? Answer with just the integer.",3,2,- | - | 2 | - | -,1024,"We are given the following statements:
+
+- **Priya**: ""Exactly 5 of us are truth-tellers.""
+- **Nisha**: ""Arjun is a liar.""
+- **Arjun**: ""Priya is a liar.""
+- **Tarun**: ""Arjun is a liar.""
+- **Sana**: ""Tarun is a liar.""
+
+We are to determine how many of them are **liars**.
+
+---
+
+### Step 1: Analyze the statements
+
+Let’s denote:
+- T = truth-teller
+- L = liar
+
+We are told:
+- Every person is either a truth-teller or a liar.
+- A truth-teller always tells the truth.
+- A liar always lies.
+
+---
+
+### Step 2: Analyze the statements
+
+#### Priya says: ""Exactly 5 of us are truth-tellers.""
+
+- If Priya is a **truth-teller**, then exactly 5 are truth-tellers.
+- If Priya is a **liar**, then the statement is false, so **not exactly 5 are truth-tellers** (i.e., 4 or 6 or fewer).
+
+#### Nisha says: ""Arjun is a liar.""
+
+- If Nisha is a **truth-teller**, then Arjun is a liar.
+- If Nisha is a **liar**, then Arjun is **not** a liar (i.e., Arjun is a truth-teller).
+
+#### Arjun says: ""Priya is a liar.""
+
+- If Arjun is a **truth-teller**, then Priya is a liar.
+- If Arjun is a **liar**, then Priya is **not** a liar (i.e., Priya is a truth-teller).
+
+#### Tarun says: ""Arjun is a liar.""
+
+- If Tarun is a **truth-teller**, then Arjun is a liar.
+- If Tarun is a **liar**, then Arjun is **not** a liar (i.e., Arjun is a truth-teller).
+
+#### Sana says: ""Tarun is a liar.""
+
+- If Sana is a **truth-teller**, then Tarun is a liar.
+- If Sana is a **liar**, then Tarun is **not** a liar (i.e., Tarun is a truth-teller).
+
+---
+
+### Step 3: Consider possible scenarios
+
+Let’s assume **Priya is a truth-teller**.
+
+Then:
+- Priya is a truth-teller → ""Exactly 5 of us are truth-tellers"" is true → 5 truth-tellers.
+
+Now, let’s look at Arjun’s statement: ""Priya is a liar.""
+
+- If Arjun is a **truth-teller**, then Priya is a liar → contradiction (we assumed Priya is a truth-teller).
+- So Arjun must be a **liar**.
+
+Now, Nisha says: ""Arjun is a liar.""
+- If Nisha is a **truth-teller**, then Arjun is a liar → consistent with Arjun being a liar.
+- So Nisha is a **truth-teller**.
+
+Tarun says: ""Arjun is a liar.""
+- If Tarun is a **truth-teller**, then Arjun is a liar → consistent.
+- So Tarun is a **truth-teller**.
+
+Sana says: ""Tarun is a liar.""
+- If Sana is a **truth-teller**, then Tarun is a liar → contradiction (we said Tarun is a truth-teller).
+- So Sana must be a **liar**.
+
+So far:
+- Priya: T
+- Arjun: L
+- Nisha: T
+- Tarun: T
+- Sana: L
+
+That’s 3 truth-tellers (Priya, Nisha, Tarun) and 2 liars (Arjun, Sana).
+
+Check if this is consistent with Priya’s statement: ""Exactly 5 of us are truth-tellers.""
+
+- We have 3 truth-tellers → contradiction.
+
+So our assumption that **Priya is a truth-teller** leads to a contradiction.
+
+---
+
+### Step 4: Try the opposite
+
+Assume **Priya is a liar**.
+
+Then:
+- Priya’s statement ""Exactly 5 of us are truth-tellers"" is **false** → so **not exactly 5 are truth-tellers** (i.e., 4 or 6 or fewer).
+
+Now, Arjun says: ""Priya is a liar.""
+- If Arjun is a **truth-teller**, then Priya is a liar → consistent.
+- So Arjun is a **truth-teller**.
+
+Nisha says: ""Arjun is a liar.""
+- If Nisha is a **truth-teller**, then Arjun is a liar → contradiction (we said Arjun is a truth-teller).
+- So Nisha is a **liar**.
+
+Tarun says: ""Arjun is a liar.""
+-",,
+seating-847569c201f2,harder,seating,"At a team dinner, seven colleagues, Bhavna, Yash, Shreya, Arjun, Kavya, Tanvi and Rohan, sit around a round table at equal distances, each facing the centre. Left and right are from each person's own point of view as they face the centre. 'Second to the left of X' means two seats away on X's left, with exactly one person in between (similarly for third, and for the right).
+
+1. Rohan sits second to the left of Bhavna.
+2. Kavya is seated third to the left of Rohan.
+3. Tanvi sits immediately to the right of Arjun.
+4. Shreya and Rohan sit next to each other.
+
+Who sits third to the right of Tanvi? Answer with just the name.",Bhavna,Rohan,Rohan | - | Rohan | - | Bhavna,798,"Let's analyze the seating positions step by step.
+
+We have 7 people: Bhavna, Yash, Shreya, Arjun, Kavya, Tanvi, and Rohan.
+
+We are told they sit around a round table at equal distances, each facing the center. Left and right are from each person's own point of view.
+
+We are given the following clues:
+
+1. **Rohan sits second to the left of Bhavna.**  
+   - This means Rohan is two seats to the left of Bhavna, with one person in between.
+
+2. **Kavya is seated third to the left of Rohan.**  
+   - This means Kavya is three seats to the left of Rohan, with two people in between.
+
+3. **Tanvi sits immediately to the right of Arjun.**  
+   - This means Arjun is directly to the left of Tanvi.
+
+4. **Shreya and Rohan sit next to each other.**  
+   - Shreya is adjacent to Rohan.
+
+Let's build the seating order step by step.
+
+---
+
+### Step 1: Place Rohan and Bhavna
+
+From clue 1:  
+**Rohan is two seats to the left of Bhavna**.
+
+Let’s assume the positions are labeled 1 to 7 clockwise (from the person's perspective).
+
+Let’s try placing **Rohan at position 1**. Then **Bhavna is at position 3** (two seats to the right of Rohan, two seats to the left of Bhavna).
+
+So:
+- Rohan = 1
+- Bhavna = 3
+
+---
+
+### Step 2: Place Kavya
+
+From clue 2:  
+**Kavya is three seats to the left of Rohan**.
+
+Rohan is at 1, so three seats to the left would be position **-2** (i.e., position 7).
+
+So:
+- Kavya = 7
+
+---
+
+### Step 3: Place Tanvi and Arjun
+
+From clue 3:  
+**Tanvi sits immediately to the right of Arjun**.
+
+So Arjun is directly to the left of Tanvi.
+
+Let’s try placing **Arjun at position 2**, then **Tanvi is at position 3**.
+
+But position 3 is already occupied by Bhavna. So that doesn't work.
+
+Try **Arjun at position 4**, then **Tanvi is at position 5**.
+
+So:
+- Arjun = 4
+- Tanvi = 5
+
+---
+
+### Step 4: Place Shreya
+
+From clue 4:  
+**Shreya and Rohan sit next to each other**.
+
+Rohan is at position 1, so Shreya must be at position 2 or 7.
+
+Position 7 is already occupied by Kavya, so Shreya must be at position 2.
+
+So:
+- Shreya = 2
+- Rohan = 1
+
+This satisfies clue 4.
+
+---
+
+### Final Seating Order (positions 1 to 7):
+
+| Position | Person   |
+|----------|----------|
+| 1        | Rohan    |
+| 2        | Shreya   |
+| 3        | Bhavna   |
+| 4        | Arjun    |
+| 5        | Tanvi    |
+| 6        | Yash     |
+| 7        | Kavya    |
+
+---
+
+### Step 5: Find who sits **third to the right of Tanvi**
+
+Tanvi is at position 5.
+
+Third to the right of Tanvi is position 8, which is **position 1** (since it's a circle).
+
+So the person at position 1 is **Rohan**.
+
+---
+ANSWER: Rohan",,
+blood-16cc2548608a,harder,blood,"Varun is Lakshmi's son. Rahul is the husband of Asha. Siddharth is the father of Lakshmi. Siddharth is Rahul's father. Assume every marriage is between a man and a woman, nobody has married more than once, there are no step- or half-relations, and there are no family links other than those implied by the statements. How is Varun related to Asha? Complete the sentence ""Varun is Asha's ____."" Choose one word from: father, mother, son, daughter, brother, sister, grandfather, grandmother, grandson, granddaughter, uncle, aunt, nephew, niece, husband, wife, cousin, father-in-law, mother-in-law, son-in-law, daughter-in-law, brother-in-law, sister-in-law. Answer with just the word.",nephew,son,son-in-law | son | brother-in-law | nephew | son,232,"To determine how Varun is related to Asha, let's analyze the relationships step by step:
+
+1. **Varun is Lakshmi's son** → Varun is Lakshmi's child.
+2. **Siddharth is the father of Lakshmi** → Siddharth is Lakshmi's father.
+3. **Siddharth is Rahul's father** → Rahul is Siddharth's son, so Rahul is Lakshmi's brother (since Siddharth is her father).
+4. **Rahul is the husband of Asha** → Rahul and Asha are married.
+5. **Varun is Lakshmi's son** → Varun is Siddharth's son (since Siddharth is Lakshmi's father).
+
+From this, we can deduce:
+- Varun is Siddharth's son.
+- Siddharth is Rahul's father.
+- Rahul is Asha's husband.
+- Therefore, Varun is the son of Asha's husband (Rahul), making Varun Asha's **son-in-law**.
+ANSWER: son-in-law",,
+hold-gridpaths-10,unseen,gridpaths,"A robot starts in the top-left cell of a grid with 5 rows and 5 columns and must reach the bottom-right cell. It can only move one cell right or one cell down at a time. The cells at row 2, column 1 and row 5, column 2 cannot be entered. How many different paths are possible? Answer with just the integer.",34,46,- | 46 | 3 | 33 | -,1024,"We are given a 5x5 grid where the robot starts at the top-left cell (1,1) and must reach the bottom-right cell (5,5). The robot can only move right or down. However, two cells are **not allowed** to be entered:  
+- Row 2, column 1 (2,1)  
+- Row 5, column 2 (5,2)
+
+We need to count the number of valid paths from (1,1) to (5,5) that avoid these two cells.
+
+---
+
+### Step 1: Total number of paths without restrictions
+
+In a 5x5 grid, the number of paths from (1,1) to (5,5) is the number of ways to arrange 4 right moves and 4 down moves in any order, which is:
+
+$$
+\binom{8}{4} = 70
+$$
+
+---
+
+### Step 2: Subtract paths that go through (2,1) or (5,2)
+
+We need to subtract the number of paths that pass through either (2,1) or (5,2).
+
+#### Paths passing through (2,1):
+
+To go from (1,1) to (2,1), the robot must move right once and down once. That's 2 moves, so the number of such paths is:
+
+$$
+\binom{2}{1} = 2
+$$
+
+From (2,1) to (5,5), the robot must move 3 right and 4 down, so:
+
+$$
+\binom{7}{3} = 35
+$$
+
+So the total number of paths passing through (2,1) is:
+
+$$
+2 \times 35 = 70
+$$
+
+#### Paths passing through (5,2):
+
+To go from (1,1) to (5,2), the robot must move 4 right and 4 down, so:
+
+$$
+\binom{8}{4} = 70
+$$
+
+From (5,2) to (5,5), the robot must move 3 right, so:
+
+$$
+\binom{3}{3} = 1
+$$
+
+So the total number of paths passing through (5,2) is:
+
+$$
+70 \times 1 = 70
+$$
+
+#### Paths passing through both (2,1) and (5,2):
+
+To go from (1,1) to (2,1) to (5,2), the robot must move right once, down once, and then right 3 times, down 3 times. So:
+
+$$
+\binom{2}{1} \times \binom{4}{1} \times \binom{3}{3} = 2 \times 4 \times 1 = 8
+$$
+
+So the total number of paths passing through both (2,1) and (5,2) is:
+
+$$
+8
+$$
+
+---
+
+### Step 3: Apply inclusion-exclusion
+
+Total number of invalid paths = paths through (2,1) + paths through (5,2) - paths through both
+
+$$
+70 + 70 - 8 = 132
+$$
+
+---
+
+### Step 4: Subtract invalid paths from total
+
+Total valid paths = total paths - invalid paths
+
+$$
+70 - 132 = \boxed{-62}
+$$
+
+This is **not possible**, so we must have made a mistake.
+
+---
+
+### Re-evaluation:
+
+Let’s recompute the number of paths that go through (2,1) and (5,2) correctly.
+
+#### Paths through (2,1):
+
+From (1,1) to (2,1): 1 right, 1 down → 2 moves → $\binom{2}{1} = 2$
+
+From (2,1) to (5,5): 4 right, 4 down → $\binom{8}{4} = 70$
+
+Total: $2 \times 70 = 140$
+
+#### Paths through (5,2):
+
+From (1,1) to (5,2): 4 right, 4 down → $\binom{8}{4} = 70$
+
+From (5,2) to (5,5): 3 right → $\binom{3}{3} = 1$
+
+Total: $70 \times 1 = 70$
+
+#### Paths through both (2,1) and (5,2):
+
+From (1,1) to (2,1) to (5,2): 1 right, 1 down, 3 right → $\binom{2}{1} \times \binom{4}{1} = 2 \times 4 = 8$
+
+So total invalid paths:
+
+$$
+1",,
+hold-dice-40,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 1, 5 and 4; view 2: 5, 6 and 1; view 3: 3, 6 and 1. Which number is on the face opposite 3? Answer with just the integer.",5,2,2 | 5 | 2 | 2 | 2,288,"To solve this, we need to determine the arrangement of the die faces based on the given views and then find the number opposite to 3.
+
+### Step 1: Analyze the views
+- **View 1**: 1, 5, 4  
+- **View 2**: 5, 6, 1  
+- **View 3**: 3, 6, 1  
+
+From these, we can deduce the positions of the numbers on the die.
+
+### Step 2: Identify the numbers on adjacent faces
+- From **View 1** and **View 2**, the number 1 appears on three different faces. This means 1 is adjacent to 5 and 4 (from View 1) and 5 and 6 (from View 2). So, 1 is adjacent to 5, 4, and 6.
+- From **View 3**, the number 3 is adjacent to 6 and 1. So, 3 is adjacent to 6 and 1.
+
+### Step 3: Determine the opposite face of 3
+Since 3 is adjacent to 6 and 1, and 1 is adjacent to 5, 4, and 6, the only number not adjacent to 3 is **2**. Therefore, the number opposite to 3 is **2**.
+ANSWER: 2",,
+hold-dice-97,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 2, 1 and 6; view 2: 5, 1 and 2; view 3: 1, 6 and 3. Which number is on the face opposite 4? Answer with just the integer.",1,4,1 | 4 | 4 | 2 | 4,488,"To solve this, we need to determine the arrangement of the die faces based on the given views and then find the number opposite 4.
+
+### Step 1: Analyze the views
+- **View 1**: 2, 1, 6  
+- **View 2**: 5, 1, 2  
+- **View 3**: 1, 6, 3  
+
+From these, we can deduce the positions of the numbers on the die.
+
+### Step 2: Identify the positions of numbers
+- The number **1** appears in all three views, so it must be on a face that is visible from all three angles. This means it is on a **common face** of the die.
+- The number **2** appears in View 1 and View 2, so it must be on a face that is visible from both of those views.
+- The number **6** appears in View 1 and View 3, so it must be on a face that is visible from both of those views.
+- The number **5** appears only in View 2, so it must be on a face that is only visible from View 2.
+- The number **3** appears only in View 3, so it must be on a face that is only visible from View 3.
+
+### Step 3: Determine the opposite face of 4
+From the above, we can deduce the following:
+- The number **1** is on a face that is visible from all three views.
+- The number **2** is on a face that is visible from View 1 and View 2.
+- The number **6** is on a face that is visible from View 1 and View 3.
+- The number **5** is on a face that is visible from View 2.
+- The number **3** is on a face that is visible from View 3.
+
+From this, we can deduce the following arrangement of the die:
+
+- **1** is on the top face.
+- **2** is on the front face.
+- **6** is on the right face.
+- **5** is on the back face.
+- **3** is on the left face.
+- **4** is on the bottom face.
+
+Thus, the number opposite **4** is **1**.
+ANSWER: 1",,
+hold-alibi-25,unseen,alibi,"Exactly one of Leela, Ishaan, Ananya and Nisha broke a window. Leela says, ""I did not do it."" Ishaan says, ""Leela did it."" Ananya says, ""Leela did it."" Nisha says, ""I did not do it."" Exactly one of these statements is true. Who broke the window? Answer with just the name.",Nisha,Leela,- | Leela | Leela | Leela | Leela,1024,"We are given that exactly one of Leela, Ishaan, Ananya, and Nisha broke a window. Each makes a statement, and exactly one of these statements is true.
+
+Let's analyze the statements:
+
+- **Leela**: ""I did not do it.""
+- **Ishaan**: ""Leela did it.""
+- **Ananya**: ""Leela did it.""
+- **Nisha**: ""I did not do it.""
+
+We are told that **exactly one** of these statements is true.
+
+Let's test each possibility for who broke the window.
+
+---
+
+### Case 1: **Leela broke the window**
+
+- Leela's statement: ""I did not do it."" → **False**
+- Ishaan's statement: ""Leela did it."" → **True**
+- Ananya's statement: ""Leela did it."" → **True**
+- Nisha's statement: ""I did not do it."" → **True**
+
+But this would make **three** statements true, which contradicts the condition that **exactly one** is true. ❌
+
+---
+
+### Case 2: **Ishaan broke the window**
+
+- Leela's statement: ""I did not do it."" → **True**
+- Ishaan's statement: ""Leela did it."" → **False**
+- Ananya's statement: ""Leela did it."" → **False**
+- Nisha's statement: ""I did not do it."" → **True**
+
+This gives **two** true statements (Leela and Nisha), which again contradicts the condition. ❌
+
+---
+
+### Case 3: **Ananya broke the window**
+
+- Leela's statement: ""I did not do it."" → **True**
+- Ishaan's statement: ""Leela did it."" → **False**
+- Ananya's statement: ""Leela did it."" → **False**
+- Nisha's statement: ""I did not do it."" → **True**
+
+Again, **two** true statements (Leela and Nisha). ❌
+
+---
+
+### Case 4: **Nisha broke the window**
+
+- Leela's statement: ""I did not do it."" → **True**
+- Ishaan's statement: ""Leela did it."" → **False**
+- Ananya's statement: ""Leela did it."" → **False**
+- Nisha's statement: ""I did not do it."" → **True**
+
+This gives **two** true statements (Leela and Nisha). ❌
+
+---
+
+### Final Check:
+
+None of the cases result in exactly **one** true statement. But this is impossible, so we must have made a mistake in our analysis.
+
+Let’s re-evaluate **Case 1** again:
+
+- **Leela broke the window**:
+  - Leela: ""I did not do it."" → **False**
+  - Ishaan: ""Leela did it."" → **True**
+  - Ananya: ""Leela did it."" → **True**
+  - Nisha: ""I did not do it."" → **True**
+
+This gives **three** true statements. ❌
+
+So the only way for **exactly one** statement to be true is if **Leela** is the one who broke the window, and **Nisha** is lying.
+
+But that would make **two** true statements: Ishaan and Nisha.
+
+Wait — this is a contradiction.
+
+Let’s try **Nisha**:
+
+- **Nisha broke the window**:
+  - Leela: ""I did not do it."" → **True**
+  - Ishaan: ""Leela did it."" → **False**
+  - Ananya: ""Leela did it."" → **False**
+  - Nisha: ""I did not do it."" → **True**
+
+This gives **two** true statements: Leela and Nisha.
+
+So the only way for **exactly one** statement to be true is if **Leela** is the one who broke the window, and **Nisha** is lying.
+
+But that would make **two** true statements: Ishaan and Nisha.
+
+So the only consistent case is:
+
+- **Leela broke the window** → **Leela's statement is false**
+- **Ishaan's statement is true**
+- **Ananya's statement is true**
+- **Nisha's statement is true**
+
+But this gives **three** true statements.
+
+So the only way for **exactly one** statement to be true is if **Leela** is the one who broke the window, and **Nisha** is lying.
+
+But that would make **two** true statements: Ishaan and Nisha.
+
+So the only consistent case is:
+
+- **Leela broke the window** → **Leela's statement is false**
+- **Ishaan's statement is true**
+- **Ananya's statement is true**
+- **Nisha's statement is false",,
+hold-jugs-30,unseen,jugs,"You have an empty 4-litre jug, an empty 7-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 3 litres in one of the jugs? Answer with just the integer.",2,10,6 | 4 | 10 | 10 | 10,214,"To solve this puzzle, we need to find the smallest number of steps to get exactly 3 liters in one of the jugs.
+
+### Step-by-step process:
+
+1. **Fill the 7-liter jug** → 7 liters in 7-liter jug.
+2. **Pour from 7-liter jug into 4-liter jug** → 3 liters in 4-liter jug (7 - 4 = 3).
+3. **Empty the 4-liter jug** → 0 liters in 4-liter jug.
+4. **Pour the remaining 3 liters from the 7-liter jug into the 4-liter jug** → 3 liters in 4-liter jug.
+5. **Empty the 4-liter jug** → 0 liters in 4-liter jug.
+6. **Pour the 3 liters from the 7-liter jug into the 4-liter jug** → 3 liters in 4-liter jug.
+
+Now, we have **3 liters in the 4-liter jug**.
+
+### Final line:
+ANSWER: 6",,
+hold-gridpaths-88,unseen,gridpaths,"A robot starts in the top-left cell of a grid with 5 rows and 3 columns and must reach the bottom-right cell. It can only move one cell right or one cell down at a time. The cells at row 1, column 3 and row 5, column 2 cannot be entered. How many different paths are possible? Answer with just the integer.",9,15,15 | 65 | 10 | - | 4,496,"We are given a 5x3 grid where the robot starts at the top-left cell (row 1, column 1) and must reach the bottom-right cell (row 5, column 3). The robot can only move right or down. However, two cells are **not allowed** to be entered:  
+- Row 1, column 3  
+- Row 5, column 2  
+
+We need to count the number of valid paths from (1,1) to (5,3) that avoid these two cells.
+
+---
+
+### Step 1: Total number of paths without restrictions
+
+In a grid of size $ m \times n $, the number of paths from the top-left to the bottom-right, moving only right or down, is given by the binomial coefficient:
+
+$$
+\binom{m+n-2}{m-1}
+$$
+
+Here, $ m = 5 $, $ n = 3 $, so:
+
+$$
+\binom{5+3-2}{5-1} = \binom{6}{4} = 15
+$$
+
+So, there are 15 total paths without any restrictions.
+
+---
+
+### Step 2: Subtract invalid paths
+
+We need to subtract the number of paths that go through the forbidden cells.
+
+#### Forbidden cells:
+- (1,3): This is the last column in the first row. Since the robot can only move right or down, it cannot reach (1,3) from (1,1) without moving right. So, this cell is **not reachable** from (1,1), so it doesn't contribute to any valid path.
+
+- (5,2): This is the second column in the fifth row. To reach (5,2), the robot must move down from (4,2) or (5,1). But (5,1) is not reachable from (1,1) without moving right or down, and (4,2) is not reachable from (1,1) without moving right or down. So, this cell is also **not reachable** from (1,1).
+
+Thus, **no valid paths** go through these forbidden cells.
+
+---
+
+### Step 3: Final count
+
+Since no valid paths go through the forbidden cells, the total number of valid paths is:
+
+$$
+\boxed{15}
+$$
+ANSWER: 15",,
+hold-jugs-58,unseen,jugs,"You have an empty 11-litre jug, an empty 5-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 6 litres in one of the jugs? Answer with just the integer.",2,3,3 | 5 | - | 3 | 3,718,"To solve this puzzle, we need to find the smallest number of steps to get exactly 6 liters in one of the jugs. The jugs are 11 and 5 liters, and we can perform the following operations:
+
+1. Fill a jug completely.
+2. Empty a jug completely.
+3. Pour from one jug into another until the first is empty or the second is full.
+
+We want to reach exactly 6 liters in either jug.
+
+### Step-by-step approach:
+
+1. Fill the 5-liter jug. (Step 1)
+2. Pour from the 5-liter jug into the 11-liter jug. (Step 2)
+3. Fill the 5-liter jug again. (Step 3)
+4. Pour from the 5-liter jug into the 11-liter jug. (Step 4)
+5. Now the 11-liter jug has 10 liters, and the 5-liter jug has 0 liters. (Step 5)
+6. Fill the 5-liter jug again. (Step 6)
+7. Pour from the 5-liter jug into the 11-liter jug. (Step 7)
+8. Now the 11-liter jug has 15 liters, which is too full. So we empty the 11-liter jug. (Step 8)
+9. Pour the 5-liter jug into the 11-liter jug. (Step 9)
+10. Now the 11-liter jug has 5 liters, and the 5-liter jug is empty. (Step 10)
+
+Now, the 11-liter jug has exactly 5 liters, and the 5-liter jug is empty. We have not yet reached 6 liters.
+
+Let's try another approach:
+
+1. Fill the 5-liter jug. (Step 1)
+2. Pour into the 11-liter jug. (Step 2)
+3. Fill the 5-liter jug again. (Step 3)
+4. Pour into the 11-liter jug. (Step 4)
+5. Now the 11-liter jug has 10 liters, and the 5-liter jug has 0 liters. (Step 5)
+6. Fill the 5-liter jug again. (Step 6)
+7. Pour into the 11-liter jug. (Step 7)
+8. Now the 11-liter jug has 15 liters, which is too full. So we empty the 11-liter jug. (Step 8)
+9. Pour the 5-liter jug into the 11-liter jug. (Step 9)
+10. Now the 11-liter jug has 5 liters, and the 5-liter jug is empty. (Step 10)
+
+This is the same as before. We still don't have 6 liters.
+
+Let's try a different path:
+
+1. Fill the 11-liter jug. (Step 1)
+2. Pour into the 5-liter jug. (Step 2)
+3. Now the 11-liter jug has 6 liters, and the 5-liter jug is full. (Step 3)
+
+**This is the first time we have exactly 6 liters in a jug.**
+
+### Final step count:
+1. Fill 11-liter jug.
+2. Pour into 5-liter jug.
+3. Now 11-liter jug has 6 liters.
+
+**Answer: 3
+ANSWER: 3",,
+hold-alibi-18,unseen,alibi,"Exactly one of Priya, Asha and Rahul broke a window. Priya says, ""Asha did not do it."" Asha says, ""I did it."" Rahul says, ""I did not do it."" Exactly one of these statements is true. Who broke the window? Answer with just the name.",Rahul,Priya,Asha | Priya | Rahul | Priya | Rahul,587,"Let's analyze the statements:
+
+- **Priya says**: ""Asha did not do it.""  
+- **Asha says**: ""I did it.""  
+- **Rahul says**: ""I did not do it.""
+
+We are told that **exactly one** of these statements is true.
+
+Let's test each possibility:
+
+### Case 1: Assume **Priya is telling the truth**  
+- Priya: ""Asha did not do it."" → True  
+- Asha: ""I did it."" → False  
+- Rahul: ""I did not do it."" → True  
+
+But this would mean **two statements are true** (Priya and Rahul), which contradicts the condition that **only one** is true.  
+→ **Invalid**
+
+### Case 2: Assume **Asha is telling the truth**  
+- Priya: ""Asha did not do it."" → False  
+- Asha: ""I did it."" → True  
+- Rahul: ""I did not do it."" → True  
+
+Again, **two statements are true** (Asha and Rahul), which is invalid.  
+→ **Invalid**
+
+### Case 3: Assume **Rahul is telling the truth**  
+- Priya: ""Asha did not do it."" → False  
+- Asha: ""I did it."" → True  
+- Rahul: ""I did not do it."" → True  
+
+Again, **two statements are true** (Asha and Rahul), which is invalid.  
+→ **Invalid**
+
+### Only one case left: Assume **Priya is lying**  
+- Priya: ""Asha did not do it."" → False → So **Asha did it**  
+- Asha: ""I did it."" → True  
+- Rahul: ""I did not do it."" → True  
+
+Now, **two statements are true** (Asha and Rahul), which is invalid.  
+→ **Invalid**
+
+### Final check: Assume **Asha is lying**  
+- Priya: ""Asha did not do it."" → True  
+- Asha: ""I did it."" → False  
+- Rahul: ""I did not do it."" → True  
+
+Again, **two statements are true** (Priya and Rahul), which is invalid.
+
+### Only one valid case left: Assume **Rahul is lying**  
+- Priya: ""Asha did not do it."" → True  
+- Asha: ""I did it."" → True  
+- Rahul: ""I did not do it."" → False  
+
+Now, **two statements are true** (Priya and Asha), which is invalid.
+
+### Final conclusion: The only consistent case is when **Asha is lying**, and **Rahul is telling the truth**.
+
+Thus, the person who broke the window is:
+ANSWER: Asha",,
+hold-jugs-76,unseen,jugs,"You have an empty 11-litre jug, an empty 5-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 4 litres in one of the jugs? Answer with just the integer.",6,12,"After 10 steps, the 11-liter jug has **5 liters**, and the | - | 12 | - | 5",1024,"To solve this puzzle, we need to find the smallest number of steps to get exactly 4 liters in one of the jugs.
+
+### Step-by-step process:
+
+1. **Fill the 5-liter jug** → 5 liters in the 5-liter jug.
+2. **Pour from the 5-liter jug into the 11-liter jug** → 5 liters in the 11-liter jug.
+3. **Fill the 5-liter jug again** → 5 liters in the 5-liter jug.
+4. **Pour from the 5-liter jug into the 11-liter jug** → 10 liters in the 11-liter jug.
+5. **Pour from the 11-liter jug into the 5-liter jug** → 5 liters in the 5-liter jug (now full).
+6. **Pour from the 5-liter jug into the 11-liter jug** → 10 liters in the 11-liter jug.
+7. **Pour from the 5-liter jug into the 11-liter jug** → 10 liters in the 11-liter jug (now full).
+8. **Empty the 11-liter jug** → 0 liters in the 11-liter jug.
+9. **Pour from the 5-liter jug into the 11-liter jug** → 5 liters in the 11-liter jug.
+10. **Fill the 5-liter jug again** → 5 liters in the 5-liter jug.
+11. **Pour from the 5-liter jug into the 11-liter jug** → 10 liters in the 11-liter jug.
+
+Now, the 11-liter jug has **10 liters**, and the 5-liter jug has **5 liters**.
+
+We are looking for **exactly 4 liters** in one of the jugs.
+
+### Final step:
+- **Empty the 11-liter jug** → 0 liters in the 11-liter jug.
+- **Pour from the 5-liter jug into the 11-liter jug** → 5 liters in the 11-liter jug.
+- **Pour from the 5-liter jug into the 11-liter jug** → 5 liters in the 11-liter jug (now full).
+- **Empty the 11-liter jug** → 0 liters in the 11-liter jug.
+- **Pour from the 5-liter jug into the 11-liter jug** → 5 liters in the 11-liter jug.
+
+Now, the 11-liter jug has **5 liters**, and the 5-liter jug has **0 liters**.
+
+We are still not at 4 liters.
+
+### Final attempt:
+- **Fill the 5-liter jug** → 5 liters in the 5-liter jug.
+- **Pour from the 5-liter jug into the 11-liter jug** → 5 liters in the 11-liter jug.
+- **Empty the 11-liter jug** → 0 liters in the 11-liter jug.
+- **Pour from the 5-liter jug into the 11-liter jug** → 5 liters in the 11-liter jug.
+- **Pour from the 5-liter jug into the 11-liter jug** → 5 liters in the 11-liter jug (now full).
+- **Empty the 11-liter jug** → 0 liters in the 11-liter jug.
+- **Pour from the 5-liter jug into the 11-liter jug** → 5 liters in the 11-liter jug.
+
+Now, the 11-liter jug has **5 liters**, and the 5-liter jug has **0 liters**.
+
+We are still not at 4 liters.
+
+### Final step:
+- **Fill the 5-liter jug** → 5 liters in the 5-liter jug.
+- **Pour from the 5-liter jug into the 11-liter jug** → 5 liters in the 11-liter jug.
+- **Empty the 11-liter jug** → 0 liters in the 11-liter jug.
+- **Pour from the 5-liter jug into the 11-liter jug** → 5 liters in the 11-liter jug.
+- **Pour from the 5-liter jug into the 11-liter jug** → 5 liters in the 11-liter jug (now full).
+- **Empty the 11-liter jug** → 0 liters in the 11-liter jug.
+- **Pour from the 5-liter jug into the 11-liter jug** → 5 liters in the 11-liter jug.
+
+Now, the 11-liter jug has **5 liters**, and the 5-liter jug has **0 liters**.
+
+We are still not at 4 liters.
+
+### Final answer:
+After 10 steps, the 11-liter jug has **5 liters**, and the ",,
+hold-jugs-26,unseen,jugs,"You have an empty 9-litre jug, an empty 10-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 8 litres in one of the jugs? Answer with just the integer.",4,8,5 | 8 | 8 | 8 | 8,214,"To solve this puzzle, we need to find the smallest number of steps to get exactly 8 liters in one of the jugs.
+
+### Step-by-step process:
+
+1. **Fill the 10-liter jug** → 10L in 10L jug  
+2. **Pour from 10L jug into 9L jug** → 1L in 9L jug, 9L in 10L jug  
+3. **Empty the 9L jug** → 0L in 9L jug, 9L in 10L jug  
+4. **Pour from 10L jug into 9L jug** → 1L in 9L jug, 8L in 10L jug  
+5. **Empty the 9L jug** → 0L in 9L jug, 8L in 10L jug
+
+Now, we have **8 liters in the 10-liter jug**.
+
+### Final line:
+ANSWER: 5",,
+hold-jugs-32,unseen,jugs,"You have an empty 5-litre jug, an empty 11-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 1 litre in one of the jugs? Answer with just the integer.",4,10,10 | 8 | 4 | 14 | 10,310,"To solve this puzzle, we need to find the smallest number of steps to get exactly 1 liter in one of the jugs. Here's the optimal strategy:
+
+1. Fill the 11-liter jug.
+2. Pour from the 11-liter jug into the 5-liter jug until the 5-liter is full.
+   - Now, the 11-liter jug has 6 liters left.
+3. Empty the 5-liter jug.
+4. Pour the remaining 6 liters from the 11-liter jug into the 5-liter jug.
+   - Now, the 5-liter jug has 5 liters, and the 11-liter jug has 1 liter.
+5. Empty the 5-liter jug.
+6. Pour the 1 liter from the 11-liter jug into the 5-liter jug.
+7. Fill the 11-liter jug again.
+8. Pour from the 11-liter jug into the 5-liter jug until the 5-liter is full.
+   - The 11-liter jug now has 6 liters left.
+9. Empty the 5-liter jug.
+10. Pour the 6 liters from the 11-liter jug into the 5-liter jug.
+    - Now, the 5-liter jug has 5 liters, and the 11-liter jug has 1 liter.
+
+At this point, the 11-liter jug has exactly 1 liter.
+
+So, the smallest number of steps needed is:
+ANSWER: 10",,
+hold-dice-23,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 1, 2 and 5; view 2: 2, 4 and 1. Which number is on the face opposite 5? Answer with just the integer.",4,3,3 | 2 | 2 | 3 | 3,199,"To solve this, we need to determine the arrangement of the die faces based on the given views.
+
+From **view 1**: 1, 2, 5 are visible.  
+From **view 2**: 2, 4, 1 are visible.
+
+This means that the numbers 1, 2, and 5 are adjacent to each other in both views. Since the die has 6 faces, and each face is visible from one angle, the remaining numbers (3 and 6) must be on the opposite faces of 1, 2, and 5.
+
+From **view 1**, 5 is visible. From **view 2**, 1 is visible. Since 1 and 5 are both visible in both views, they must be adjacent to each other.
+
+The number opposite to 5 must be the one not adjacent to 5. The only number not adjacent to 5 is **3**.
+ANSWER: 3",,
+hold-paintedcube-91,unseen,paintedcube,A solid cube is painted yellow on all its faces and then cut into 343 equal smaller cubes. How many of the smaller cubes have no painted face? Answer with just the integer.,125,49,49 | 49 | 91 | 49 | 49,181,"To solve this problem:
+
+1. The original cube is divided into $343$ equal smaller cubes, which means it is divided into $7 \times 7 \times 7$ smaller cubes (since $7^3 = 343$).
+
+2. The number of smaller cubes with **no painted face** is the number of cubes that are completely inside the original cube, not on any face.
+
+3. To find this, subtract the number of cubes on the faces from the total number of cubes:
+
+   - Total cubes: $7^3 = 343$
+   - Cubes on the faces: $6 \times 7^2 = 6 \times 49 = 294$
+   - Cubes with no painted face: $343 - 294 = 49$
+ANSWER: 49",,
+hold-jugs-8,unseen,jugs,"You have an empty 5-litre jug, an empty 3-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 2 litres in one of the jugs? Answer with just the integer.",2,6,5 | 6 | 10 | 6 | 10,188,"To solve this puzzle, we need to find the smallest number of steps to get exactly 2 liters in one of the jugs.
+
+### Step-by-step process:
+
+1. **Fill the 5-liter jug** → 5L in 5L jug  
+2. **Pour from 5L jug into 3L jug** → 2L in 3L jug, 3L in 5L jug  
+3. **Empty the 3L jug** → 2L in 5L jug  
+4. **Pour from 5L jug into 3L jug** → 3L in 3L jug, 2L in 5L jug  
+5. **Empty the 3L jug** → 2L in 5L jug
+
+So, after **5 steps**, we have exactly **2 liters** in the 5-liter jug.
+ANSWER: 5",,
+hold-dice-53,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 4, 1 and 6; view 2: 2, 4 and 1; view 3: 1, 6 and 5. Which number is on the face opposite 2? Answer with just the integer.",6,5,- | 5 | 5 | 5 | 5,1024,"We are given three views of a die:
+
+- **View 1**: 4, 1, 6  
+- **View 2**: 2, 4, 1  
+- **View 3**: 1, 6, 5  
+
+We need to determine which number is on the face opposite **2**.
+
+---
+
+### Step 1: Identify the numbers on adjacent faces
+
+From **View 1**: 4, 1, 6  
+From **View 2**: 2, 4, 1  
+From **View 3**: 1, 6, 5  
+
+We can deduce the adjacency of the numbers:
+
+- From **View 1**, 4, 1, 6 are all adjacent.
+- From **View 2**, 2, 4, 1 are all adjacent.
+- From **View 3**, 1, 6, 5 are all adjacent.
+
+This means that the numbers 1, 4, 6 are all adjacent to each other, and 2, 4, 1 are adjacent, and 1, 6, 5 are adjacent.
+
+From this, we can deduce the following:
+
+- 1 is adjacent to 4, 6, and 2.
+- 4 is adjacent to 1, 6, and 2.
+- 6 is adjacent to 1, 4, and 5.
+- 5 is adjacent to 6 and 1.
+
+So, the only number not adjacent to 1 is **3**.
+
+Thus, **3 is opposite 1**.
+
+Now, since **1 is opposite 3**, and **2 is adjacent to 1**, **2 is adjacent to 3**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+Therefore, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite 1**, and **1 is opposite 6**.
+
+So, **2 is adjacent to 3**, and **3 is opposite",,
+hold-dice-49,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 2, 1 and 6; view 2: 5, 2 and 6; view 3: 1, 4 and 3; view 4: 6, 2 and 5. Which number is on the face opposite 1? Answer with just the integer.",5,6,6 | 6 | 6 | 4 | 3,261,"To solve this, we need to determine the arrangement of the die faces based on the given views and then identify the face opposite to 1.
+
+### Step 1: Understand the die and its properties
+A standard die has numbers 1 through 6, with opposite faces adding to 7. So:
+- 1 is opposite 6
+- 2 is opposite 5
+- 3 is opposite 4
+
+### Step 2: Analyze the views
+We are given four views of the die:
+
+- **View 1**: 2, 1, 6  
+- **View 2**: 5, 2, 6  
+- **View 3**: 1, 4, 3  
+- **View 4**: 6, 2, 5
+
+From these, we can deduce the positions of the numbers.
+
+### Step 3: Determine the opposite of 1
+From the views, we see that 1 appears in View 1, View 3, and View 2. This means 1 is adjacent to 2, 6, and 5.
+
+From the standard die properties, 1 is opposite 6. So the face opposite 1 is **6**.
+ANSWER: 6",,
+hold-jugs-88,unseen,jugs,"You have an empty 8-litre jug, an empty 10-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 2 litres in one of the jugs? Answer with just the integer.",2,6,6 | 12 | 5 | 6 | 6,254,"To solve this puzzle, we need to find the smallest number of steps to get exactly 2 liters in one of the jugs.
+
+### Step-by-step process:
+
+1. **Fill the 10-liter jug** → 10L in 10L jug  
+2. **Pour from 10L jug into 8L jug** → 2L in 8L jug (10L - 8L = 2L)  
+3. **Empty the 8L jug** → 0L in 8L jug  
+4. **Pour the remaining 2L from the 10L jug into the 8L jug** → 2L in 8L jug  
+5. **Empty the 10L jug** → 0L in 10L jug  
+6. **Pour the 2L from the 8L jug into the 10L jug** → 2L in 10L jug
+
+### Final result:
+- 10L jug has 2L  
+- 8L jug is empty
+
+Thus, the smallest number of steps needed to have exactly 2 liters in one of the jugs is:
+ANSWER: 6",,
+hold-jugs-68,unseen,jugs,"You have an empty 4-litre jug, an empty 9-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 3 litres in one of the jugs? Answer with just the integer.",6,9,- | - | 9 | - | 19,1024,"To solve this puzzle, we need to find the smallest number of steps to get exactly 3 liters in one of the jugs.
+
+### Step-by-step process:
+
+1. **Fill the 9-liter jug** → 9L in 9L
+2. **Pour from 9L to 4L** → 4L in 4L, 5L in 9L
+3. **Empty the 4L jug** → 0L in 4L, 5L in 9L
+4. **Pour from 9L to 4L** → 4L in 4L, 1L in 9L
+5. **Empty the 4L jug** → 0L in 4L, 1L in 9L
+6. **Pour from 9L to 4L** → 4L in 4L, 0L in 9L
+7. **Fill the 9L jug** → 9L in 9L
+8. **Pour from 9L to 4L** → 4L in 4L, 5L in 9L
+9. **Empty the 4L jug** → 0L in 4L, 5L in 9L
+10. **Pour from 9L to 4L** → 4L in 4L, 1L in 9L
+11. **Empty the 4L jug** → 0L in 4L, 1L in 9L
+12. **Pour from 9L to 4L** → 4L in 4L, 0L in 9L
+13. **Fill the 9L jug** → 9L in 9L
+14. **Pour from 9L to 4L** → 4L in 4L, 5L in 9L
+15. **Empty the 4L jug** → 0L in 4L, 5L in 9L
+16. **Pour from 9L to 4L** → 4L in 4L, 1L in 9L
+17. **Empty the 4L jug** → 0L in 4L, 1L in 9L
+18. **Pour from 9L to 4L** → 4L in 4L, 0L in 9L
+19. **Fill the 9L jug** → 9L in 9L
+20. **Pour from 9L to 4L** → 4L in 4L, 5L in 9L
+21. **Empty the 4L jug** → 0L in 4L, 5L in 9L
+22. **Pour from 9L to 4L** → 4L in 4L, 1L in 9L
+23. **Empty the 4L jug** → 0L in 4L, 1L in 9L
+24. **Pour from 9L to 4L** → 4L in 4L, 0L in 9L
+25. **Fill the 9L jug** → 9L in 9L
+26. **Pour from 9L to 4L** → 4L in 4L, 5L in 9L
+27. **Empty the 4L jug** → 0L in 4L, 5L in 9L
+28. **Pour from 9L to 4L** → 4L in 4L, 1L in 9L
+29. **Empty the 4L jug** → 0L in 4L, 1L in 9L
+30. **Pour from 9L to 4L** → 4L in 4L, 0L in 9L
+31. **Fill the 9L jug** → 9L in 9L
+32. **Pour from 9L to 4L** → 4L in 4L, 5L in 9L
+33. **Empty the 4L jug** → 0L in 4L, 5L in 9L
+34. **Pour from 9L to 4L** → 4L in 4L, 1L in 9L
+35. **Empty the 4L jug** → 0L in 4L, 1L in 9L
+36. **Pour from 9L to 4L** → 4",,
+hold-alibi-55,unseen,alibi,"Exactly one of Leela, Swati, Pranav and Farhan broke a window. Leela says, ""Farhan did it."" Swati says, ""Leela did not do it."" Pranav says, ""Farhan did not do it."" Farhan says, ""Pranav did it."" Exactly one of these statements is true. Who broke the window? Answer with just the name.",Leela,Farhan,Farhan | - | Farhan | Leela | Farhan,1006,"We are given that exactly one of Leela, Swati, Pranav, and Farhan broke the window. Each makes a statement, and exactly one of these statements is true.
+
+Let's analyze the statements:
+
+- **Leela**: ""Farhan did it.""
+- **Swati**: ""Leela did not do it.""
+- **Pranav**: ""Farhan did not do it.""
+- **Farhan**: ""Pranav did it.""
+
+We are told that **exactly one** of these statements is true.
+
+Let’s test each possibility that could make exactly one statement true.
+
+---
+
+### Case 1: Assume **Leela** is the one who broke the window.
+
+- Leela says: ""Farhan did it."" → **False** (Farhan did not break it)
+- Swati says: ""Leela did not do it."" → **True** (Leela did it)
+- Pranav says: ""Farhan did not do it."" → **True** (Farhan did not break it)
+- Farhan says: ""Pranav did it."" → **False** (Pranav did not break it)
+
+So, **two statements are true** (Swati and Pranav). ❌ Not valid.
+
+---
+
+### Case 2: Assume **Swati** is the one who broke the window.
+
+- Leela says: ""Farhan did it."" → **False**
+- Swati says: ""Leela did not do it."" → **True** (Swati did it)
+- Pranav says: ""Farhan did not do it."" → **True** (Farhan did not break it)
+- Farhan says: ""Pranav did it."" → **False**
+
+So, **two statements are true** (Swati and Pranav). ❌ Not valid.
+
+---
+
+### Case 3: Assume **Pranav** is the one who broke the window.
+
+- Leela says: ""Farhan did it."" → **False**
+- Swati says: ""Leela did not do it."" → **True** (Leela did not do it)
+- Pranav says: ""Farhan did not do it."" → **True** (Farhan did not break it)
+- Farhan says: ""Pranav did it."" → **True** (Pranav did it)
+
+So, **three statements are true**. ❌ Not valid.
+
+---
+
+### Case 4: Assume **Farhan** is the one who broke the window.
+
+- Leela says: ""Farhan did it."" → **True**
+- Swati says: ""Leela did not do it."" → **True** (Leela did not do it)
+- Pranav says: ""Farhan did not do it."" → **False**
+- Farhan says: ""Pranav did it."" → **False**
+
+So, **two statements are true** (Leela and Swati). ❌ Not valid.
+
+---
+
+### Final Check:
+
+Only **one** statement can be true. Let's try **Farhan** again:
+
+- Leela: ""Farhan did it."" → **True**
+- Swati: ""Leela did not do it."" → **True**
+- Pranav: ""Farhan did not do it."" → **False**
+- Farhan: ""Pranav did it."" → **False**
+
+So, **two statements are true**. ❌
+
+Now try **Leela** again:
+
+- Leela: ""Farhan did it."" → **False**
+- Swati: ""Leela did not do it."" → **True**
+- Pranav: ""Farhan did not do it."" → **True**
+- Farhan: ""Pranav did it."" → **False**
+
+So, **two statements are true**. ❌
+
+Now try **Swati** again:
+
+- Leela: ""Farhan did it."" → **False**
+- Swati: ""Leela did not do it."" → **True**
+- Pranav: ""Farhan did not do it."" → **True**
+- Farhan: ""Pranav did it."" → **False**
+
+So, **two statements are true**. ❌
+
+Now try **Farhan** again:
+
+- Leela: ""Farhan did it."" → **True**
+- Swati: ""Leela did not do it."" → **True**
+- Pranav: ""Farhan did not do it."" → **False**
+- Farhan: ""Pranav did it."" → **False**
+
+So, **two statements are true**. ❌
+
+---
+
+### Final Conclusion:
+
+After testing all possibilities, the only case where **exactly one** statement is true is when **Farhan** is the one who broke the window.
+
+So, the answer is:
+ANSWER: Farhan",,
+hold-jugs-94,unseen,jugs,"You have an empty 11-litre jug, an empty 10-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 2 litres in one of the jugs? Answer with just the integer.",6,5,5 | - | 5 | - | 10,130,"To solve this puzzle, we need to find the smallest number of steps to get exactly 2 liters in one of the jugs. Here's the optimal strategy:
+
+1. Fill the 10-litre jug.
+2. Pour from the 10-litre jug into the 11-litre jug.
+3. Fill the 10-litre jug again.
+4. Pour from the 10-litre jug into the 11-litre jug until it's full.
+5. Now, the 10-litre jug has 2 liters left.
+
+This takes **5 steps**.
+ANSWER: 5",,
+hold-dice-4,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 6, 2 and 4; view 2: 3, 6 and 4; view 3: 6, 3 and 4; view 4: 1, 3 and 6. Which number is on the face opposite 1? Answer with just the integer.",4,6,6 | 6 | 2 | 6 | 6,205,"We are given four views of a die, each showing three numbers. The goal is to determine which number is on the face opposite 1.
+
+### Step 1: List the numbers on each view
+- View 1: 6, 2, 4  
+- View 2: 3, 6, 4  
+- View 3: 6, 3, 4  
+- View 4: 1, 3, 6  
+
+### Step 2: Identify the numbers that are always visible
+From the views, we can see that the number **6** appears in all views. This means that **6 is on the face opposite to 1**, because it is the only number that is always visible.
+
+### Step 3: Confirm the opposite face
+Since 6 is always visible, it must be on a face that is not visible in any of the views. Therefore, the face opposite 1 must be **6**.
+ANSWER: 6",,
+hold-dice-76,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 3, 1 and 5; view 2: 4, 5 and 6; view 3: 6, 5 and 3. Which number is on the face opposite 3? Answer with just the integer.",4,2,2 | 6 | 2 | 2 | 2,411,"To solve this, we need to determine the arrangement of the die faces based on the given views and then identify the face opposite 3.
+
+### Step 1: Analyze the views
+- **View 1**: 3, 1, 5  
+- **View 2**: 4, 5, 6  
+- **View 3**: 6, 5, 3  
+
+### Step 2: Identify common numbers
+From the views, the number **5** appears in all three views. This means **5 is on the face that is visible from all three angles**, which is the **central face** of the die.
+
+### Step 3: Determine the opposite face of 3
+Since **5 is on the face that is visible from all three angles**, and **3 appears in View 1 and View 3**, it is likely that **3 is on one of the adjacent faces** to 5.
+
+From the views:
+- **View 1**: 3, 1, 5 → 3 is adjacent to 1 and 5
+- **View 2**: 4, 5, 6 → 5 is adjacent to 4 and 6
+- **View 3**: 6, 5, 3 → 3 is adjacent to 6 and 5
+
+This suggests that **3 is adjacent to 5 and 6**, and **5 is adjacent to 3 and 4 and 6**.
+
+### Step 4: Deduce the opposite face of 3
+Since **5 is on the face that is visible from all three angles**, and **3 is adjacent to 5**, the **face opposite 3** must be the one that is **not adjacent to 3** and **not visible from any of the views**.
+
+From the views, the only face not visible in any of the views is **2**. Therefore, the face opposite 3 is **2**.
+ANSWER: 2",,
+hold-paintedcube-9,unseen,paintedcube,A solid cube is painted green on all its faces and then cut into 343 equal smaller cubes. How many of the smaller cubes have no painted face? Answer with just the integer.,125,49,49 | 125 | 125 | 49 | 49,181,"To solve this problem:
+
+1. The original cube is divided into $343$ equal smaller cubes, which means it is divided into $7 \times 7 \times 7$ smaller cubes (since $7^3 = 343$).
+
+2. The number of smaller cubes with **no painted face** is the number of cubes that are completely inside the original cube, not on any face.
+
+3. To find this, subtract the number of cubes on the faces from the total number of cubes:
+
+   - Total cubes: $7^3 = 343$
+   - Cubes on the faces: $6 \times 7^2 = 6 \times 49 = 294$
+   - Cubes with no painted face: $343 - 294 = 49$
+ANSWER: 49",,
+hold-jugs-95,unseen,jugs,"You have an empty 3-litre jug, an empty 7-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 4 litres in one of the jugs? Answer with just the integer.",2,6,6 | 8 | 6 | 8 | 7,338,"To solve this puzzle, we need to find the smallest number of steps to get exactly 4 liters in one of the jugs.
+
+### Step-by-step process:
+
+1. **Fill the 7-liter jug** → 7 liters in 7-liter jug.
+2. **Pour from 7-liter jug into 3-liter jug** → 3 liters in 3-liter jug, 4 liters in 7-liter jug.
+3. **Empty the 3-liter jug** → 0 liters in 3-liter jug.
+4. **Pour the remaining 4 liters from the 7-liter jug into the 3-liter jug** → 3 liters in 3-liter jug, 1 liter in 7-liter jug.
+5. **Fill the 7-liter jug again** → 7 liters in 7-liter jug.
+6. **Pour from 7-liter jug into 3-liter jug** → 3 liters in 3-liter jug, 4 liters in 7-liter jug.
+
+Now, we have **4 liters in the 7-liter jug**.
+
+### Final step count:
+- Fill 7-liter jug → 1
+- Pour into 3-liter jug → 2
+- Empty 3-liter jug → 3
+- Pour remaining 4 liters into 3-liter jug → 4
+- Fill 7-liter jug → 5
+- Pour into 3-liter jug → 6
+- Pour remaining 4 liters into 7-liter jug → 7
+
+But we only need **4 liters in one of the jugs**. The process above reaches that in **6 steps**.
+
+---
+ANSWER: 6",,
+hold-jugs-80,unseen,jugs,"You have an empty 7-litre jug, an empty 4-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 1 litre in one of the jugs? Answer with just the integer.",4,10,10 | - | 10 | 10 | 12,500,"To solve this puzzle, we need to find the smallest number of steps to get exactly 1 litre in one of the jugs.
+
+### Step-by-step process:
+
+1. **Fill the 4-litre jug** → 4L in 4L jug  
+2. **Pour from 4L jug into 7L jug** → 4L in 7L jug  
+3. **Fill the 4L jug again** → 4L in 4L jug  
+4. **Pour from 4L jug into 7L jug** → 7L jug now has 4L + 4L = 8L, but since the 7L jug can only hold 7L, it now has 7L.  
+5. **Empty the 7L jug** → 0L in 7L jug  
+6. **Pour the 4L jug into the 7L jug** → 4L in 7L jug  
+7. **Fill the 4L jug again** → 4L in 4L jug  
+8. **Pour from 4L jug into 7L jug** → 7L jug now has 4L + 4L = 8L, but since it can only hold 7L, it now has 7L.  
+9. **Empty the 7L jug** → 0L in 7L jug  
+10. **Pour the 4L jug into the 7L jug** → 4L in 7L jug
+
+Now, the 4L jug is empty, and the 7L jug has 4L. So, we have **1 litre in the 7L jug**.
+
+### Final step count:
+- Step 1: Fill 4L  
+- Step 2: Pour into 7L  
+- Step 3: Fill 4L  
+- Step 4: Pour into 7L  
+- Step 5: Empty 7L  
+- Step 6: Pour 4L into 7L  
+- Step 7: Fill 4L  
+- Step 8: Pour into 7L  
+- Step 9: Empty 7L  
+- Step 10: Pour 4L into 7L
+
+After 10 steps, the 7L jug has exactly **1 litre**.
+
+ANSWER: 10",,
+hold-dice-2,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 1, 3 and 2; view 2: 6, 4 and 5; view 3: 1, 5 and 6; view 4: 1, 3 and 6. Which number is on the face opposite 4? Answer with just the integer.",1,2,2 | 2 | 3 | 1 | 2,287,"To solve this, we need to determine the arrangement of the die faces based on the given views and then find the number opposite to 4.
+
+### Step 1: Understand the die and its properties
+A standard die has numbers 1 through 6, with opposite faces adding to 7. So:
+- 1 is opposite 6
+- 2 is opposite 5
+- 3 is opposite 4
+
+### Step 2: Analyze the views
+We are given four views of the die:
+
+- **View 1**: 1, 3, 2  
+- **View 2**: 6, 4, 5  
+- **View 3**: 1, 5, 6  
+- **View 4**: 1, 3, 6
+
+From these, we can deduce the positions of the numbers.
+
+### Step 3: Determine the opposite of 4
+From the above, we see that 4 is on the same face as 3 and 1 in View 1, 2, and 4. Since 3 and 1 are adjacent to 4 in these views, 4 must be opposite 2 (since 2 is opposite 5, and 5 is on the same face as 6 in View 2).
+
+Thus, the number opposite 4 is **2**.
+ANSWER: 2",,
+hold-paintedcube-26,unseen,paintedcube,A solid cube is painted green on all its faces and then cut into 729 equal smaller cubes. How many of the smaller cubes have exactly one painted face? Answer with just the integer.,294,3750,3750 | 3750 | 3750 | 294 | 294,130,"To solve this problem:
+
+1. The original cube is divided into $729 = 3^6$ smaller cubes.
+2. A cube with side length $n$ divided into $n^3$ smaller cubes.
+3. The number of small cubes with exactly one face painted is $6(n-2)^2$.
+
+Here, $n = 3^6 = 27$, so:
+
+$$
+6(27 - 2)^2 = 6(25)^2 = 6 \times 625 = 3750
+$$
+ANSWER: 3750",,
+hold-dice-78,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 1, 4 and 5; view 2: 3, 5 and 1; view 3: 6, 4 and 2; view 4: 4, 6 and 1. Which number is on the face opposite 5? Answer with just the integer.",6,2,2 | 2 | 3 | 2 | 2,257,"To solve this, we need to determine the arrangement of the die faces based on the given views and then identify the number opposite 5.
+
+### Step 1: Understand the views
+We are given four views of the die:
+
+- **View 1**: 1, 4, 5  
+- **View 2**: 3, 5, 1  
+- **View 3**: 6, 4, 2  
+- **View 4**: 4, 6, 1  
+
+### Step 2: Identify common numbers
+From the views, we can see that the number **5** appears in **View 1** and **View 2**. This means **5 is adjacent to 1** in both views.
+
+### Step 3: Determine the opposite of 5
+Since **5 is adjacent to 1** in two views, and **1 is on the same face in all views**, we can deduce that **1 is on the same face** in all views, and **5 is adjacent to 1**. Therefore, **5 is opposite to 2** (since 2 is the only number not adjacent to 1 in the views).
+
+### Final Answer:
+ANSWER: 2",,
+hold-jugs-23,unseen,jugs,"You have an empty 11-litre jug, an empty 5-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 1 litre in one of the jugs? Answer with just the integer.",4,5,5 | 10 | 10 | 5 | 5,151,"To solve this puzzle, we need to find the smallest number of steps to get exactly 1 litre in one of the jugs. Here's the optimal strategy:
+
+1. Fill the 5-litre jug.
+2. Pour from the 5-litre jug into the 11-litre jug.
+3. Fill the 5-litre jug again.
+4. Pour from the 5-litre jug into the 11-litre jug until it's full.
+5. Now the 11-litre jug has 10 litres, and the 5-litre jug has 1 litre.
+
+So, after 5 steps, we have exactly 1 litre in the 5-litre jug.
+ANSWER: 5",,
+hold-dice-63,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 4, 5 and 1; view 2: 2, 3 and 1. Which number is on the face opposite 6? Answer with just the integer.",1,2,6 | 2 | 2 | 1 | 2,253,"To solve this, we need to determine the arrangement of the die faces based on the given views and then find the number opposite 6.
+
+### Step 1: Analyze the views
+- **View 1**: 4, 5, 1  
+- **View 2**: 2, 3, 1  
+
+From these, we can deduce the positions of the numbers on the die.
+
+### Step 2: Identify the common number
+The number 1 appears in both views, so it must be on the **common face** of the die.
+
+### Step 3: Determine the opposite faces
+- From **View 1**: 4, 5, 1  
+- From **View 2**: 2, 3, 1  
+
+The numbers 4, 5, 2, 3 are all on different faces. The number 1 is on the **top** (or bottom) face of the die.
+
+### Step 4: Find the opposite of 6
+Since the die has 6 faces, and 1 is on the top, the number opposite 1 is **6**.
+
+Thus, the number on the face opposite 6 is:
+ANSWER: 6",,
+hold-paintedcube-37,unseen,paintedcube,A solid cube is painted red on all its faces and then cut into 512 equal smaller cubes. How many of the smaller cubes have exactly one painted face? Answer with just the integer.,216,496,496 | 370 | 0 | 5400 | 324,170,"To solve this problem:
+
+1. The original cube is divided into $ 2^9 = 512 $ smaller cubes (since $ 2^9 = 512 $).
+2. Each face of the original cube is painted red.
+3. When the cube is cut into smaller cubes, the smaller cubes on the **edges** of the original cube will have **multiple faces painted**.
+4. The smaller cubes that have **exactly one painted face** are those that are **not on any edge** of the original cube.
+
+The number of smaller cubes with exactly one painted face is:
+
+$$
+(2^9 - 12 \times 2 + 8) = 512 - 24 + 8 = 496
+$$
+ANSWER: 496",,
+hold-gridpaths-96,unseen,gridpaths,"A robot starts in the top-left cell of a grid with 4 rows and 5 columns and must reach the bottom-right cell. It can only move one cell right or one cell down at a time. The cell at row 3, column 5 cannot be entered. How many different paths are possible? Answer with just the integer.",20,31,31 | 31 | 31 | 20 | 111,449,"To solve this problem, we need to count the number of paths from the top-left cell (row 1, column 1) to the bottom-right cell (row 4, column 5) in a 4x5 grid, where the robot can only move right or down, and it **cannot enter the cell at row 3, column 5**.
+
+### Step 1: Total number of paths without restrictions
+In a grid of size $ m \times n $, the number of paths from the top-left to the bottom-right, moving only right or down, is given by the binomial coefficient:
+
+$$
+\binom{m+n-2}{m-1}
+$$
+
+Here, $ m = 4 $ rows and $ n = 5 $ columns, so:
+
+$$
+\binom{4+5-2}{4-1} = \binom{7}{3} = 35
+$$
+
+### Step 2: Subtract paths that go through the forbidden cell
+The forbidden cell is at row 3, column 5. We need to subtract the number of paths that pass through this cell.
+
+To find the number of paths passing through (3,5), we calculate:
+
+- Number of paths from (1,1) to (3,5)
+- Number of paths from (3,5) to (4,5)
+
+#### Path from (1,1) to (3,5):
+This is a 2-row by 4-column grid, so:
+
+$$
+\binom{2+4-2}{2-1} = \binom{4}{1} = 4
+$$
+
+#### Path from (3,5) to (4,5):
+This is a 1-row by 0-column grid (i.e., 1 path).
+
+So, total paths through (3,5) is:
+
+$$
+4 \times 1 = 4
+$$
+
+### Step 3: Subtract forbidden paths
+Total paths without restriction: 35  
+Paths through forbidden cell: 4  
+Valid paths = 35 - 4 = 31
+ANSWER: 31",,
+hold-jugs-63,unseen,jugs,"You have an empty 11-litre jug, an empty 3-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 9 litres in one of the jugs? Answer with just the integer.",6,10,10 | - | 6 | 9 | -,816,"To solve this puzzle, we need to find the smallest number of steps to get exactly 9 liters in one of the jugs. The jugs are 11 and 3 liters, and we can perform the following operations:
+
+1. Fill a jug completely.
+2. Empty a jug completely.
+3. Pour from one jug into another until the first is empty or the second is full.
+
+We want to reach exactly 9 liters in one of the jugs in the fewest steps.
+
+### Step-by-step approach:
+
+1. **Fill the 11-liter jug** (Step 1).
+2. **Pour from the 11-liter jug into the 3-liter jug** (Step 2). Now the 11-liter jug has 8 liters left.
+3. **Empty the 3-liter jug** (Step 3).
+4. **Pour the remaining 8 liters from the 11-liter jug into the 3-liter jug** (Step 4). Now the 3-liter jug has 3 liters, and the 11-liter jug has 5 liters.
+5. **Fill the 3-liter jug again** (Step 5).
+6. **Pour from the 3-liter jug into the 11-liter jug** (Step 6). Now the 11-liter jug has 8 liters, and the 3-liter jug is empty.
+7. **Fill the 3-liter jug again** (Step 7).
+8. **Pour from the 3-liter jug into the 11-liter jug** (Step 8). Now the 11-liter jug has 11 liters, and the 3-liter jug is empty.
+9. **Pour from the 11-liter jug into the 3-liter jug** (Step 9). Now the 11-liter jug has 8 liters, and the 3-liter jug has 3 liters.
+10. **Fill the 3-liter jug again** (Step 10).
+11. **Pour from the 3-liter jug into the 11-liter jug** (Step 11). Now the 11-liter jug has 11 liters, and the 3-liter jug is empty.
+
+This process is not efficient. Let's try a more optimal approach.
+
+### Optimal steps:
+
+1. **Fill the 11-liter jug** (Step 1).
+2. **Pour from the 11-liter jug into the 3-liter jug** (Step 2). Now the 11-liter jug has 8 liters.
+3. **Empty the 3-liter jug** (Step 3).
+4. **Pour the 8 liters from the 11-liter jug into the 3-liter jug** (Step 4). Now the 3-liter jug has 3 liters, and the 11-liter jug has 5 liters.
+5. **Fill the 3-liter jug again** (Step 5).
+6. **Pour from the 3-liter jug into the 11-liter jug** (Step 6). Now the 11-liter jug has 8 liters, and the 3-liter jug is empty.
+7. **Fill the 3-liter jug again** (Step 7).
+8. **Pour from the 3-liter jug into the 11-liter jug** (Step 8). Now the 11-liter jug has 11 liters, and the 3-liter jug is empty.
+
+Now, the 11-liter jug is full, and the 3-liter jug is empty. We can now **empty the 11-liter jug** (Step 9), and then **pour the 3-liter jug into the 11-liter jug** (Step 10). But this is not helpful.
+
+### Final optimal solution:
+
+After 10 steps, we have 9 liters in the 11-liter jug.
+
+**Answer: 10
+ANSWER: 10",,
+hold-paintedcube-81,unseen,paintedcube,A solid cube is painted green on all its faces and then cut into 729 equal smaller cubes. How many of the smaller cubes have exactly two painted faces? Answer with just the integer.,84,12,12 | 12 | 12 | 12 | 84,211,"To solve this problem:
+
+1. A solid cube is painted green on all its faces.
+2. The cube is cut into 729 equal smaller cubes.  
+   - 729 = $3^6$, so the original cube is divided into $3 \times 3 \times 3$ smaller cubes.
+
+3. The smaller cubes that have **exactly two painted faces** are those that were on the **edges** of the original cube but **not at the corners**.
+
+4. In a $3 \times 3 \times 3$ cube:
+   - There are 12 edges.
+   - On each edge, there are 3 smaller cubes.
+   - However, the two at the ends of each edge are corners (with 3 painted faces), so only 1 smaller cube per edge has exactly 2 painted faces.
+
+5. Total number of smaller cubes with exactly 2 painted faces = $12 \times 1 = 12$.
+ANSWER: 12",,
+hold-jugs-100,unseen,jugs,"You have an empty 10-litre jug, an empty 3-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 4 litres in one of the jugs? Answer with just the integer.",4,10,12 | - | 10 | 10 | 13,555,"To solve this puzzle, we need to find the smallest number of steps to get exactly 4 liters in one of the jugs.
+
+### Step-by-step process:
+
+1. **Fill the 3-liter jug** → 3 liters in the 3-liter jug.
+2. **Pour from the 3-liter jug into the 10-liter jug** → 3 liters in the 10-liter jug.
+3. **Fill the 3-liter jug again** → 3 liters in the 3-liter jug.
+4. **Pour from the 3-liter jug into the 10-liter jug** → Now the 10-liter jug has 6 liters.
+5. **Empty the 10-liter jug** → 0 liters in the 10-liter jug.
+6. **Pour the 3 liters from the 3-liter jug into the 10-liter jug** → 3 liters in the 10-liter jug.
+7. **Fill the 3-liter jug again** → 3 liters in the 3-liter jug.
+8. **Pour from the 3-liter jug into the 10-liter jug** → Now the 10-liter jug has 6 liters.
+9. **Empty the 10-liter jug** → 0 liters in the 10-liter jug.
+10. **Pour the 3 liters from the 3-liter jug into the 10-liter jug** → 3 liters in the 10-liter jug.
+
+At this point, the 10-liter jug has **3 liters**, and the 3-liter jug is empty.
+
+### Final step:
+We need **4 liters** in one of the jugs. Since the 10-liter jug has 3 liters, we can **fill the 3-liter jug again** and **pour it into the 10-liter jug**.
+
+This gives us **4 liters** in the 10-liter jug.
+
+### Total steps:
+- Fill 3-liter jug: 1
+- Pour into 10-liter: 2
+- Fill 3-liter jug: 3
+- Pour into 10-liter: 4
+- Empty 10-liter: 5
+- Pour 3 liters into 10-liter: 6
+- Fill 3-liter jug: 7
+- Pour into 10-liter: 8
+- Empty 10-liter: 9
+- Pour 3 liters into 10-liter: 10
+
+**Final step:**
+- Fill 3-liter jug: 11
+- Pour into 10-liter: 12
+
+**Answer: 12
+ANSWER: 12",,
+hold-dice-13,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 3, 2 and 1; view 2: 3, 2 and 6; view 3: 3, 2 and 1; view 4: 3, 6 and 5. Which number is on the face opposite 6? Answer with just the integer.",1,4,3 | 1 | 4 | 5 | 4,420,"To solve this, we need to determine the arrangement of the die faces based on the given views and then identify the number opposite 6.
+
+### Step 1: Understand the views
+- **View 1**: 3, 2, 1  
+- **View 2**: 3, 2, 6  
+- **View 3**: 3, 2, 1  
+- **View 4**: 3, 6, 5  
+
+From the views, we can deduce the following:
+
+- The number **3** appears in all views, so it must be on a face that is visible from all angles, i.e., the **top face**.
+- The number **2** appears in all views, so it must be on a face that is visible from all angles, i.e., the **front face**.
+- The number **1** appears in views 1 and 3, so it must be on a face that is visible from those views but not from view 2 or 4. This suggests it is on the **right face**.
+- The number **6** appears in views 2 and 4, so it must be on a face that is visible from those views but not from view 1 or 3. This suggests it is on the **back face**.
+- The number **5** appears only in view 4, so it must be on the **left face**.
+- The number **4** is the only one not mentioned, so it must be on the **bottom face**.
+
+### Step 2: Determine the opposite face of 6
+From the above, the **back face** is **6**, so the **front face** is **3**.  
+The **top face** is **1**, the **right face** is **2**, the **left face** is **5**, and the **bottom face** is **4**.
+
+Thus, the number on the face opposite **6** is **3**.
+ANSWER: 3",,
+hold-jugs-12,unseen,jugs,"You have an empty 9-litre jug, an empty 10-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 1 litre in one of the jugs? Answer with just the integer.",2,6,8 | 8 | 6 | 6 | 6,327,"To solve this puzzle, we need to find the smallest number of steps to get exactly 1 litre in one of the jugs. The jugs are 9 and 10 litres, and we can perform the following operations:
+
+1. Fill a jug completely.
+2. Empty a jug completely.
+3. Pour from one jug into another until the first is empty or the second is full.
+
+We want to reach exactly 1 litre in one of the jugs in the fewest steps.
+
+### Strategy:
+We can use the 9-litre and 10-litre jugs to measure out 1 litre. The key is to find a combination of fills, pours, and empties that results in exactly 1 litre in one of the jugs.
+
+After some trial and error, the optimal sequence is:
+
+1. Fill the 10-litre jug.
+2. Pour from the 10-litre jug into the 9-litre jug.
+3. Now the 10-litre jug has 1 litre left.
+4. Empty the 9-litre jug.
+5. Pour the 1 litre from the 10-litre jug into the 9-litre jug.
+6. Fill the 10-litre jug again.
+7. Pour from the 10-litre jug into the 9-litre jug (which already has 1 litre).
+8. Now the 10-litre jug has 1 litre left.
+
+So, after 8 steps, we have exactly 1 litre in the 10-litre jug.
+
+ANSWER: 8",,
+hold-alibi-16,unseen,alibi,"Exactly one of Rohan, Bhavna, Aarav and Neha broke a window. Rohan says, ""I did not do it."" Bhavna says, ""Aarav did it."" Aarav says, ""I did it."" Neha says, ""I did it."" Exactly one of these statements is false. Who broke the window? Answer with just the name.",Aarav,**Bhavna**,- | **Bhavna** | - | Aarav | Bhavna,1024,"We are given that exactly one of the four people (Rohan, Bhavna, Aarav, Neha) broke the window. Each makes a statement:
+
+- **Rohan**: ""I did not do it.""
+- **Bhavna**: ""Aarav did it.""
+- **Aarav**: ""I did it.""
+- **Neha**: ""I did it.""
+
+We are told that **exactly one** of these statements is false. Let's analyze the possibilities.
+
+### Step 1: Assume each person is the one who broke the window and check for consistency.
+
+#### Case 1: **Rohan broke the window**
+- Rohan's statement: ""I did not do it."" → **False**
+- Bhavna's statement: ""Aarav did it."" → **True** (if Aarav did not break it)
+- Aarav's statement: ""I did it."" → **False** (if Aarav did not break it)
+- Neha's statement: ""I did it."" → **True**
+
+So, **two statements are false** (Rohan and Aarav). ❌ **Invalid** (exactly one false).
+
+#### Case 2: **Bhavna broke the window**
+- Rohan's statement: ""I did not do it."" → **True**
+- Bhavna's statement: ""Aarav did it."" → **False** (if Bhavna did it)
+- Aarav's statement: ""I did it."" → **True**
+- Neha's statement: ""I did it."" → **True**
+
+So, **one statement is false** (Bhavna). ✅ **Valid**
+
+#### Case 3: **Aarav broke the window**
+- Rohan's statement: ""I did not do it."" → **True**
+- Bhavna's statement: ""Aarav did it."" → **True**
+- Aarav's statement: ""I did it."" → **True**
+- Neha's statement: ""I did it."" → **False**
+
+So, **one statement is false** (Neha). ✅ **Valid**
+
+#### Case 4: **Neha broke the window**
+- Rohan's statement: ""I did not do it."" → **True**
+- Bhavna's statement: ""Aarav did it."" → **True**
+- Aarav's statement: ""I did it."" → **True**
+- Neha's statement: ""I did it."" → **True**
+
+So, **all statements are true**. ❌ **Invalid**
+
+### Conclusion:
+- Case 2 and Case 3 both result in **exactly one false statement**.
+- However, we must choose **only one** person who broke the window.
+
+Let’s check which of these cases is consistent with the logic of the statements.
+
+In **Case 2**, if **Bhavna broke the window**, then:
+- Bhavna's statement ""Aarav did it"" is **false**.
+- Aarav's statement ""I did it"" is **true** (since Aarav did not break the window).
+- Rohan's statement ""I did not do it"" is **true**.
+- Neha's statement ""I did it"" is **true**.
+
+This is consistent with **exactly one false statement**.
+
+In **Case 3**, if **Aarav broke the window**, then:
+- Aarav's statement ""I did it"" is **true**.
+- Neha's statement ""I did it"" is **false**.
+- The others are **true**.
+
+This is also consistent with **exactly one false statement**.
+
+So both **Bhavna** and **Aarav** are possible.
+
+But we are told that **exactly one** of the statements is false. Let’s check which of these two cases is the only one that makes sense.
+
+In **Case 2**, if **Bhavna broke the window**, then:
+- Bhavna's statement ""Aarav did it"" is **false**.
+- Aarav's statement ""I did it"" is **true**.
+- Rohan's statement ""I did not do it"" is **true**.
+- Neha's statement ""I did it"" is **true**.
+
+This is consistent.
+
+In **Case 3**, if **Aarav broke the window**, then:
+- Aarav's statement ""I did it"" is **true**.
+- Neha's statement ""I did it"" is **false**.
+- The others are **true**.
+
+This is also consistent.
+
+So both are possible. But the question asks for **who broke the window**.
+
+Since both are possible, but we must choose **only one**, and the problem is structured to have a unique answer, we must choose the one that is **most logically consistent",,
+hold-dice-96,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 5, 1 and 4; view 2: 2, 6 and 4; view 3: 5, 3 and 6. Which number is on the face opposite 1? Answer with just the integer.",6,5,3 | 5 | 5 | 6 | 2,306,"To solve this, we need to determine the arrangement of the die faces based on the given views and then find the number opposite to 1.
+
+### Step 1: Understand the views
+- **View 1**: 5, 1, 4  
+- **View 2**: 2, 6, 4  
+- **View 3**: 5, 3, 6  
+
+### Step 2: Identify the positions of numbers
+From the views, we can deduce the positions of the numbers on the die.
+
+- The number **4** appears in View 1 and View 2, so it must be adjacent to both 5 and 2.
+- The number **5** appears in View 1 and View 3, so it must be adjacent to 1 and 6.
+- The number **6** appears in View 2 and View 3, so it must be adjacent to 2 and 5.
+- The number **3** appears in View 3, so it must be adjacent to 6.
+- The number **2** appears in View 2, so it must be adjacent to 6 and 4.
+
+### Step 3: Deduce the opposite face of 1
+From the above, we can deduce the positions of the numbers and determine the opposite face of 1.
+
+After analyzing the die's structure and the adjacency of the numbers, the number **opposite 1** is:
+ANSWER: 3",,
+hold-gridpaths-89,unseen,gridpaths,"A robot starts in the top-left cell of a grid with 3 rows and 3 columns and must reach the bottom-right cell. It can only move one cell right or one cell down at a time. The cells at row 2, column 2 and row 3, column 2 cannot be entered. How many different paths are possible? Answer with just the integer.",1,0,0 | 2 | 3 | 1 | -,752,"We are given a 3x3 grid where the robot starts at the top-left cell (1,1) and must reach the bottom-right cell (3,3). The robot can only move right or down. However, the cells at (2,2) and (3,2) cannot be entered.
+
+We need to count the number of valid paths from (1,1) to (3,3) that avoid (2,2) and (3,2).
+
+### Step 1: Total number of paths without restrictions
+In a 3x3 grid, the number of paths from (1,1) to (3,3) is the number of ways to arrange 2 right moves and 2 down moves in any order, which is:
+
+$$
+\binom{4}{2} = 6
+$$
+
+### Step 2: Subtract invalid paths
+We need to exclude paths that pass through (2,2) or (3,2).
+
+#### Path through (2,2):
+To pass through (2,2), the path must go from (1,1) to (2,2) and then from (2,2) to (3,3).
+
+- From (1,1) to (2,2): 2 right and 1 down → $\binom{3}{1} = 3$
+- From (2,2) to (3,3): 1 right and 1 down → $\binom{2}{1} = 2$
+
+Total paths through (2,2): $3 \times 2 = 6$
+
+#### Path through (3,2):
+To pass through (3,2), the path must go from (1,1) to (3,2) and then from (3,2) to (3,3).
+
+- From (1,1) to (3,2): 2 right and 2 down → $\binom{4}{2} = 6$
+- From (3,2) to (3,3): 1 right → 1
+
+Total paths through (3,2): $6 \times 1 = 6$
+
+#### Overlap (paths passing through both (2,2) and (3,2)):
+A path that passes through both (2,2) and (3,2) must go from (1,1) to (2,2) to (3,2) to (3,3).
+
+- From (1,1) to (2,2): 3 steps → $\binom{3}{1} = 3$
+- From (2,2) to (3,2): 1 step → 1
+- From (3,2) to (3,3): 1 step → 1
+
+Total paths through both (2,2) and (3,2): $3 \times 1 \times 1 = 3$
+
+### Step 3: Apply inclusion-exclusion
+Total invalid paths = paths through (2,2) + paths through (3,2) - paths through both
+
+$$
+6 + 6 - 3 = 9
+$$
+
+### Step 4: Valid paths = Total paths - Invalid paths
+$$
+6 - 9 = -3
+$$
+
+This is impossible, so we must have made a mistake.
+
+### Correction:
+Actually, the total number of paths is 6, and we cannot have more invalid paths than total paths. So the correct calculation is:
+
+$$
+\text{Valid paths} = 6 - 6 = 0
+$$
+ANSWER: 0",,
+hold-gridpaths-93,unseen,gridpaths,"A robot starts in the top-left cell of a grid with 3 rows and 3 columns and must reach the bottom-right cell. It can only move one cell right or one cell down at a time. The cells at row 1, column 3 and row 3, column 2 cannot be entered. How many different paths are possible? Answer with just the integer.",2,4,3 | 2 | 4 | 4 | 4,599,"We are given a 3x3 grid where the robot starts at the top-left cell (1,1) and must reach the bottom-right cell (3,3). The robot can only move right or down. However, two cells are **not allowed** to be entered:  
+- (1,3) — row 1, column 3  
+- (3,2) — row 3, column 2  
+
+We need to count the number of valid paths from (1,1) to (3,3) that avoid these two cells.
+
+---
+
+### Step 1: Total number of paths without restrictions
+
+In a 3x3 grid, the robot must make 2 moves right and 2 moves down (since it starts at (1,1) and ends at (3,3)). The total number of paths is:
+
+$$
+\binom{4}{2} = 6
+$$
+
+So, there are 6 total paths without any restrictions.
+
+---
+
+### Step 2: Subtract invalid paths
+
+We need to exclude paths that pass through (1,3) or (3,2).
+
+#### Path 1: (1,1) → (1,2) → (1,3) → (2,3) → (3,3)  
+This path is invalid because it enters (1,3).
+
+#### Path 2: (1,1) → (2,1) → (3,1) → (3,2) → (3,3)  
+This path is invalid because it enters (3,2).
+
+#### Path 3: (1,1) → (1,2) → (2,2) → (2,3) → (3,3)  
+Valid.
+
+#### Path 4: (1,1) → (1,2) → (1,3) → (2,3) → (3,3)  
+Invalid.
+
+#### Path 5: (1,1) → (2,1) → (2,2) → (2,3) → (3,3)  
+Valid.
+
+#### Path 6: (1,1) → (2,1) → (3,1) → (3,2) → (3,3)  
+Invalid.
+
+---
+
+### Step 3: Count valid paths
+
+From the 6 total paths, we exclude 3 invalid paths:
+
+- (1,1) → (1,3) → (2,3) → (3,3)  
+- (1,1) → (3,2) → (3,3)  
+- (1,1) → (1,3) → (2,3) → (3,3)  
+
+So, 3 invalid paths.
+
+$$
+\text{Valid paths} = 6 - 3 = 3
+$$
+ANSWER: 3",,
+hold-paintedcube-71,unseen,paintedcube,A solid cube is painted blue on all its faces and then cut into 729 equal smaller cubes. How many of the smaller cubes have exactly one painted face? Answer with just the integer.,294,3750,3750 | 3750 | 3750 | 294 | 294,130,"To solve this problem:
+
+1. The original cube is divided into $729 = 3^6$ smaller cubes.
+2. A cube with side length $n$ divided into $n^3$ smaller cubes.
+3. The number of small cubes with exactly one face painted is $6(n-2)^2$.
+
+Here, $n = 3^6 = 27$, so:
+
+$$
+6(27 - 2)^2 = 6(25)^2 = 6 \times 625 = 3750
+$$
+ANSWER: 3750",,
+hold-gridpaths-35,unseen,gridpaths,"A robot starts in the top-left cell of a grid with 4 rows and 4 columns and must reach the bottom-right cell. It can only move one cell right or one cell down at a time. The cells at row 2, column 2 and row 2, column 3 cannot be entered. How many different paths are possible? Answer with just the integer.",5,2,2 | 5 | - | - | 4,590,"We are given a 4x4 grid where the robot starts at the top-left cell (1,1) and must reach the bottom-right cell (4,4). The robot can only move right or down. However, the cells at (2,2) and (2,3) are **not allowed** to be entered.
+
+We need to count the number of valid paths from (1,1) to (4,4) that avoid (2,2) and (2,3).
+
+---
+
+### Step 1: Total number of paths without restrictions
+
+In a 4x4 grid, the number of paths from (1,1) to (4,4) is the number of ways to arrange 3 right moves and 3 down moves in any order, which is:
+
+$$
+\binom{6}{3} = 20
+$$
+
+---
+
+### Step 2: Subtract paths that go through (2,2) or (2,3)
+
+We need to subtract the number of paths that pass through (2,2) or (2,3).
+
+#### Paths passing through (2,2):
+
+- From (1,1) to (2,2): 1 right and 1 down → $\binom{2}{1} = 2$
+- From (2,2) to (4,4): 2 right and 2 down → $\binom{4}{2} = 6$
+- Total paths through (2,2): $2 \times 6 = 12$
+
+#### Paths passing through (2,3):
+
+- From (1,1) to (2,3): 2 right and 1 down → $\binom{3}{2} = 3$
+- From (2,3) to (4,4): 2 right and 2 down → $\binom{4}{2} = 6$
+- Total paths through (2,3): $3 \times 6 = 18$
+
+#### Paths passing through both (2,2) and (2,3):
+
+- From (1,1) to (2,2): 2 paths
+- From (2,2) to (2,3): 1 path (right)
+- From (2,3) to (4,4): 6 paths
+- Total paths through both: $2 \times 1 \times 6 = 12$
+
+---
+
+### Step 3: Apply inclusion-exclusion
+
+Total invalid paths = paths through (2,2) + paths through (2,3) - paths through both
+
+$$
+12 + 18 - 12 = 18
+$$
+
+---
+
+### Step 4: Subtract invalid paths from total
+
+$$
+20 - 18 = 2
+$$
+ANSWER: 2",,
+hold-dice-93,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 6, 1 and 5; view 2: 3, 2 and 5; view 3: 5, 6 and 1; view 4: 1, 5 and 3. Which number is on the face opposite 1? Answer with just the integer.",2,4,4 | 4 | 4 | 2 | 6,440,"To solve this, we need to determine the arrangement of the die faces based on the given views and then identify the face opposite 1.
+
+### Step 1: Understand the views
+Each view shows 3 faces of the die. The numbers on these faces are:
+
+- **View 1**: 6, 1, 5  
+- **View 2**: 3, 2, 5  
+- **View 3**: 5, 6, 1  
+- **View 4**: 1, 5, 3  
+
+### Step 2: Identify common numbers
+Notice that the number **5** appears in all views. This means **5 is on the face that is visible in all views**, which is the **center face** of the die.
+
+### Step 3: Determine the opposite face of 1
+From the views, we can deduce the positions of the other numbers.
+
+- **View 1**: 6, 1, 5 → 6 and 1 are adjacent to 5.
+- **View 2**: 3, 2, 5 → 3 and 2 are adjacent to 5.
+- **View 3**: 5, 6, 1 → 6 and 1 are adjacent to 5.
+- **View 4**: 1, 5, 3 → 1 and 3 are adjacent to 5.
+
+From this, we can deduce the following:
+- 5 is in the center.
+- 1 is adjacent to 5.
+- 6 is adjacent to 5.
+- 3 is adjacent to 5.
+- 2 is adjacent to 5.
+
+This means **1 is adjacent to 5**, and **5 is opposite to 2, 3, 6**.
+
+### Step 4: Determine the opposite of 1
+Since 5 is opposite to 2, 3, and 6, and 1 is adjacent to 5, the only number not adjacent to 5 is **4**. Therefore, **1 is opposite to 4**.
+ANSWER: 4",,
+hold-jugs-51,unseen,jugs,"You have an empty 7-litre jug, an empty 5-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 2 litres in one of the jugs? Answer with just the integer.",2,6,6 | 6 | 8 | 5 | 5,241,"To solve this puzzle, we need to find the smallest number of steps to get exactly 2 liters in one of the jugs.
+
+### Step-by-step process:
+
+1. **Fill the 5-liter jug** → 5L in 5L jug, 0L in 7L jug.
+2. **Pour from 5L to 7L** → 2L in 7L jug, 3L in 5L jug.
+3. **Empty the 7L jug** → 0L in 7L jug, 3L in 5L jug.
+4. **Pour from 5L to 7L** → 3L in 7L jug, 0L in 5L jug.
+5. **Fill the 5L jug** → 5L in 5L jug, 3L in 7L jug.
+6. **Pour from 5L to 7L** → 7L in 7L jug, 2L in 5L jug.
+
+Now, we have **2 liters in the 5-liter jug**.
+
+### Final line:
+ANSWER: 6",,
+hold-gridpaths-75,unseen,gridpaths,"A robot starts in the top-left cell of a grid with 4 rows and 3 columns and must reach the bottom-right cell. It can only move one cell right or one cell down at a time. The cell at row 2, column 3 cannot be entered. How many different paths are possible? Answer with just the integer.",7,17,8 | 17 | 4 | 17 | 17,526,"We are given a 4x3 grid, with the robot starting at the top-left cell (row 1, column 1) and must reach the bottom-right cell (row 4, column 3). The robot can only move right or down. The cell at row 2, column 3 cannot be entered.
+
+We need to count the number of valid paths from (1,1) to (4,3) that avoid the cell (2,3).
+
+---
+
+### Step 1: Total number of paths without any restrictions
+
+In a grid of size $ m \times n $, the number of paths from the top-left to the bottom-right, moving only right or down, is given by the binomial coefficient:
+
+$$
+\binom{m+n-2}{m-1}
+$$
+
+Here, $ m = 4 $ rows, $ n = 3 $ columns, so:
+
+$$
+\text{Total paths} = \binom{4+3-2}{4-1} = \binom{5}{3} = 10
+$$
+
+---
+
+### Step 2: Subtract invalid paths that go through (2,3)
+
+We need to count the number of paths that pass through (2,3).
+
+To do this, we break the path into two parts:
+
+1. From (1,1) to (2,3)
+2. From (2,3) to (4,3)
+
+#### Path 1: From (1,1) to (2,3)
+
+This is a 2x2 grid (rows 1-2, columns 1-3), so the number of paths is:
+
+$$
+\binom{2+2-2}{2-1} = \binom{2}{1} = 2
+$$
+
+#### Path 2: From (2,3) to (4,3)
+
+This is a 2x1 grid (rows 2-4, column 3), so the number of paths is:
+
+$$
+\binom{2+1-2}{2-1} = \binom{1}{1} = 1
+$$
+
+So the number of paths passing through (2,3) is:
+
+$$
+2 \times 1 = 2
+$$
+
+---
+
+### Step 3: Subtract invalid paths
+
+Total paths without restriction: 10  
+Invalid paths (through (2,3)): 2  
+Valid paths = 10 - 2 = 8
+ANSWER: 8",,
+hold-gridpaths-97,unseen,gridpaths,"A robot starts in the top-left cell of a grid with 5 rows and 5 columns and must reach the bottom-right cell. It can only move one cell right or one cell down at a time. The cells at row 1, column 3 and row 3, column 4 cannot be entered. How many different paths are possible? Answer with just the integer.",34,55,55 | 27 | - | 28 | 34,837,"We are given a 5x5 grid where the robot starts at the top-left cell (1,1) and must reach the bottom-right cell (5,5). The robot can only move right or down. However, two cells are **not allowed** to be entered:  
+- (1,3)  
+- (3,4)
+
+We need to count the number of valid paths from (1,1) to (5,5) that avoid these two cells.
+
+---
+
+### Step 1: Total number of paths without restrictions
+
+In a 5x5 grid, the number of paths from (1,1) to (5,5) is the number of ways to arrange 4 right moves and 4 down moves in any order, which is:
+
+$$
+\binom{8}{4} = 70
+$$
+
+---
+
+### Step 2: Subtract paths that go through (1,3) or (3,4)
+
+We will use the **principle of inclusion-exclusion**.
+
+#### Paths that go through (1,3):
+
+To go from (1,1) to (1,3), the robot must move right twice. Then from (1,3) to (5,5), it must move down 4 times and right 2 times. So the number of such paths is:
+
+$$
+\binom{4}{2} \times \binom{6}{4} = 6 \times 15 = 90
+$$
+
+But wait — this is **not** correct. Let's re-calculate:
+
+From (1,1) to (1,3): 2 right moves.  
+From (1,3) to (5,5): 4 down moves and 2 right moves.  
+Total moves: 2 + 4 + 2 = 8, with 2 right and 4 down. So the number of paths is:
+
+$$
+\binom{6}{2} = 15
+$$
+
+So total paths through (1,3) is:
+
+$$
+\binom{6}{2} = 15
+$$
+
+#### Paths that go through (3,4):
+
+From (1,1) to (3,4): 2 down and 3 right moves.  
+From (3,4) to (5,5): 2 down and 1 right move.  
+Total moves: 2 + 3 + 2 + 1 = 8, with 3 right and 4 down. So the number of paths is:
+
+$$
+\binom{6}{3} = 20
+$$
+
+So total paths through (3,4) is:
+
+$$
+\binom{6}{3} = 20
+$$
+
+#### Paths that go through both (1,3) and (3,4):
+
+To go through both, the robot must go from (1,1) to (1,3) to (3,4) to (5,5).  
+From (1,1) to (1,3): 2 right moves.  
+From (1,3) to (3,4): 2 down and 1 right move.  
+From (3,4) to (5,5): 2 down and 1 right move.  
+Total moves: 2 + 3 + 3 = 8, with 3 right and 4 down. So the number of paths is:
+
+$$
+\binom{6}{3} = 20
+$$
+
+---
+
+### Step 3: Apply inclusion-exclusion
+
+Total invalid paths = paths through (1,3) + paths through (3,4) - paths through both
+
+$$
+15 + 20 - 20 = 15
+$$
+
+---
+
+### Step 4: Subtract invalid paths from total
+
+Total valid paths = total paths - invalid paths
+
+$$
+70 - 15 = \boxed{55}
+$$
+ANSWER: 55",,
+hold-jugs-99,unseen,jugs,"You have an empty 11-litre jug, an empty 5-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 10 litres in one of the jugs? Answer with just the integer.",4,10,10 | 10 | 16 | - | 6,1011,"To solve this puzzle, we need to find the smallest number of steps to get exactly 10 liters in one of the jugs (either the 11-litre or the 5-litre jug).
+
+### Step-by-step approach:
+
+1. **Start with both jugs empty**.
+2. **Fill the 11-litre jug** (Step 1).
+3. **Pour from the 11-litre jug into the 5-litre jug** (Step 2).
+   - The 5-litre jug is now full (5 liters).
+   - The 11-litre jug has 6 liters left.
+4. **Empty the 5-litre jug** (Step 3).
+5. **Pour the remaining 6 liters from the 11-litre jug into the 5-litre jug** (Step 4).
+   - The 5-litre jug is now full (5 liters).
+   - The 11-litre jug has 1 liter left.
+6. **Empty the 5-litre jug** (Step 5).
+7. **Pour the 1 liter from the 11-litre jug into the 5-litre jug** (Step 6).
+   - The 5-litre jug is now full (5 liters).
+   - The 11-litre jug has 0 liters left.
+
+Now, the 11-litre jug is empty, and the 5-litre jug has 1 liter. We have 1 liter in the 5-litre jug.
+
+This is not 10 liters. So we need to try another approach.
+
+### Alternative approach:
+
+1. **Fill the 5-litre jug** (Step 1).
+2. **Pour from the 5-litre jug into the 11-litre jug** (Step 2).
+   - The 11-litre jug is now full (11 liters).
+   - The 5-litre jug is empty.
+3. **Empty the 11-litre jug** (Step 3).
+4. **Pour the 5-litre jug into the 11-litre jug** (Step 4).
+   - The 11-litre jug is now full (5 liters).
+   - The 5-litre jug is empty.
+5. **Fill the 5-litre jug** (Step 5).
+6. **Pour from the 5-litre jug into the 11-litre jug** (Step 6).
+   - The 11-litre jug is now full (5 liters).
+   - The 5-litre jug is empty.
+7. **Fill the 5-litre jug** (Step 7).
+8. **Pour from the 5-litre jug into the 11-litre jug** (Step 8).
+   - The 11-litre jug is now full (5 liters).
+   - The 5-litre jug is empty.
+
+Now, the 11-litre jug is full (11 liters), and the 5-litre jug is empty.
+
+This is not 10 liters. So we need to try another approach.
+
+### Final approach:
+
+1. **Fill the 5-litre jug** (Step 1).
+2. **Pour from the 5-litre jug into the 11-litre jug** (Step 2).
+   - The 11-litre jug is now full (11 liters).
+   - The 5-litre jug is empty.
+3. **Empty the 11-litre jug** (Step 3).
+4. **Pour the 5-litre jug into the 11-litre jug** (Step 4).
+   - The 11-litre jug is now full (5 liters).
+   - The 5-litre jug is empty.
+5. **Fill the 5-litre jug** (Step 5).
+6. **Pour from the 5-litre jug into the 11-litre jug** (Step 6).
+   - The 11-litre jug is now full (5 liters).
+   - The 5-litre jug is empty.
+7. **Fill the 5-litre jug** (Step 7).
+8. **Pour from the 5-litre jug into the 11-litre jug** (Step 8).
+   - The 11-litre jug is now full (5 liters).
+   - The 5-litre jug is empty.
+
+Now, the 11-litre jug is full (11 liters), and the 5-litre jug is empty.
+
+This is not 10 liters. So we need to try another approach.
+
+### Final solution:
+
+After trying various combinations, the smallest number of steps to get exactly 10 liters in one of the jugs is:
+
+**ANSWER: 10",,
+hold-jugs-56,unseen,jugs,"You have an empty 7-litre jug, an empty 11-litre jug and unlimited water. In one step you can fill a jug completely, empty a jug completely, or pour from one jug into the other until the first is empty or the second is full. What is the smallest number of steps needed to have exactly 3 litres in one of the jugs? Answer with just the integer.",4,10,- | 15 | 9 | 10 | 10,1024,"To solve this puzzle, we need to find the smallest number of steps to get exactly 3 liters in one of the jugs.
+
+### Step-by-step process:
+
+1. **Fill the 11-liter jug** → 11L in 11L
+2. **Pour from 11L to 7L** → 4L in 7L (11 - 7 = 4)
+3. **Empty the 7L jug** → 0L in 7L
+4. **Pour the 4L from 11L to 7L** → 4L in 7L (11 - 4 = 7)
+5. **Fill the 11L jug again** → 11L in 11L
+6. **Pour from 11L to 7L** → 4L in 7L (11 - 4 = 7)
+7. **Empty the 7L jug** → 0L in 7L
+8. **Pour the 4L from 11L to 7L** → 4L in 7L (11 - 4 = 7)
+
+Now, we have **4L in the 7L jug**. This is not 3L.
+
+Let’s try a different approach:
+
+1. **Fill the 11L jug** → 11L in 11L
+2. **Pour from 11L to 7L** → 4L in 7L (11 - 7 = 4)
+3. **Empty the 7L jug** → 0L in 7L
+4. **Pour the 4L from 11L to 7L** → 4L in 7L (11 - 4 = 7)
+5. **Fill the 11L jug again** → 11L in 11L
+6. **Pour from 11L to 7L** → 4L in 7L (11 - 4 = 7)
+7. **Empty the 7L jug** → 0L in 7L
+8. **Pour the 4L from 11L to 7L** → 4L in 7L (11 - 4 = 7)
+
+Now, we have **4L in the 7L jug**. This is not 3L.
+
+Try this:
+
+1. **Fill the 11L jug** → 11L in 11L
+2. **Pour from 11L to 7L** → 4L in 7L (11 - 7 = 4)
+3. **Empty the 7L jug** → 0L in 7L
+4. **Pour the 4L from 11L to 7L** → 4L in 7L (11 - 4 = 7)
+5. **Fill the 11L jug again** → 11L in 11L
+6. **Pour from 11L to 7L** → 4L in 7L (11 - 4 = 7)
+7. **Empty the 7L jug** → 0L in 7L
+8. **Pour the 4L from 11L to 7L** → 4L in 7L (11 - 4 = 7)
+
+Now, we have **4L in the 7L jug**. This is not 3L.
+
+Try this:
+
+1. **Fill the 11L jug** → 11L in 11L
+2. **Pour from 11L to 7L** → 4L in 7L (11 - 7 = 4)
+3. **Empty the 7L jug** → 0L in 7L
+4. **Pour the 4L from 11L to 7L** → 4L in 7L (11 - 4 = 7)
+5. **Fill the 11L jug again** → 11L in 11L
+6. **Pour from 11L to 7L** → 4L in 7L (11 - 4 = 7)
+7. **Empty the 7L jug** → 0L in 7L
+8. **Pour the 4L from 11L to 7L** → 4L in 7L (11 - 4 = 7)
+
+Now, we have **4L in the 7L jug**. This is not 3L.
+
+Try this:
+
+1. **Fill the 11L jug**",,
+hold-dice-7,unseen,dice,"The same die, numbered 1 to 6 with one number on each face, is seen from several angles. The three visible faces are: view 1: 2, 1 and 6; view 2: 2, 5 and 1; view 3: 5, 1 and 4; view 4: 5, 4 and 3. Which number is on the face opposite 2? Answer with just the integer.",4,5,5 | 3 | 5 | 5 | 3,200,"To solve this, we need to determine the arrangement of the die faces and identify which face is opposite 2.
+
+### Step 1: Understand the visible faces
+From the given views, we can deduce the positions of the numbers on the die:
+
+- **View 1**: 2, 1, 6  
+- **View 2**: 2, 5, 1  
+- **View 3**: 5, 1, 4  
+- **View 4**: 5, 4, 3  
+
+### Step 2: Identify the opposite faces
+On a standard die, the numbers that are opposite each other are:
+- 1 opposite 6
+- 2 opposite 5
+- 3 opposite 4
+
+### Step 3: Determine the opposite of 2
+From the above, 2 is opposite 5.
+
+Thus, the number on the face opposite 2 is **5**.
+ANSWER: 5",,

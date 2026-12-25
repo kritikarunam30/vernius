@@ -1,30 +1,31 @@
-# Plan 1: learn from verified model-written solutions
+# Plan 1: verified solutions from the model itself and from a larger one
 
-**Team Vernius:** C. Ajay and K. Kriti
+Qwen3-1.7B solves training puzzles, and we keep only its correct, short solutions. Qwen3-8B then tries puzzles the small model had missed. The small model is fine-tuned (LoRA) on both: 8,574 solutions, 7,517 of them its own. Built by C. Ajay.
 
-Qwen3-1.7B fine-tuned to solve logic and aptitude puzzles, including types it never saw in training. It learns from solutions written by language models and checked against known answers, not from code-written solutions.
+## Status: trained and tested
 
 | | |
 |---|---|
-| Base model | Qwen3-1.7B (Apache-2.0), non-thinking mode |
+| Submitted version | "A2", adapter at full strength |
 | Parameters at inference | 1,720,574,976 (tied embeddings counted once) |
-| Training | LoRA r=16, alpha=16, lr 5e-5, 1 epoch, 8,574 examples, seed 0, one T4, 1.31 GPU hours |
-| Final weights | `weights/base/model.safetensors` (adapter merged, fp16) |
-| SHA-256 of the weights | `6c79460ed0129c011210ae72def47cd477aa424870eddd51f5bf5b13f5044d2d` |
+| Training | LoRA rank 16, learning rate 5e-5, 1 epoch, seed 0, one T4, 1.31 GPU hours |
+| SHA-256 of `weights/base/model.safetensors` | `6c79460ed0129c011210ae72def47cd477aa424870eddd51f5bf5b13f5044d2d` |
 | SHA-256 of the adapter | `4fcff9a912b8d43f1a3831b9cd183c16d0aeaa7322c4262293d064ad66c66837` |
-| Weights | Private Kaggle dataset; the fixed-version link goes in the submission form |
+| Full run | 2,000 puzzles, five answers each: 83.8 of 120 minutes on one T4 |
+| Weights | private Kaggle dataset until the deadline |
 
 ## Results
-Five votes per puzzle, on our own tests (details in `results/final_check_results.md`):
+
+Five votes per puzzle, on Plan 1's own tests (details in [results/final_check.md](results/final_check.md)):
 
 | | Overall | Familiar | Harder | Unseen | Lockbox |
 |---|---|---|---|---|---|
 | Untrained Qwen3-1.7B | 0.457 | 0.513 | 0.358 | 0.503 | 0.286 |
-| **Plan 1 model (A2)** | **0.520** | 0.525 | 0.448 | **0.577** | 0.306 |
+| **Plan 1 (A2)** | **0.520** | 0.525 | 0.448 | **0.577** | 0.306 |
 
-The lockbox gap is within noise. The 2,000-puzzle rehearsal took 83.8 minutes on one Kaggle T4.
+The local test has 1,500 puzzles, the lockbox 500 puzzles of four other types. The lockbox gap is within noise.
 
-**What we compared.** One answer per puzzle on the local test (1,500 puzzles), full adapter strength:
+What we compared, with one answer per puzzle on the local test and full adapter strength:
 
 | Training data | Overall | Familiar | Harder | Unseen |
 |---|---|---|---|---|
@@ -39,61 +40,82 @@ Gaps under about 3 points are within noise. A1's files were lost when a Kaggle s
 
 **How we split the work.** Ajay: model-written solutions (A1, A2), packaging and the timed run. Kriti: the kit-only and code-written comparison runs.
 
-**Not comparable with Plans 2 and 3 as it stands.** Their scores come from a different test set (`tune`), so the plans must be scored on the same puzzles before one is chosen.
+**Not comparable with Plans 2 and 3 as it stands.** Their scores come from other puzzles (`tune`). Notebook 7 scores Plan 1 on those, so that all plans are judged on the same test.
+
+## Run it on Kaggle
+
+1. Zip the folders `data/` and `eval/` together → Kaggle → **Create → New Dataset** → upload the zip → keep it **Private**.
+2. **Create → New Notebook → File → Import Notebook** → choose the file from `notebooks/`.
+3. On the right: **Accelerator: GPU T4 x2**, **Internet: on**, **Add Input** → the dataset, the starter kit and **Qwen 3 / transformers / 1.7b**.
+4. Press **Save Version → Save & Run All (Commit)**. You can close the tab.
+
+| Notebook | Time | Purpose |
+|---|---|---|
+| `0_baseline.ipynb` | – | untrained model and vLLM speed |
+| `1_first_round.ipynb` | 3.6 h | first version (A1) and a mix with code-written solutions |
+| `2_code_written_comparison.ipynb` | 2.3 h | the same training on code-written solutions |
+| **`3_final_training.ipynb`** | 4.4 h | **collects the solutions, trains A2 and scores it** |
+| **`4_package_and_rehearsal.ipynb`** | 1.6 h | merges A2, timed run on 2,000 puzzles; also needs the output of notebook 3 |
+| `5_ablations.ipynb` | – | masking, second seed, kit types only; no results in this folder yet |
+| `6_final_check.ipynb` | 13 min | final scores and a run with outside connections blocked |
+| `7_compare_on_tune.ipynb` | about 1 h | Plan 1 on the tuning puzzles of Plans 2 and 3; needs `plan2_upload.zip` and the weights |
+
+Notebooks 0 to 6 come unchanged from the original package. They carry their own copy of the code under its original names (see "Files"). Notebooks 1 and 2 read the code from the dataset instead, so they need it there under those names.
+
+## Reproduce the weights
+
+Install `requirements.txt` and download Qwen3-1.7B (`BASE`). Then train on the saved solutions, about 1.3 hours on one T4:
+
+```bash
+python train.py --model BASE --train data/a2.jsonl --n 10000 --out runs/a2
+python merge_lora.py --model BASE --adapter runs/a2/adapter --scale 1.0 --out weights/base
+```
+
+`data/a2.jsonl` has SHA-256 `aa8b2371a0e685d6002f7c52e583d0652c4b8ef2f2d858071952c96d6f99d1e6`, the same as in `logs/final_a2/train_config.json`. The seeds are fixed, but GPU runs can still differ slightly. We have not repeated the full GPU run to compare hashes.
+
+To build the puzzles again, set `KIT` to the organisers' starter kit folder:
+
+```bash
+python puzzles/build_pool.py && python puzzles/holdout.py && python puzzles/build_sets.py && python puzzles/build_pool2.py
+python tools/check_data.py --kit $KIT      # right answers only, no test puzzle and no held-out type in the training data
+```
+
+This gives the same puzzles and answers. The wording of a few code-written syllogism solutions can change; Plan 1 does not train on them.
 
 ## Run inference
+
 ```bash
 pip install -r requirements.txt
 vllm download-kernels          # once, while online
 python solve.py --input test_inputs.jsonl --output-dir out/ --weights-dir weights/
 ```
-`weights/base/` must hold the merged model. The script writes `predictions.csv`, `generations.jsonl` and `run_info.json`.
 
-- Round 0 is greedy. Later rounds are sampled (temperature 0.7, top-p 0.8, top-k 20). The final answer is the majority vote over the `ANSWER:` lines the model wrote; ties go to the greedy answer.
-- Every generation call is limited to 1,024 new tokens, and a cut-off output is never continued. `--samples 1` turns voting off.
-- No new round starts if it would end after 90 minutes, and vLLM is stopped at 100 minutes. Finished rounds are kept.
-- If vLLM cannot start, `transformers` answers greedily instead. It is much slower: on a T4 we estimate it would not reach every puzzle in a 2,000-puzzle file before its 108-minute stop, and the rest would be left blank.
-- There are no solvers, tools, retrieval or lookup tables. Puzzle text is only passed to the model.
+The first answer is greedy, later ones are sampled, and the majority wins. Each call is limited to 1,024 new tokens. No new round starts if it would end after 90 minutes, and vLLM is stopped at 100. The puzzle text is only passed to the model: no solvers, tools, retrieval or lookup.
 
-## Reproduce the training
-Tested on Kaggle, GPU T4 x2, Python 3.14. `KIT` is the starter kit folder and `MODEL` the Qwen3-1.7B folder.
+## Files
 
-**The final adapter, from the committed data (about 1.3 hours on one T4):**
-```bash
-python train/train_lora.py --model $MODEL --train data/a2.jsonl --n 10000 --out runs/a2
-python train/merge.py --model $MODEL --adapter runs/a2/adapter --scale 1.0 --out weights/base
-```
-`data/a2.jsonl` has SHA-256 `aa8b2371a0e685d6002f7c52e583d0652c4b8ef2f2d858071952c96d6f99d1e6`, the same file recorded in `logs/final_a2/train_config.json`. Seeds are set before the adapter is created. Two CPU runs of a tiny model gave identical files; GPU runs can still differ slightly, and we have not repeated the full GPU run to compare hashes.
+| File | Purpose | Name in the notebooks and logs |
+|---|---|---|
+| `solve.py` | the program Plan 1 was tested with, unchanged | same |
+| `gen_traces.py` | writes solutions and keeps the correct, clean ones | `train/selfgen.py` |
+| `build_data.py` | joins them into `data/a2.jsonl` | `train/build_a2.py` |
+| `train.py` | LoRA fine-tuning, with checkpoints and logs | `train/train_lora.py` |
+| `merge_lora.py` | merges the LoRA into the model at a chosen strength | `train/merge.py` |
+| `eval_models.py` | scores an adapter at several strengths | `tools/sweep.py` |
+| `tools/` | scoring by vote count, error sampling, data check | `tools/`, `train/build_a.py` |
+| `puzzles/` | our 12 puzzle types with independent answer checks, held-out types, lockbox | `gen/` |
+| `data/` | `a2.jsonl` (the training data) and all puzzles it was made from | same |
+| `eval/` | local test (`proxy.jsonl`) and `lockbox.jsonl`; never used for training | same |
+| `logs/`, `results/` | settings, loss and learning-rate log, hardware, GPU hours, hashes; scores by puzzle type | same |
+| `kit/` | the organisers' scorer and validator, unchanged | – |
 
-**The training data, from the start:**
-```bash
-python gen/build_pool.py                 # our puzzles, levels 1-3 (level 4 goes to eval/ only)
-python gen/build_sets.py                 # round 1 pool and the local test (needs small_brain_big_reasoning_starter_kit/ inside plan1/)
-python gen/build_pool2.py                # harder pool
-```
-`kaggle/final_a.ipynb` then collects the verified solutions, trains and scores in one run. Sampling on a GPU is not bit-identical, so use the committed `data/a2.jsonl` to reproduce the weights.
+## Data and models
 
-**Check the data:** `python tools/check_data.py --kit $KIT` confirms that every solution ends in the right answer and that no test puzzle or held-out type is in the training file.
-
-## Folders
-| Folder | Contents |
-|---|---|
-| `gen/` | Puzzle generators with independent answer checks, held-out types, pool builders |
-| `train/` | Solution collection, data building, LoRA training, merging |
-| `tools/` | Scoring, adapter-strength sweep, error sampling, notebook builders |
-| `data/` | All puzzles and solutions used for training |
-| `eval/` | Local test (`proxy.jsonl`) and the lockbox (`lockbox.jsonl`); neither is used for training |
-| `kaggle/` | Our notebooks. `final_a` made the final model, `pack` merged and timed it. `final_b` holds extra comparisons with no results recorded here |
-| `logs/` | Configuration, loss and learning-rate log, hardware, GPU hours, hashes |
-| `results/` | Scores by puzzle type |
-
-## Data, models and tools we used
 | Item | Use | Licence |
 |---|---|---|
-| Starter kit puzzles | 3,335 training puzzles; dev puzzles for local tests only | Organisers |
-| Our generators (`gen/puzzles.py`) | 4,639 training puzzles in 12 types | Ours |
+| Starter kit | 3,335 training puzzles; its dev puzzles only for tests | organisers |
+| Our generators (`puzzles/puzzles.py`) | 4,639 training puzzles in 12 types | ours |
 | GSM8K, training split | 600 training problems | MIT |
-| Qwen3-1.7B | Base model; wrote 7,517 of the training solutions | Apache-2.0 |
-| Qwen3-8B-AWQ | Wrote 1,057 of the training solutions; not used at inference | Apache-2.0 |
-| Reasoning Gym 0.1.25 | Lockbox test only, never training | Apache-2.0 |
-| Claude Code (Anthropic) | AI tool: research, planning, writing and testing code, notebooks, documentation | - |
+| Qwen3-1.7B | starting model; wrote 7,517 of the solutions | Apache 2.0 |
+| Qwen3-8B-AWQ | wrote 1,057 of the solutions; not used at inference | Apache 2.0 |
+| Reasoning Gym 0.1.25 | lockbox test only | Apache 2.0 |

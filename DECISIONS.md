@@ -62,12 +62,24 @@ Plain-language record of each major choice: what we chose, what else was possibl
 - **Why:** waiting for both plans would leave only one chance for the two-hour rehearsal before the deadline.
 - **Evidence:** Kaggle charged about 2 h 41 min for about 2 h 45 min of T4 x2 sessions, so two GPUs are not counted double, and there are enough hours for a second rehearsal.
 
+## 11. Plan 1 (Ajay's model) joins the comparison (25 Dec, 18:00)
+- **What it is:** Qwen3-1.7B trained on 8,574 checked solutions: 7,517 of its own and 1,057 from Qwen3-8B. It is finished, and its timed run on 2,000 puzzles took 83.8 of 120 minutes.
+- **Chosen:** the rule in 5b applies unchanged to all three plans. It was written before Plan 1 was scored on `tune`.
+- **Why a new test is needed:** Plan 1's 0.520 comes from its own 1,500 puzzles and five votes. Our `tune` scores use other puzzles and one answer. The two numbers cannot be compared. `plan1/notebooks/7_compare_on_tune.ipynb` scores Plan 1 on `tune` with the same program as the others.
+- **Checked:** none of Plan 1's training puzzles is in `tune` or `lockbox`, and none of its puzzle types plays the "unseen" role in `tune`.
+- **Exception for `lockbox`:** its types `match_count` and `sign_swap` are close to two types Plan 1 trained on (knockout matches and swapped signs). If Plan 1 wins, we report the lockbox score without these two types as well.
+- **Safety:** Plan 1 is our fallback if Plans 2 and 3 fail or run late.
+- **Folder:** Plan 1's files were moved into the same layout as Plans 2 and 3. `solve.py`, the data, the logs and the original notebooks are unchanged.
+
 ## Results
 | Date | Model | Test set | Objective | Notes |
 |---|---|---|---|---|
 | 24 Dec | Qwen3-1.7B untrained | old proxy, 1,500 | 0.378 | error about 0.013 |
 | 24 Dec | code-written solutions, strength 0.75 | old proxy, 1,500 | 0.397 | not a proven gain |
 | 24 Dec | kit solutions only | old proxy, 1,500 | 0.275 | worse |
+| 25 Dec | Plan 1, one answer | old proxy, 1,500 | 0.457 | untrained in the same way: 0.378 |
+| 25 Dec | Plan 1, five votes | old proxy, 1,500 | 0.520 | untrained in the same way: 0.457 |
+| 25 Dec | Plan 1, five votes | its own lockbox, 500 | 0.306 | untrained in the same way: 0.286, a tie |
 | 25 Dec | Qwen3-1.7B untrained | tune, 960 | 0.394 | seen 0.392, harder 0.213, unseen 0.629 |
 | 25 Dec | Noema-2B untrained | tune, 960 | 0.318 | 31% cut off |
 | 25 Dec | Qwen3.5-2B text part, untrained | tune, 960 | 0.311 | 38% cut off |
