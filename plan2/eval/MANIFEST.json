@@ -1,0 +1,74 @@
+{
+ "seed": 2027,
+ "files": {
+  "tune.jsonl": {
+   "rows": 960,
+   "sha256": "18e592706b6edae9a8883cafd386921967610dda03d41f64f13022585b14ce5a"
+  },
+  "tune_inputs.jsonl": {
+   "rows": 960,
+   "sha256": "0989684a30b140a52a6fb70f90ae453e83e4cbb5c92ca7f5c8197ce1fd4b1397"
+  },
+  "lockbox.jsonl": {
+   "rows": 800,
+   "sha256": "827b9abdd95eaa6f1c82dad46173d46d69269214d147eeb0ac157f184eb74509"
+  },
+  "lockbox_inputs.jsonl": {
+   "rows": 800,
+   "sha256": "c5a5e1264bdef4a783ce715fbc2c33195f56331b3a13239ada4b67b747fa7f0b"
+  },
+  "rehearsal_2000.jsonl": {
+   "rows": 2000,
+   "sha256": "dfa2dbe6129b0ddbd158b19d32b0b5867e5f492ec5125e574ef693b33d5bddde"
+  }
+ },
+ "overlap_tune_lockbox": 0,
+ "counts": {
+  "tune": {
+   "harder/arith": 30,
+   "harder/blood": 30,
+   "harder/calendar": 30,
+   "harder/coding": 30,
+   "harder/direction": 30,
+   "harder/scheduling": 30,
+   "harder/seating": 30,
+   "harder/series": 30,
+   "seen/arith": 30,
+   "seen/blood": 30,
+   "seen/calendar": 30,
+   "seen/coding": 30,
+   "seen/direction": 30,
+   "seen/scheduling": 30,
+   "seen/seating": 30,
+   "seen/series": 30,
+   "unseen/coin_ways": 80,
+   "unseen/dice_roll": 80,
+   "unseen/digit_number": 80,
+   "unseen/grid_paths": 80,
+   "unseen/heads_legs": 80,
+   "unseen/shortest_route": 80
+  },
+  "lockbox": {
+   "harder/arith": 25,
+   "harder/blood": 25,
+   "harder/calendar": 25,
+   "harder/coding": 25,
+   "harder/direction": 25,
+   "harder/scheduling": 25,
+   "harder/seating": 25,
+   "harder/series": 25,
+   "seen/arith": 25,
+   "seen/blood": 25,
+   "seen/calendar": 25,
+   "seen/coding": 25,
+   "seen/direction": 25,
+   "seen/scheduling": 25,
+   "seen/seating": 25,
+   "seen/series": 25,
+   "unseen/balance_scale": 100,
+   "unseen/match_count": 100,
+   "unseen/number_base": 100,
+   "unseen/sign_swap": 100
+  }
+ }
+}

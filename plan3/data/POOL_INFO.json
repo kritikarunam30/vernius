@@ -1,0 +1,24 @@
+{
+ "rows": 10000,
+ "sha256": "e015eafb150fa16d5f936ba990b20ef082206d5cba8a93e11381c6a7f90b6ef8",
+ "by_family": {
+  "ages": 625,
+  "arith": 500,
+  "blood": 500,
+  "calendar": 500,
+  "coding": 500,
+  "direction": 500,
+  "gsm8k": 1000,
+  "inequality": 625,
+  "machine": 625,
+  "ranking": 625,
+  "scheduling": 500,
+  "seating": 500,
+  "series": 500,
+  "syllogism": 625,
+  "truth_liar": 625,
+  "venn": 625,
+  "work": 625
+ },
+ "overlap_with_test_sets": 0
+}
