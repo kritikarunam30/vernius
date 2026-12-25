@@ -79,7 +79,7 @@ Everything runs on free Kaggle GPUs (T4 x2). Step-by-step instructions are in th
 | `solve.py`, `requirements.txt` | the submitted program and its packages |
 | `plan1/`, `plan2/`, `plan3/` | the three methods: code, notebooks, training puzzles, test sets, puzzle generators |
 | `logs/`, `generated_data/` | from the run that produced the submitted weights |
-| `experiments/` | logs of the earlier experiments and of the model comparison |
+| `experiments/` | logs of the earlier experiments and of the model comparison; notebook that compares Plans 2 and 3 with voting |
 | `report/` | technical report |
 | `DECISIONS.md` | every major decision, the alternatives and the evidence |
 

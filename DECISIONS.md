@@ -24,13 +24,13 @@ Plain-language record of each major choice: what we chose, what else was possibl
 ## 4. Train on the model's own answers, not on answers written by code (Plan 2)
 - **Why:** in last night's run, solutions in a foreign style lowered the score. The model's own correct solutions keep its style and only make its good behaviour more frequent.
 - **Alternative:** solutions from a commercial AI. Rejected: free limits are too small (for example 100 requests per day), Gemini's terms do not allow using its output to build competing models, and xAI's appear to say the same.
-- **Evidence:** pending (notebook 2).
+- **Evidence (25 Dec):** four versions scored 0.400 to 0.411 on `tune`, against 0.379 and 0.394 for the untrained model in two runs. The gain is probably real but small, and not proven: the best version is 2.4 points better, with a 95% range of -0.7 to +5.6.
 
 ## 5. Tutor: Qwen3-4B-Instruct-2507 (Plan 3)
 - **Chosen instead of** Qwen3-8B, which was in the first proposal.
 - **Why:** it fits on a T4 in fp16 without compression, it was built to answer without a long thinking phase, and it uses exactly the same vocabulary as Qwen3-1.7B, which this method needs.
 - **Safety check:** the run first compares both models on 400 puzzles that are never trained on. If the tutor is not at least 5 points better, it stops.
-- **Evidence:** tokenizer files of both models are identical (checked). Published MMLU-Pro without thinking: 69.6 for the tutor, 40.2 for the small model. On our puzzles: pending.
+- **Evidence:** tokenizer files of both models are identical (checked). Published MMLU-Pro without thinking: 69.6 for the tutor, 40.2 for the small model. On our 400 check puzzles: 0.780 for the tutor, 0.566 for the small model, so the run went ahead.
 
 ## 5b. Rule for choosing between Plan 2 and Plan 3 (fixed on 25 Dec, 16:35, before any result was known)
 - The version with the highest objective on `tune` is submitted.
@@ -71,6 +71,19 @@ Plain-language record of each major choice: what we chose, what else was possibl
 - **Safety:** Plan 1 is our fallback if Plans 2 and 3 fail or run late.
 - **Folder:** Plan 1's files were moved into the same layout as Plans 2 and 3. `solve.py`, the data, the logs and the original notebooks are unchanged.
 
+## 12. First comparison of Plans 2 and 3 on `tune` (25 Dec, 20:15)
+- **Scores, one answer each:** Plan 3 (round 3, strength 0.5) 0.426; Plan 2 ("strong", strength 1) 0.411; untrained 0.379 and 0.394 in two runs of the same model. The official scorer gives the same numbers. Against the average of the two untrained runs, Plan 3 gains 3.9 points (95% range +0.3 to +7.6) and Plan 2 gains 2.4 (-0.7 to +5.6).
+- **What the rule in 5b says:** the two plans are 1.5 points apart, so it is a tie. Both are Qwen3-1.7B, so the tie-breaker is fewer tokens per puzzle, and that is Plan 2 (400 against 636). Plan 1 has not been scored on `tune` yet, so there is no winner yet.
+- **Why Plan 3 is not further ahead:** the small model copied the tutor's long, self-checking style. 30% of its answers reach the 1,024-token limit without an answer (untrained: 11%). At full strength it is 48%, and the score falls to 0.374. On the puzzles where Plan 3 does finish, it is right 76% of the time, and the untrained model gets 58 to 60% of the same puzzles.
+- **Same input, different score:** the untrained model was run twice with identical settings and got 0.394 and 0.379. 27 of 960 results changed, probably because of rounding differences on the GPU. Differences of about 1.5 points between two versions therefore mean little.
+- **Checked:** none of the training puzzles of either plan is in `tune`, `lockbox` or the rehearsal set. All 4,000 training solutions of Plan 2 have the right final answer. All six trained versions have different weights.
+- **Speed:** one vote on 2,000 puzzles takes about 36 minutes for Plan 3 and 22 for Plan 2 on a T4, so Plan 3 can use fewer votes in the time limit.
+- **Still missing:** Plan 1 on `tune`, and both plans with voting, as in the submitted program (`experiments/compare_votes.ipynb`).
+
+## 13. Deadline moved to 29 December
+- **Source:** the organisers' answer of 25 Dec. They also confirmed that the repository and the weights may become public right after the deadline.
+- **Effect:** the final test set stays closed until the last candidate is chosen. Repository and weights stay private until the deadline has passed.
+
 ## Results
 | Date | Model | Test set | Objective | Notes |
 |---|---|---|---|---|
@@ -84,3 +97,8 @@ Plain-language record of each major choice: what we chose, what else was possibl
 | 25 Dec | Noema-2B untrained | tune, 960 | 0.318 | 31% cut off |
 | 25 Dec | Qwen3.5-2B text part, untrained | tune, 960 | 0.311 | 38% cut off |
 | 25 Dec | LFM3-1.7B without / with thinking | tune, 960 | 0.242 / 0.200 | 70% / 67% cut off |
+| 25 Dec | Qwen3-1.7B untrained, second run | tune, 960 | 0.379 | seen 0.375, harder 0.200, unseen 0.617; 11% cut off |
+| 25 Dec | Plan 2 "gentle", strength 0.5 / 1 | tune, 960 | 0.408 / 0.400 | 11% / 10% cut off, about 400 tokens |
+| 25 Dec | Plan 2 "strong", strength 0.5 / 1 | tune, 960 | 0.404 / 0.411 | at strength 1: seen 0.383, harder 0.229, unseen 0.671; 10% cut off, 400 tokens |
+| 25 Dec | Plan 3 round 3, strength 0.5 | tune, 960 | 0.426 | seen 0.467, harder 0.188, unseen 0.735; 30% cut off, 636 tokens |
+| 25 Dec | Plan 3 round 1 / round 3, strength 1 | tune, 960 | 0.382 / 0.374 | 47% / 48% cut off, 739 tokens |
