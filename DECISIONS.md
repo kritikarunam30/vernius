@@ -101,6 +101,23 @@ Plain-language record of each major choice: what we chose, what else was possibl
 - **Why:** the judges run our program with voting, so this score measures what they measure. The old tie-breaker would have decided between Plans 1 and 2 on a difference of 10 tokens (410 against 400).
 - **What we knew when we changed it:** the change was proposed before any voting score on `tune` was known. It was approved after Plan 1's voting score (0.495) and the untrained model's (0.457) were in, and before those of Plans 2 and 3. The report shows both scores for every plan and says when the rule changed.
 
+## 16. Plan 1 wins the comparison of the three plans (25 Dec, 23:50)
+- **Rule used:** section 15, committed to GitHub before the voting scores of Plans 2 and 3 were opened.
+
+| `tune`, 960 puzzles | One answer | Votes that fit on a T4 | Score with those votes | Score with all 5 votes | Time for 5 votes on 2,000 puzzles |
+|---|---|---|---|---|---|
+| **Plan 1** | 0.425 | 5 | **0.495** | 0.495 | 94 min |
+| Plan 2 | 0.411 | 5 | 0.470 | 0.470 | 98 min |
+| Plan 3 | 0.426 | 2 | 0.445 | 0.520 | 170 min |
+| Untrained | 0.379 / 0.394 | 5 | 0.457 | 0.457 | 94 min |
+
+- **Result:** with one answer the plans are within 2 points. With the votes that fit, Plan 1 leads Plan 2 by 2.6 points and Plan 3 by 5.0. The times include 2 minutes for loading and are calculated from 960 puzzles, not measured on 2,000.
+- **If the time guard is not corrected:** Plans 1 and 2 stop after four votes, at 0.479 and 0.462. That is less than 2 points, and Plan 1 is then still chosen because it is slightly faster.
+- **What speaks for Plan 3:** with all five votes it has the best score of all. Its lead over Plan 1 is 2.5 points (95% range -1.6 to +6.3), so it is not proven. The judges' GPU would have to be about 1.6 times as fast as a T4 for five votes to fit. It has more computing power, but we found no measurement for this kind of work and cannot test it.
+- **What holds Plan 3 back:** 36% of its answers are cut off at 1,024 tokens. They cost time and give no vote.
+- **Plan 2:** 1.3 points above the untrained model with voting (95% range -1.7 to +3.9). This is not a proven gain.
+- **The final test set is still closed.**
+
 ## Results
 | Date | Model | Test set | Objective | Notes |
 |---|---|---|---|---|
@@ -122,3 +139,6 @@ Plain-language record of each major choice: what we chose, what else was possibl
 | 25 Dec | Plan 1, one answer | tune, 960 | 0.425 | seen 0.450, harder 0.213, unseen 0.683; 12% cut off, 410 tokens |
 | 25 Dec | Plan 1, five votes | tune, 960 | 0.495 | seen 0.504, harder 0.275, unseen 0.760; 1,663 tokens |
 | 25 Dec | Qwen3-1.7B untrained, five votes | tune, 960 | 0.457 | seen 0.413, harder 0.258, unseen 0.756; 1,628 tokens |
+| 25 Dec | Plan 2 "strong", strength 1, five votes | tune, 960 | 0.470 | seen 0.438, harder 0.279, unseen 0.731; 1,610 tokens |
+| 25 Dec | Plan 3 round 3, strength 0.5, five votes | tune, 960 | 0.520 | does not fit in the time limit on a T4; seen 0.550, harder 0.271, unseen 0.815; 2,580 tokens |
+| 25 Dec | Plan 3 round 3, strength 0.5, two votes | tune, 960 | 0.445 | what fits on a T4; seen 0.492, harder 0.196, unseen 0.765 |
