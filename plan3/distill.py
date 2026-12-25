@@ -32,8 +32,8 @@ from torch.utils.checkpoint import checkpoint
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "kit")]
-from evaluate import extract_answer, normalize_answer
-from solve import chat_prompts, sha256
+from evaluate import normalize_answer
+from solve import chat_prompts, extract_answer, sha256      # the kit's own extract_answer crashes on "ANSWER:" followed only by spaces
 
 load = lambda p: [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
 CHECK = 400         # the last 400 puzzles are kept out of training; they compare student and tutor at the start
@@ -252,7 +252,9 @@ def main():
     if a.job == "rollout":
         return rollout(a)
     if a.job == "train":
-        return train_round(a, a.round, prev_of(a.round), f"{a.out}/rollouts/round_{a.round:02d}.jsonl")
+        train_round(a, a.round, prev_of(a.round), f"{a.out}/rollouts/round_{a.round:02d}.jsonl")
+        sys.stdout.flush()
+        os._exit(0)         # everything is saved; ends at once, so a hanging exit can never block the next round
 
     t0, longest, history = time.time(), 0.0, []
     check = tutor_check(a)

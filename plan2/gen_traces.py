@@ -22,8 +22,8 @@ from types import SimpleNamespace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "kit")]
-from evaluate import extract_answer, normalize_answer
-from solve import HFEngine, VLLMEngine
+from evaluate import normalize_answer
+from solve import HFEngine, VLLMEngine, extract_answer      # the kit's own extract_answer crashes on "ANSWER:" followed only by spaces
 
 SHARE = {"kit": 0.45, "own": 0.45, "gsm8k": 0.10}     # target mix of puzzle sources
 SECOND_GUESS = re.compile(r"\b(wait|hold on|let me re|let's re-?(check|think|consider|evaluate)|hmm|i made a mistake|that's not right|try again|contradicts? (this|our))", re.I)

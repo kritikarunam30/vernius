@@ -44,7 +44,8 @@ NESTED_RE = re.compile(r"[*_`#\s]*(?:final\s+)?ANSWER[*_`]*\s*[:：]\s*(.+)", re
 # ------------------------------------------------------------------ answers and voting (model output only)
 def extract_answer(text):
     m = ANSWER_RE.findall(text or "")
-    ans = m[-1].strip().splitlines()[0].strip() if m else ""
+    ans = m[-1].strip() if m else ""
+    ans = ans.splitlines()[0].strip() if ans else ""        # "ANSWER:" followed only by spaces is an empty answer
     n = NESTED_RE.match(ans)
     while n:
         ans = n.group(1).strip()
@@ -134,7 +135,7 @@ class Store:
 
     def _write(self, name, fn):
         tmp = os.path.join(self.out, name + ".tmp")
-        with open(tmp, "w", encoding="utf-8", newline="") as f:
+        with open(tmp, "w", encoding="utf-8", errors="replace", newline="") as f:
             fn(f)
         os.replace(tmp, os.path.join(self.out, name))
 
@@ -302,6 +303,7 @@ def parent(args):
         if os.path.exists(os.path.join(args.output_dir, n)):
             os.remove(os.path.join(args.output_dir, n))
     env = dict(os.environ, SOLVE_T0=str(T0), PYTHONUTF8="1", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", VLLM_NO_USAGE_STATS="1")
+    env["VLLM_USE_FLASHINFER_SAMPLER"] = "0"    # that sampler may need to download or compile GPU code at the first vote; this run is offline
     cmd = [sys.executable, os.path.abspath(__file__)] + sys.argv[1:]
     done = False
     for eng in (["vllm", "hf"] if args.engine == "auto" else [args.engine]):
@@ -311,7 +313,7 @@ def parent(args):
         print(f"starting the {eng} engine", flush=True)
         p = subprocess.Popen(cmd + ["--worker", "--engine", eng], env=env, start_new_session=os.name == "posix")
         try:
-            # vLLM must have saved its first chunk after 15 minutes, otherwise it is treated as stuck
+            # vLLM must have saved its first chunk after 25 minutes, otherwise it is treated as stuck (loading took 9 minutes for one model on Kaggle)
             while p.poll() is None and elapsed() < args.hard_stop:
                 time.sleep(1)
                 if eng == "vllm" and args.engine == "auto" and elapsed() > args.vllm_start and not _started(args):
@@ -361,7 +363,7 @@ def main():
     ap.add_argument("--gpu-mem", type=float, default=0.88)
     ap.add_argument("--no-new-pass", type=float, default=NO_NEW_PASS_S)
     ap.add_argument("--hard-stop", type=float, default=HARD_STOP_S)
-    ap.add_argument("--vllm-start", type=float, default=15 * 60)
+    ap.add_argument("--vllm-start", type=float, default=25 * 60)
     ap.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args()
     # the organisers pass no extra options, so the final settings travel with the weights

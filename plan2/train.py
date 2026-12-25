@@ -142,7 +142,8 @@ def main():
         os.makedirs(args.out, exist_ok=True)
         json.dump(rep, open(f"{args.out}/trial.json", "w"))
         print("TRIAL", json.dumps(rep), flush=True)
-        sys.exit(0 if rep["ok"] else 1)
+        sys.stdout.flush()
+        os._exit(0 if rep["ok"] else 1)     # everything is saved; ends at once, so a slow shutdown cannot block the next job
     assert finite and moved, "training failed: the loss is not finite or no step was applied. Do not use this adapter"
     model.save_pretrained(f"{args.out}/adapter")
 
@@ -163,3 +164,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    sys.stdout.flush()
+    os._exit(0)         # as above

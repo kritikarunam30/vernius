@@ -13,12 +13,23 @@ One-time preparation:
 | Notebook | Time | Extra input | What to send back |
 |---|---|---|---|
 | `1_model_test.ipynb` | about 70 min | none | everything below "SEND THIS BACK" |
-| `2_answers_and_training.ipynb` | about 3.3 h | none; set `MODEL` in the first code cell | everything below "SEND THIS BACK" |
+| `2_answers_and_training.ipynb` | about 2.5 h | none; `MODEL` is set to the winner of notebook 1 | everything below "SEND THIS BACK" |
 | `3_final_rehearsal.ipynb` | about 2 h | output of notebook 2 | everything below "SEND THIS BACK" |
 
 Notebook 3 is run **once**, only if Plan 2 beats Plan 3. It opens the final test set, which must not be used to choose between models.
 
 **If a run is interrupted:** notebook 2 continues only while its session is alive. If the session itself ends, start it again.
+
+## Reproduce the weights
+
+Install `requirements.txt`, download the base model at the revision listed in `kaggle_env.py`, then train on the saved answers in `generated_data/own.jsonl`:
+
+```bash
+python train.py --model BASE --train generated_data/own.jsonl --out runs/gentle --lr 1e-4      # the "strong" run uses --lr 3e-4
+python merge_lora.py --base BASE --adapter runs/gentle/adapter --scale 1.0 --out weights/base
+```
+
+The seeds are fixed. The exact settings of the submitted run are in `logs/train_config.json` and `logs/final_weights.json`. `gen_traces.py` creates `own.jsonl` again from `data/pool.jsonl`; because it works for a fixed time, the number of answers differs slightly between runs.
 
 ## Files
 

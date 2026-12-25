@@ -18,6 +18,17 @@ Notebook 2 is run **once**, only if Plan 3 beats Plan 2. It opens the final test
 
 **To continue an interrupted run:** add the output of the interrupted version as an input and run notebook 1 again. Finished rounds and saved answers are reused.
 
+## Reproduce the weights
+
+Install `requirements.txt`, download both models at the revisions listed in `kaggle_env.py`, and copy the saved answers (`generated_data/rollouts/`) to `runs/coach/rollouts/`. The training then uses exactly those answers:
+
+```bash
+python distill.py --student STUDENT --tutor TUTOR --out runs/coach --rounds N --hours 11      # N = number of rounds in logs/run_summary.json
+python merge_lora.py --base STUDENT --adapter runs/coach/round_XX/adapter --scale 1.0 --out weights/base
+```
+
+The seeds are fixed. The round and strength that were submitted are in `logs/final_weights.json`. Without the saved answers the same command creates new ones.
+
 ## How one round works
 
 1. The current small model answers 1,280 puzzles, using both GPUs.
