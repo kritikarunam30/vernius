@@ -43,6 +43,7 @@ Plain-language record of each major choice: what we chose, what else was possibl
 - **Checked:** no training puzzle appears in either set. The training pool contains none of the puzzle types that play the "unseen" role in them.
 
 ## 7. Votes per puzzle
+- *The time limits below were changed on 26 Dec, see section 17.*
 - **Chosen:** up to 5 answers per puzzle and a majority vote, stopping early when the vote is decided. No new pass starts after 90 minutes; everything stops at 105 (limit 120).
 - **Evidence:** speed on the T4 is about 600 tokens per second. The final rehearsal measures the real time.
 
@@ -117,6 +118,34 @@ Plain-language record of each major choice: what we chose, what else was possibl
 - **What holds Plan 3 back:** 36% of its answers are cut off at 1,024 tokens. They cost time and give no vote.
 - **Plan 2:** 1.3 points above the untrained model with voting (95% range -1.7 to +3.9). This is not a proven gain.
 - **The final test set is still closed.**
+
+## 17. The final program uses its time better (26 Dec)
+- **Problem:** the old `solve.py` assumed that every round of votes takes as long as the first. Plan 1 would have stopped after four votes although the fifth fits.
+- **Chosen:** the program estimates the time of each batch from the length of the earlier answers to the same puzzles, with 25% and one minute in reserve. It starts a batch only if it should end before 105 minutes. Extra votes go to the least decided puzzles first, so a shortage of time costs little.
+- **Rules:** this uses only the model's own answers and their length. The puzzle text is still only passed to the model.
+- **Evidence:** the real saved answers of Plans 1 and 3 were replayed for 2,000 puzzles with a simulated clock:
+
+| Speed of the GPU | Plan 1 | Plan 3 (round 3, strength 0.5) |
+|---|---|---|
+| 0.6 x T4 | 0.466, 102 min | 0.445, 101 min |
+| 1.0 x T4 | **0.496, 96 min** | 0.481, 100 min |
+| 1.3 x T4 | 0.496, 74 min | 0.494, 103 min |
+| 1.6 x T4 | 0.496, 61 min | **0.508, 103 min** |
+
+- **Effect on the choice:** Plan 3 improves from 0.445 to 0.481 on a T4. Plan 1 stays ahead by 1.5 points. That is under 2, and Plan 1 is also the faster one, so it is still chosen (section 15).
+- **Not used:** shorter token limits for the extra votes, and giving up on puzzles after two unfinished answers. Both lowered Plan 1's score in the same replay.
+- **Next:** a real timed run (`plan1/notebooks/8_final_rehearsal.ipynb`).
+
+## 18. Teach Plan 3 to finish its answers (26 Dec)
+- **Why:** Plan 3 learned the most, but 36% of its answers are cut off. They take the most time and give no vote.
+- **Chosen:** two short training runs on the coached model, one per GPU (`plan3/notebooks/3_shorter_answers.ipynb`).
+  - **mix:** normal training on 4,000 short, correct solutions.
+  - **pairs:** preference training (DPO). For puzzles it did not finish, it sees a short correct solution next to its own unfinished answer and learns to prefer the first.
+- **Why not only its own short solutions:** on seating, scheduling, coding and truth-teller puzzles it has almost none (0 to 4% of its saved answers). Plan 2's solutions by the untrained model fill these gaps.
+- **Why the second method:** Plan 2 showed that normal training on correct answers changes the length only a little (cut-off answers fell from 11-12% to 10%). Preference training also shows the model what to avoid.
+- **Comparison without training:** the coaching at strength 0.3.
+- **Checked before the run:** the new loss gives the same values and gradients as an independent calculation. The whole notebook ran with tiny models.
+- **Rule for using it:** it replaces Plan 1 only if it wins by section 15.
 
 ## Results
 | Date | Model | Test set | Objective | Notes |

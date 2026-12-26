@@ -15,7 +15,7 @@ Score = seen^0.3 × harder^0.3 × unseen^0.4, computed with the official scorer.
 
 Training on ready-made solutions made the model better at practised puzzles (45% → 62%) and much worse at new types (38% → 20%). It copied the short style and stopped reasoning. So we train on solutions written by language models, mostly by **the small model itself**, and never on solutions written by code.
 
-We built three methods and submit the best one. All are compared on the same 960 puzzles, by a rule fixed before any trained model was scored on them ([DECISIONS.md](DECISIONS.md)):
+We built three methods and submit the best one. All are compared on the same 960 puzzles, by a rule fixed before any trained model was scored on them. Its tie-breaker was changed once, before the deciding scores were known ([DECISIONS.md](DECISIONS.md), sections 5b and 15):
 
 - **[Plan 1](plan1/README.md), verified solutions:** the model trains on 8,574 checked solutions. It wrote 88% of them; Qwen3-8B wrote the rest, for puzzles the small model had missed.
 - **[Plan 2](plan2/README.md), own correct answers:** the model solves up to 10,000 puzzles and is fine-tuned on its own correct, short solutions.
@@ -60,8 +60,8 @@ python plan2/kit/evaluate.py out/predictions.csv plan2/eval/tune.jsonl --details
 
 ### How `solve.py` works
 1. It answers every puzzle once with vLLM, at most 1,024 new tokens per call.
-2. While time remains, it samples more answers (up to [FILL] in total) and takes a majority vote. It stops asking about a puzzle once the vote cannot change.
-3. It saves after every batch and stops by itself at 105 minutes (limit 120). If vLLM fails, it continues with plain transformers.
+2. It samples more answers (up to [FILL] in total) and takes a majority vote. The least decided puzzles come first, and it stops asking about a puzzle once the vote cannot change.
+3. It starts a batch only if it should end in time, saves after every batch and stops by itself at 105 minutes (limit 120). If vLLM fails, it continues with plain transformers.
 
 The puzzle text is only passed to the model. There is no solver, lookup, tool or internet access.
 

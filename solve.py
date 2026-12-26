@@ -8,10 +8,11 @@ weights/adapter/  optional LoRA adapter (used only by the transformers engine)
 How it works
   1. A small parent process starts a worker that uses vLLM. If the worker fails, the parent starts a second worker that
      uses plain transformers. The second worker keeps every answer the first one already saved.
-  2. Pass 1 answers every puzzle once (greedy). Later passes add sampled answers for a majority vote, only while time
-     remains, and only for puzzles whose vote is still open.
+  2. Pass 1 answers every puzzle once (greedy). Later passes add sampled answers for a majority vote, only for puzzles
+     whose vote is still open, the least decided ones first.
   3. All three output files are rewritten after every chunk, so a valid submission exists from the first minute.
-  4. No new pass starts after 90 minutes. The parent stops everything at 105 minutes (limit: 120).
+  4. A batch of extra answers starts only if it should end before 105 minutes. The time it needs is estimated from the
+     length of the earlier answers. The parent stops everything at 105 minutes (limit: 120).
 
 Rules: at most 1,024 new tokens per generation call. The puzzle text is only passed to the model; the vote looks only at
 answers the model generated. No solvers, lookup tables, tools or internet.
@@ -33,7 +34,7 @@ import time
 from collections import Counter
 
 MAX_NEW_TOKENS = 1024
-NO_NEW_PASS_S = 90 * 60        # start no new pass after this
+NO_NEW_PASS_S = 100 * 60       # start no extra answers after this
 HARD_STOP_S = 105 * 60         # everything stops here, files already written
 SYSTEM = ("You are an expert at logic and aptitude puzzles. Solve the puzzle step by step, "
           "concisely. Finish with a final line of the form 'ANSWER: <answer>'.")      # identical in training
@@ -72,13 +73,15 @@ def vote(samples):
     return next(a for a in answers if c[vote_key(a)] == top)
 
 
+def lead(samples):
+    """How many votes the most common answer is ahead of the second one. 0 = a tie, or no answer yet."""
+    c = Counter(vote_key(a) for a in (extract_answer(g["text"]) for g in samples) if a).most_common(2)
+    return (c[0][1] if c else 0) - (c[1][1] if len(c) > 1 else 0)
+
+
 def undecided(samples, max_samples):
     """True while more samples could still change the majority."""
-    c = Counter(vote_key(a) for a in (extract_answer(g["text"]) for g in samples) if a).most_common(2)
-    left = max_samples - len(samples)
-    if not c:
-        return left > 0
-    return left > c[0][1] - (c[1][1] if len(c) > 1 else 0)
+    return max_samples - len(samples) > lead(samples)
 
 
 # ------------------------------------------------------------------ model facts, read from the weight files
@@ -271,26 +274,40 @@ def worker(args):
     print(f"[{args.engine}] loaded after {elapsed():.0f}s; {len(rows)} puzzles; {info.get('n_params', 0):,} parameters", flush=True)
     q = {r["id"]: r["question"] for r in rows}
     info["passes"] = []
-    longest = 0.0
+    speed, stop = float("inf"), False       # tokens per second in the latest pass
+
+    def needed(ids):        # expected seconds: each puzzle's earlier answers show how long its next one will be; 25% and a minute in reserve
+        return 60 + 1.25 * sum(sum(g["n_tokens"] for g in store.gens[i]) / max(1, len(store.gens[i])) for i in ids) / speed
     for k in range(args.max_samples):
         todo = [r["id"] for r in rows if len(store.gens[r["id"]]) <= k and (k == 0 or undecided(store.gens[r["id"]], args.max_samples))]
         if not todo:
             continue
-        if k and (elapsed() > args.no_new_pass or elapsed() + 1.2 * longest > args.hard_stop):
-            print(f"pass {k + 1} not started: {elapsed() / 60:.0f} minutes used", flush=True)
-            break
-        if args.engine == "hf":     # similar lengths together, as in the organisers' template: less padding
-            todo.sort(key=lambda i: len(q[i]))
-        t, b = elapsed(), 0
+        if k or args.engine == "hf":        # least decided first, so that a shortage of time costs little; then similar lengths together (less padding)
+            todo.sort(key=lambda i: (lead(store.gens[i]), len(q[i])))
+        t, b, tokens = elapsed(), 0, 0
         while b < len(todo):
-            ids = todo[b:b + (min(eng.chunk, 256) if k == b == 0 else eng.chunk)]
-            store.add(ids, eng.generate([q[i] for i in ids], k))
+            n = min(eng.chunk, 256) if k == b == 0 else eng.chunk
+            if k:
+                left = args.hard_stop - elapsed()
+                while n > 200 and needed(todo[b:b + n]) > left:      # not enough time for a full batch: try a smaller one
+                    n //= 2
+                stop = elapsed() > args.no_new_pass or needed(todo[b:b + n]) > left
+                if stop:
+                    print(f"pass {k + 1} stopped at {b}/{len(todo)} puzzles: {elapsed() / 60:.0f} minutes used", flush=True)
+                    break
+            ids = todo[b:b + n]
+            results = eng.generate([q[i] for i in ids], k)
+            store.add(ids, results)
             b += len(ids)
+            tokens += sum(r[1] for r in results)
+            speed = max(1.0, tokens / max(0.001, elapsed() - t))
             store.save()
             print(f"pass {k + 1}: {b}/{len(todo)} puzzles, {elapsed() / 60:.1f} min", flush=True)
-        longest = max(longest, elapsed() - t)
-        info["passes"].append({"pass": k + 1, "puzzles": len(todo), "seconds": round(elapsed() - t, 1)})
-        store.save()
+        if b:
+            info["passes"].append({"pass": k + 1, "puzzles": b, "seconds": round(elapsed() - t, 1)})
+            store.save()
+        if stop:
+            break
     info["finished"] = True
     store.save()
     print(f"done: {info['n_answered']}/{len(rows)} answered, {info['mean_generated_tokens']:.0f} tokens per puzzle, {elapsed() / 60:.1f} minutes", flush=True)

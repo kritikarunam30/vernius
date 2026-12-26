@@ -40,7 +40,7 @@ Gaps under about 3 points are within noise. A1's files were lost when a Kaggle s
 
 **How we split the work.** Ajay: model-written solutions (A1, A2), packaging and the timed run. Kriti: the kit-only and code-written comparison runs.
 
-**Not comparable with Plans 2 and 3 as it stands.** Their scores come from other puzzles (`tune`). Notebook 7 scores Plan 1 on those, so that all plans are judged on the same test.
+**On the 960 puzzles shared by all three plans (`tune`, notebook 7):** 0.425 with one answer and 0.495 with five votes. The untrained model has 0.457 with five votes.
 
 ## Run it on Kaggle
 
@@ -59,6 +59,9 @@ Gaps under about 3 points are within noise. A1's files were lost when a Kaggle s
 | `5_ablations.ipynb` | – | masking, second seed, kit types only; no results in this folder yet |
 | `6_final_check.ipynb` | 13 min | final scores and a run with outside connections blocked |
 | `7_compare_on_tune.ipynb` | about 1 h | Plan 1 on the tuning puzzles of Plans 2 and 3; needs `plan2_upload.zip` and the weights |
+| **`8_final_rehearsal.ipynb`** | about 2 h | timed run on 2,000 puzzles with the submitted `solve.py`; needs `plan1_upload.zip` and the weights |
+
+`plan1_upload.zip` is not in the repository. It holds `solve.py`, `eval_models.py`, `kaggle_env.py`, `merge_lora.py`, `kit/` and `eval/` from `plan2/`, and a file `PLAN.txt` with the word `plan1`.
 
 Notebooks 0 to 6 come unchanged from the original package. They carry their own copy of the code under its original names (see "Files"). Notebooks 1 and 2 read the code from the dataset instead, so they need it there under those names.
 
@@ -96,7 +99,7 @@ The first answer is greedy, later ones are sampled, and the majority wins. Each 
 
 | File | Purpose | Name in the notebooks and logs |
 |---|---|---|
-| `solve.py` | the program Plan 1 was tested with, unchanged | same |
+| `solve.py` | the program Plan 1 was first tested with, unchanged. **The submitted program is [`solve.py`](../solve.py) in the main folder** | same |
 | `gen_traces.py` | writes solutions and keeps the correct, clean ones | `train/selfgen.py` |
 | `build_data.py` | joins them into `data/a2.jsonl` | `train/build_a2.py` |
 | `train.py` | LoRA fine-tuning, with checkpoints and logs | `train/train_lora.py` |

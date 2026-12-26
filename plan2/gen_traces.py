@@ -23,6 +23,7 @@ from types import SimpleNamespace
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "kit")]
 from evaluate import normalize_answer
+import solve
 from solve import HFEngine, VLLMEngine, extract_answer      # the kit's own extract_answer crashes on "ANSWER:" followed only by spaces
 
 SHARE = {"kit": 0.45, "own": 0.45, "gsm8k": 0.10}     # target mix of puzzle sources
@@ -54,7 +55,8 @@ def reject(g, r, thinking, max_tokens):
 def generate(a):
     t0 = time.time()
     k, n = map(int, a.shard.split("/"))
-    rows = load(a.pool)[k::n]
+    rows = load(a.pool)[k::n][:a.limit or None]
+    solve.MAX_NEW_TOKENS = min(1024, a.max_new_tokens)
     os.makedirs(a.out, exist_ok=True)
     path = f"{a.out}/traces_{k}of{n}.jsonl"
     tries, solved, pool = Counter(), set(), {r["id"]: r for r in rows}
@@ -137,6 +139,8 @@ if __name__ == "__main__":
     ap.add_argument("--pool", default=f"{HERE}/data/pool.jsonl")
     ap.add_argument("--thinking", type=int, default=0)
     ap.add_argument("--max-tokens", type=int, default=800, help="longer solutions are not used")
+    ap.add_argument("--max-new-tokens", type=int, default=1024, help="writing stops here; slightly above --max-tokens saves time")
+    ap.add_argument("--limit", type=int, default=0, help="only this many puzzles per shard, for a quick check")
     ap.add_argument("--out", required=True)
     ap.add_argument("--weights-dir"), ap.add_argument("--shard", default="0/1"), ap.add_argument("--passes", type=int, default=6), ap.add_argument("--minutes", type=float, default=85)
     ap.add_argument("--traces"), ap.add_argument("--n", type=int, default=4000)
