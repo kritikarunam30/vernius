@@ -16,12 +16,14 @@ Qwen3-1.7B writes its own answers. A larger open model, Qwen3-4B-Instruct-2507, 
 | `3_shorter_answers.ipynb` | about 3.5 h | output of notebook 1 and output of Plan 2 notebook 2 | the output as a zip |
 | `4_kit_solutions.ipynb` | about 3 to 3.5 h | none; uses the dataset from `plan3_ab.zip` instead | the output as a zip |
 | `5_new_types.ipynb` | about 4 h | none; uses the dataset from `plan3_ab.zip` instead | the output as a zip |
+| `6_longer_puzzles.ipynb` | about 3 to 3.5 h | none; uses the datasets from `plan3_ab.zip` and `plan3_round2.zip` | the output as a zip |
+| `7_settings_and_votes.ipynb` | about 4 h | none; uses the datasets from `plan3_ab.zip` and `plan3_round2.zip` | the output as a zip |
 
 Notebook 2 is run **once**, only if Plan 3 beats Plan 2. It opens the final test set, which must not be used to choose between models.
 
 **To continue an interrupted run:** add the output of the interrupted version as an input and run notebook 1 again. Finished rounds and saved answers are reused.
 
-`plan3_ab.zip` is not in the repository, because it holds trained weights. It contains this folder, Plan 1's test (`plan1/eval/proxy.jsonl`), and in `start/` the coached adapter (round 3), the adapter "mix" and its training data.
+`plan3_ab.zip` and `plan3_round2.zip` are not in the repository, because they hold trained weights. `plan3_round2.zip` contains this folder, Plan 1's test and the adapter "own_words". `plan3_ab.zip` contains this folder, Plan 1's test (`plan1/eval/proxy.jsonl`), and in `start/` the coached adapter (round 3), the adapter "mix" and its training data.
 
 ## Reproduce the weights
 
@@ -44,4 +46,4 @@ The share of correct answers printed before each round is the learning curve (`l
 
 ## Files
 
-`distill.py` is the method. `shorten.py` makes the training data for notebook 3, which teaches the coached model to finish its answers. `extend.py` makes the training data for notebooks 4 and 5, and `puzzles/new_types.py` and `puzzles/build_new.py` make their puzzles (`data/kit_pick.jsonl`, `data/new_pool.jsonl`). The other files are the same as in Plan 2: `solve.py` (final program), `gen_traces.py`, `train.py`, `merge_lora.py`, `eval_models.py`, `kaggle_env.py`, `puzzles/`, `data/`, `eval/`, `kit/`.
+`distill.py` is the method. `shorten.py` makes the training data for notebook 3, which teaches the coached model to finish its answers. `extend.py` makes the training data for notebooks 4, 5 and 6. `puzzles/new_types.py` and `puzzles/build_new.py` make the puzzles for 4 and 5 (`data/kit_pick.jsonl`, `data/new_pool.jsonl`), `puzzles/long_types.py` and `puzzles/build_long.py` those for 6 (`data/long_pick.jsonl`). `data/own_words.jsonl` is the training data of "own_words", made by notebook 4. The other files are the same as in Plan 2: `solve.py` (final program), `gen_traces.py`, `train.py`, `merge_lora.py`, `eval_models.py`, `kaggle_env.py`, `puzzles/`, `data/`, `eval/`, `kit/`.

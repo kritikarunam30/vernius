@@ -182,6 +182,54 @@ Plain-language record of each major choice: what we chose, what else was possibl
 - **If nothing passes:** "mix" is submitted.
 - **Checked before the run:** 5,000 new puzzles against independent answer checkers, no errors. No new puzzle is in any test set or in the first training pool. The final test set is not in the uploaded files.
 
+## 22. The judges' machine, and submitting before the trial run (27 Dec)
+- **Known from the rules (Appendix B):** one RTX 4000 Ada with 20 GB. The rules also say that a run which finishes within 120 minutes on a T4 will finish on their server.
+- **What this means:** we expect it to be at least as fast as a T4. On paper it has about 3.3 times the computing power and about 1.1 times the memory speed. We have not measured our model on it.
+- **What "mix" would score on `tune`,** by replaying its saved answers. Real puzzles are assumed to take 20% longer, as in the timed run of Plan 1:
+
+| Judges' GPU compared with a T4 | Score of "mix" | What fits |
+|---|---|---|
+| Same speed | 0.516 | two full votes and part of the third |
+| 1.5 times | 0.531 | three votes and part of the fourth |
+| 2 times or more | 0.543 | all five votes, in 88 minutes or less |
+
+- **No change to `solve.py`:** it measures its own speed, uses as many votes as fit and stops at 105 minutes.
+- **We keep judging models by the votes that fit on a T4,** because that is the only speed we can test. Testing more than five votes becomes more useful, because at twice the speed there is time left.
+- **Submission moved forward:** the rules say every submission gets a trial run about 24 hours before the deadline, so around the night of 28 Dec. Our schedule had the submission on 29 Dec. A complete, working version now goes in by the evening of 28 Dec: the best model that has passed its own timed run by then.
+- **Why:** it is the only test on the real machine, and a failure there would mean a score of 0 in the final run.
+
+## 23. Results of experiments A and B: "own_words" is the new best model (27 Dec)
+
+| Model | `tune`, up to 3 votes | Plan 1's test, one answer | Average change against "mix" | Unseen, `tune` / Plan 1's test | Rule of section 21 |
+|---|---|---|---|---|---|
+| "mix" (before) | 0.515 | 0.554 | | | |
+| **A, own_words** | **0.549** | **0.560** | **+2.0** (95% range -0.2 to +4.1) | +0.2 / -1.3 | **kept** |
+| A, kit_words | 0.493 | 0.551 | -1.3 (-3.5 to +1.0) | -1.5 / -0.7 | dropped |
+| B, new_types | 0.522 | 0.544 | -0.2 (-2.2 to +1.8) | +1.2 / -2.0 | dropped |
+| B, new_types_more | 0.528 | 0.546 | +0.2 (-1.6 to +2.1) | -1.0 / -3.5 | dropped |
+
+- **Choice:** "own_words" replaces "mix". It is the only version that passes the rule. The range still includes a small loss, so the gain is likely but not proven.
+- **The wording matters, not only the method.** Both versions of A practise the same puzzles with the same steps. The kit's own wording made the model worse overall, the rewritten text made it better.
+- **More puzzle types did not help with unseen types.** Twelve extra types changed the unseen score by +1.2 and -2.0 points on the two tests. This is a useful negative result for the report.
+- **What got better:** blood relations and direction on both tests, for example harder direction puzzles on Plan 1's test from 0.28 to 0.76.
+- **What got worse:** series, in all four comparisons (seen and harder, on both tests).
+- **What still goes wrong:** harder puzzles. In the wrong answers we read, the model often knew the method but slipped in a long chain of steps. Harder scheduling puzzles mostly run into the 1,024-token limit.
+- **Checked:** all scores were computed again from the saved answers with the official scorer and agree with Kaggle's.
+
+## 24. Next round: longer puzzles, other settings, more votes (27 Dec, evening)
+- **Notebook 6** (`plan3/notebooks/6_longer_puzzles.ipynb`):
+  - "series_back": the data of own_words, but series gets its old solutions from "mix" back.
+  - "longer": the same plus up to 1,200 rewritten solutions for longer direction, blood relation, coding and calendar puzzles.
+- **Notebook 7** (`plan3/notebooks/7_settings_and_votes.ipynb`), with the data of own_words:
+  - "seed_1": the same training with another random seed, to see how much is luck.
+  - "two_epochs": the training data is read twice.
+  - own_words with up to nine votes, in case the judges' GPU is fast.
+- **Why longer puzzles:** the harder score is our lowest one, and the total is a weighted product, so the lowest part is where a gain counts most.
+- **Limit of our test:** the generator for these puzzles and the harder part of our tests come from the same team. Our longest test puzzles stay longer than the training puzzles, the coding words are different and no puzzle is shared. Even so, the harder score may rise more on our test than on the hidden one. Plan 1's test was written separately and is the better check.
+- **Rule, fixed before any result:** the base is the average of own_words and seed_1 on each test. A change is kept if it gains at least 1 point on average over both tests, and the unseen score is not more than 3 points lower on either. The highest average wins. If data and settings both pass, they are combined in one more training run on 28 Dec, if time allows. If nothing passes, own_words is submitted, not the luckier of the two seeds.
+- **Votes:** the limit in `solve.py` goes from five to nine only if nine votes score at least 1 point more than five.
+- **Checked before the run:** 4,000 longer puzzles against independent answer checkers, no errors.
+
 ## Results
 | Date | Model | Test set | Objective | Notes |
 |---|---|---|---|---|
@@ -211,3 +259,11 @@ Plain-language record of each major choice: what we chose, what else was possibl
 | 26 Dec | Plan 3 "pairs", strength 0.5, one answer | tune, 960 | 0.461 | 18% cut off, 541 tokens |
 | 26 Dec | Plan 3 round 3, strength 0.3, one answer | tune, 960 | 0.431 | 22% cut off, 585 tokens |
 | 26 Dec | Plan 1, five votes, seed 1 | tune, 960 | 0.488 | seed 0 gave 0.495 |
+| 27 Dec | A "own_words", one answer / three votes | tune, 960 | 0.498 / **0.549** | three votes: seen 0.558, harder 0.321, unseen 0.810; 13% cut off |
+| 27 Dec | A "kit_words", one answer / three votes | tune, 960 | 0.463 / 0.493 | three votes: seen 0.562, harder 0.229, unseen 0.794 |
+| 27 Dec | B "new_types", one answer / three votes | tune, 960 | 0.459 / 0.522 | three votes: seen 0.550, harder 0.271, unseen 0.821 |
+| 27 Dec | B "new_types_more", one answer / three votes | tune, 960 | 0.479 / 0.528 | three votes: seen 0.558, harder 0.288, unseen 0.798 |
+| 27 Dec | "mix", one answer | Plan 1's test, 1,500 | 0.554 | seen 0.562, harder 0.474, unseen 0.615 |
+| 27 Dec | A "own_words", one answer | Plan 1's test, 1,500 | 0.560 | seen 0.600, harder 0.476, unseen 0.602 |
+| 27 Dec | A "kit_words", one answer | Plan 1's test, 1,500 | 0.551 | seen 0.600, harder 0.442, unseen 0.608 |
+| 27 Dec | B "new_types" / "new_types_more", one answer | Plan 1's test, 1,500 | 0.544 / 0.546 | unseen 0.595 / 0.580 |

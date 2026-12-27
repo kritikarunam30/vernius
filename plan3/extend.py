@@ -12,7 +12,13 @@ Experiment B: more puzzle types.
   new_types.jsonl       mix plus correct solutions for 12 new puzzle types
   new_types_more.jsonl  the same plus more solutions for seating, scheduling, calendar and arithmetic
 
-The kit's solution is shown to the writer only here, to make training data. It plays no part in the final program."""
+Next round (27 Dec, evening), built on the winner of the two experiments, own_words.jsonl:
+    python extend.py rewrite --pool data/long_pick.jsonl --max-tokens 650 ...     rewrites the worked solutions of longer puzzles
+    python extend.py data-c  --traces rewrites/ --own own_words.jsonl --mix mix.jsonl --model MODEL --out data/
+  series_back.jsonl     own_words, but series gets its old solutions from mix back, because the rewritten ones made series worse
+  longer.jsonl          the same plus rewritten solutions for longer direction, blood relation, coding and calendar puzzles
+
+The solution is shown to the writer only here, to make training data. It plays no part in the final program."""
 import argparse
 import glob
 import hashlib
@@ -149,19 +155,28 @@ def data_b(a):
     save(a, {"new_types": mix + new, "new_types_more": [dict(r) for r in mix + new] + more}, rep)
 
 
+def data_c(a):
+    pool, best, fam, rep = shortest(a, usable)
+    eos, rng, long = eos_ids(a.model), random.Random(0), []
+    for f in sorted(fam):
+        rng.shuffle(fam[f])
+        long += [row(pool[i], best[i], "rewritten, longer", eos) for i in fam[f][:a.per_type]]
+    base = [r for r in load(a.own) if r["family"] != "series"] + [r for r in load(a.mix) if r["family"] == "series"]
+    save(a, {"series_back": base, "longer": [dict(r) for r in base] + long}, rep)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["rewrite", "data-a", "data-b"])
-    ap.add_argument("--pool", help="default: data/kit_pick.jsonl (A) or data/new_pool.jsonl (B)")
+    ap.add_argument("cmd", choices=["rewrite", "data-a", "data-b", "data-c"])
+    ap.add_argument("--pool", help="default: data/kit_pick.jsonl (rewrite, A), data/new_pool.jsonl (B) or data/long_pick.jsonl (C)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--weights-dir"), ap.add_argument("--shard", default="0/1"), ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--passes", type=int, default=2), ap.add_argument("--minutes", type=float, default=45)
-    ap.add_argument("--max-tokens", type=int, default=0, help="longer solutions are not used (default 450 for A, 600 for B)")
-    ap.add_argument("--traces"), ap.add_argument("--mix"), ap.add_argument("--model")
-    ap.add_argument("--per-type", type=int, default=0, help="solutions per added type (default 400 for A, 200 for B)")
+    ap.add_argument("--max-tokens", type=int, default=0, help="longer solutions are not used (default 450 for A, 600 for B, 650 for C)")
+    ap.add_argument("--traces"), ap.add_argument("--own"), ap.add_argument("--mix"), ap.add_argument("--model")
+    ap.add_argument("--per-type", type=int, default=0, help="solutions per added type (default 400 for A, 200 for B, 300 for C)")
     ap.add_argument("--per-kit-type", type=int, default=300, help="extra solutions per kit type in new_types_more")
     a = ap.parse_args()
-    b = a.cmd == "data-b"
-    a.pool = a.pool or f"{HERE}/data/{'new_pool' if b else 'kit_pick'}.jsonl"
-    a.max_tokens, a.per_type = a.max_tokens or (600 if b else 450), a.per_type or (200 if b else 400)
-    {"rewrite": rewrite, "data-a": data_a, "data-b": data_b}[a.cmd](a)
+    pool, tokens, per_type = {"data-b": ("new_pool", 600, 200), "data-c": ("long_pick", 650, 300)}.get(a.cmd, ("kit_pick", 450, 400))
+    a.pool, a.max_tokens, a.per_type = a.pool or f"{HERE}/data/{pool}.jsonl", a.max_tokens or tokens, a.per_type or per_type
+    {"rewrite": rewrite, "data-a": data_a, "data-b": data_b, "data-c": data_c}[a.cmd](a)

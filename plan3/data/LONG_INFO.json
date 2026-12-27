@@ -1,0 +1,12 @@
+{
+ "long_pick": {
+  "rows": 1800,
+  "sha256": "ac66bb92c637bc57554a2cce0bc016d639f3b9669ee4de3da0ed0753aac1703d",
+  "by_type": {
+   "blood": 450,
+   "calendar": 450,
+   "coding": 450,
+   "direction": 450
+  }
+ }
+}
