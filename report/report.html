@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Small Brain, Big Reasoning: technical report</title>
+<style>
+@page { size: A4; margin: 13mm 15mm 13mm 15mm; }
+body { font: 10pt/1.31 Calibri, Carlito, Arial, sans-serif; color: #191919; margin: 0 auto; max-width: 180mm; }
+h1 { font-size: 15.5pt; line-height: 1.15; margin: 0 0 2pt; }
+h2 { font-size: 11.3pt; margin: 8pt 0 2.5pt; break-after: avoid; }
+p { margin: 0 0 4pt; }
+ul, ol { margin: 0 0 4pt; padding-left: 14pt; }
+li { margin-bottom: 1.5pt; }
+.by { color: #555; margin-bottom: 5pt; }
+table { border-collapse: collapse; width: 100%; font-size: 9.1pt; line-height: 1.22; margin: 2pt 0 6pt; break-inside: avoid; }
+th { text-align: right; font-weight: 600; border-bottom: 1px solid #444; padding: 1.5pt 4pt; vertical-align: bottom; }
+td { text-align: right; padding: 1.3pt 4pt; border-bottom: 1px solid #e6e6e6; vertical-align: top; }
+.tx { text-align: left; }
+.gap { padding-left: 14pt; }
+.cap { font-size: 9.3pt; margin: 4pt 0 1pt; break-after: avoid; }
+.sub { background: #eef4fc; }
+.two { display: grid; grid-template-columns: 1.12fr 1fr; gap: 12pt; align-items: start; }
+svg { width: 100%; height: auto; display: block; }
+svg text { font-family: Calibri, Carlito, Arial, sans-serif; }
+svg .s { font-size: 10.5px; fill: #666; }
+svg .n { font-size: 11.5px; fill: #191919; font-weight: 600; }
+mark { background: #ffe36b; }
+.ref { font-size: 8.5pt; line-height: 1.2; }
+.ref li { margin-bottom: 0.5pt; }
+</style>
+</head>
+<body>
+<h1>Who writes the solutions? Training a 1.7B model for puzzles it has never seen</h1>
+<p class="by">Team Vernius (C. Ajay, K. Kriti) · Innov-AI-tion, Small Brain, Big Reasoning · Code: github.com/kritikarunam30/vernius, commit <mark>[FINAL: commit]</mark></p>
+
+<h2>1. Summary</h2>
+<p>We submit Qwen3-1.7B (1,720,574,976 parameters), fine-tuned on 8,574 verified solutions, 88% of which it wrote itself. It answers each puzzle up to five times and takes a majority vote. On 960 puzzles kept out of training it scores <b>0.495</b> on the official objective. The untrained model scores 0.457 with the same voting, so training adds 3.9 points (95% range 0.7 to 7.1). On the final test set, opened once, it scores <mark>[FINAL: lockbox score, and untrained]</mark>. Our main findings:</p>
+<ol>
+<li><b>Who writes the training solutions decides whether training helps.</b> The supplied solutions raised the score on familiar puzzle types and nearly halved it on new ones. Solutions the model could have written itself improved both.</li>
+<li><b>The method that learned most is not the one to submit.</b> Coaching by a larger model reached 0.520 with five votes, but its long answers need 170 minutes. In the time limit, simpler training wins.</li>
+<li><b>Voting adds more than training</b>, about 7 points. How well the first three answers agree also shows which puzzles need more votes.</li>
+</ol>
+
+<h2>2. Why the supplied solutions are not enough</h2>
+<p>We first trained in the obvious ways and tested on 1,500 development puzzles: 400 of seen types, 500 harder and 600 of six types that never entered training.</p>
+<p class="cap"><b>Table 1. The same model trained on solutions from different writers</b> (one answer per puzzle, no voting)</p>
+<table>
+<tr><th class="tx">Training solutions</th><th>Objective</th><th>Seen</th><th>Harder</th><th>Unseen</th></tr>
+<tr><td class="tx">None (untrained model)</td><td>0.378</td><td>0.450</td><td>0.314</td><td>0.382</td></tr>
+<tr><td class="tx">Starter kit only</td><td>0.275</td><td><b>0.618</b></td><td>0.188</td><td>0.200</td></tr>
+<tr><td class="tx">Written by code, 20 puzzle types and GSM8K</td><td>0.238</td><td>0.330</td><td>0.202</td><td>0.210</td></tr>
+<tr><td class="tx">The same, but the 28% of tokens that surprise the model are left out of the loss</td><td>0.384</td><td>0.380</td><td>0.328</td><td>0.435</td></tr>
+<tr><td class="tx">Written by language models and verified, 5,877 solutions</td><td>0.441</td><td>0.483</td><td>0.386</td><td>0.455</td></tr>
+<tr class="sub"><td class="tx"><b>The same method, more and harder puzzles, 8,574 solutions (submitted)</b></td><td><b>0.457</b></td><td>0.473</td><td><b>0.390</b></td><td><b>0.502</b></td></tr>
+</table>
+<div class="two">
+<div>
+<p>With starter-kit solutions the answers shrink from 414 to 161 tokens. The model copies their short style and stops reasoning. Table 2 shows what this does. Types with one fixed procedure get much better, but skills the model already had disappear.</p>
+<p>Leaving out the surprising tokens repairs the damage but teaches little. Both effects are known from other tasks [1, 2]; here they decide the result on unseen puzzle types. The rest of our work therefore uses solutions in the model's own words.</p>
+</div>
+<div>
+<p class="cap"><b>Table 2. What starter-kit training repairs and breaks</b></p>
+<table>
+<tr><th class="tx">Puzzle type</th><th>Before</th><th>After</th></tr>
+<tr><td class="tx">Blood relations (seen)</td><td>0.30</td><td><b>0.76</b></td></tr>
+<tr><td class="tx">Direction (seen)</td><td>0.20</td><td><b>0.66</b></td></tr>
+<tr><td class="tx">Seating (harder)</td><td><b>0.52</b></td><td>0.04</td></tr>
+<tr><td class="tx">Ages (not in the kit)</td><td><b>0.96</b></td><td>0.00</td></tr>
+<tr><td class="tx">Balance scales (unseen)</td><td><b>0.66</b></td><td>0.24</td></tr>
+</table>
+</div>
+</div>
+
+<h2>3. Approach</h2>
+<p>We built three versions of this idea independently and compared them on the same puzzles.</p>
+<p class="cap"><b>Table 3. The three training methods</b> (all start from Qwen3-1.7B)</p>
+<table>
+<tr><th class="tx"></th><th class="tx">Plan 1 (submitted)</th><th class="tx">Plan 2</th><th class="tx">Plan 3</th></tr>
+<tr><td class="tx">Who writes the solutions</td><td class="tx">the model itself (7,517); Qwen3-8B for puzzles it had missed (1,057)</td><td class="tx">the model itself (4,000)</td><td class="tx">the model itself; Qwen3-4B-Instruct-2507 rates every token</td></tr>
+<tr><td class="tx">What it learns from</td><td class="tx">short solutions with the right answer</td><td class="tx">the shortest right solution of each puzzle</td><td class="tx">all its answers, also wrong ones</td></tr>
+<tr><td class="tx">Training</td><td class="tx">LoRA rank 16, learning rate 5e-5, 1 epoch, 536 steps</td><td class="tx">LoRA rank 16, 3e-4 (also 1e-4), 1 epoch, 266 steps</td><td class="tx">LoRA rank 32, 1e-4, 4 rounds of 20 steps</td></tr>
+<tr><td class="tx">Loss</td><td class="tx">cross-entropy</td><td class="tx">cross-entropy</td><td class="tx">reverse KL over the full vocabulary</td></tr>
+<tr><td class="tx">Based on</td><td class="tx">STaR [3], rejection sampling [4]</td><td class="tx">the same</td><td class="tx">on-policy distillation [5, 6]</td></tr>
+</table>
+<p><b>Training data of the submitted model.</b> 3,335 puzzles come from the starter kit, 4,639 from our own generators for 12 further types, and 600 from GSM8K. A separate checker confirms every generated answer. We keep a solution only if its answer is right and the text is complete, short and free of backtracking.</p>
+<p><b>Inference.</b> The first answer is greedy, the others are sampled, each with at most 1,024 new tokens. The majority of the model's own <code>ANSWER:</code> lines wins [7]. Voting on a puzzle stops when the remaining votes cannot change the result. Before each batch, the program predicts its duration from the length of the earlier answers and starts it only if it should end before minute 105. The least decided puzzles get their extra votes first, so a slower GPU costs little. The puzzle text is only passed to the model: no solver, tool, lookup or retrieval.</p>
+<p><b>What is new.</b> <mark>[TEAM: confirm these claims]</mark> Self-written training data, token masking, distillation and early stopping of votes [8] are published methods. Our contributions are:</p>
+<ul>
+<li>a comparison of solution writers that is judged on puzzle types absent from training;</li>
+<li>a choice between methods by the score they reach <i>within the time limit</i>, which changes the winner;</li>
+<li>voting that spreads one fixed time budget over all puzzles and starts with the least decided;</li>
+<li>full-vocabulary coaching on two free 16 GB GPUs: the coach sends its last hidden states instead of its much larger vocabulary scores, and the loss is computed in slices.</li>
+</ul>
+
+<h2>4. How we tested and chose</h2>
+<ul>
+<li><b>Shared test, 960 puzzles:</b> 240 seen, 240 harder and 480 of six unseen types. We used it to choose between the plans, so its scores are slightly optimistic.</li>
+<li><b>Lockbox, 800 puzzles with four other unseen types:</b> opened once, for the final model only.</li>
+<li><b>Leakage:</b> a script confirmed that no training puzzle is in either set, and no plan trained on an unseen type of the shared test. Two lockbox types (<code>match_count</code>, <code>sign_swap</code>) resemble types Plan 1 trained on, so we also report the lockbox without them.</li>
+<li><b>Noise:</b> two identical runs of the untrained model scored 0.394 and 0.379. All 95% ranges come from resampling the puzzles.</li>
+<li><b>Rule:</b> a lead of 2 points with one answer decides. Otherwise the score with the votes that fit in the time limit decides, and then speed. We added the voting step after seeing the voting scores of Plan 1 and the untrained model, but before those of Plans 2 and 3.</li>
+</ul>
+
+<h2>5. Results and ablations</h2>
+<div class="two">
+<div>
+<p class="cap"><b>Figure 1. Score against time on the shared test.</b> Times are calculated from the runs on 960 puzzles, plus 2 minutes for loading.</p>
+<svg viewBox="0 0 430 232" role="img" aria-label="Score against time for one to five votes">
+<line x1="34" x2="416" y1="200.0" y2="200.0" stroke="#e3e3e3"/><text x="29" y="203.0" text-anchor="end" class="s">0.38</text>
+<line x1="34" x2="416" y1="153.0" y2="153.0" stroke="#e3e3e3"/><text x="29" y="156.0" text-anchor="end" class="s">0.42</text>
+<line x1="34" x2="416" y1="106.0" y2="106.0" stroke="#e3e3e3"/><text x="29" y="109.0" text-anchor="end" class="s">0.46</text>
+<line x1="34" x2="416" y1="59.0" y2="59.0" stroke="#e3e3e3"/><text x="29" y="62.0" text-anchor="end" class="s">0.50</text>
+<line x1="34" x2="416" y1="12.0" y2="12.0" stroke="#e3e3e3"/><text x="29" y="15.0" text-anchor="end" class="s">0.54</text>
+<text x="34.0" y="214" text-anchor="middle" class="s">0</text>
+<text x="97.7" y="214" text-anchor="middle" class="s">30</text>
+<text x="161.3" y="214" text-anchor="middle" class="s">60</text>
+<text x="225.0" y="214" text-anchor="middle" class="s">90</text>
+<text x="288.7" y="214" text-anchor="middle" class="s">120</text>
+<text x="352.3" y="214" text-anchor="middle" class="s">150</text>
+<text x="416.0" y="214" text-anchor="middle" class="s">180</text>
+<text x="225.0" y="229" text-anchor="middle" class="s">Minutes for 2,000 puzzles on one T4 (dots: 1 to 5 votes)</text>
+<line x1="288.7" x2="288.7" y1="12" y2="200" stroke="#666" stroke-width="1.5" stroke-dasharray="6 4"/><text x="283.7" y="19" text-anchor="end" class="s">time limit: 120 min</text>
+<polyline fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" points="85.1,189.4 132.5,164.8 178.5,144.8 214.6,110.7 233.3,109.5"/>
+<circle cx="85.1" cy="189.4" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="132.5" cy="164.8" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="178.5" cy="144.8" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="214.6" cy="110.7" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="233.3" cy="109.5" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" points="87.3,157.7 135.9,141.3 184.9,136.6 222.0,103.7 241.6,94.3"/>
+<circle cx="87.3" cy="157.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="135.9" cy="141.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="184.9" cy="136.6" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="222.0" cy="103.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="241.6" cy="94.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" points="121.6,153.0 205.1,123.6 289.1,79.0 351.1,63.7 394.4,35.5"/>
+<circle cx="121.6" cy="153.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<circle cx="205.1" cy="123.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<circle cx="289.1" cy="79.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<circle cx="351.1" cy="63.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<circle cx="394.4" cy="35.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="84.9,155.4 133.5,134.2 178.9,99.0 215.2,83.7 233.9,64.9"/>
+<circle cx="84.9" cy="155.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="133.5" cy="134.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="178.9" cy="99.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="215.2" cy="83.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="233.9" cy="64.9" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="303.5" y="107.8" class="s">Score with five votes</text>
+<line x1="303.5" x2="319.5" y1="120.8" y2="120.8" stroke="#00b894" stroke-width="2"/><circle cx="311.5" cy="120.8" r="4" fill="#00b894"/><text x="324.5" y="124.8" class="n">Plan 3: 0.520</text>
+<line x1="303.5" x2="319.5" y1="136.8" y2="136.8" stroke="#257de0" stroke-width="2"/><circle cx="311.5" cy="136.8" r="4" fill="#257de0"/><text x="324.5" y="140.8" class="n">Plan 1: 0.495</text>
+<line x1="303.5" x2="319.5" y1="152.8" y2="152.8" stroke="#f47230" stroke-width="2"/><circle cx="311.5" cy="152.8" r="4" fill="#f47230"/><text x="324.5" y="156.8" class="n">Plan 2: 0.470</text>
+<line x1="303.5" x2="319.5" y1="168.8" y2="168.8" stroke="#8a8a8a" stroke-width="2"/><circle cx="311.5" cy="168.8" r="4" fill="#8a8a8a"/><text x="324.5" y="172.8" class="n">Untrained: 0.457</text>
+<text x="235.9" y="55.9" text-anchor="middle" class="n">Plan 1</text><text x="394.4" y="26.5" text-anchor="middle" class="n">Plan 3</text></svg>
+</div>
+<div>
+<p class="cap"><b>Table 4. The three plans on the shared test</b> (objective)</p>
+<table>
+<tr><th class="tx"></th><th>One answer</th><th>Five votes</th><th>Votes that fit</th></tr>
+<tr><td class="tx">Untrained</td><td style="white-space:nowrap">0.379 / 0.394</td><td>0.457</td><td>0.457 (5)</td></tr>
+<tr class="sub"><td class="tx"><b>Plan 1</b></td><td>0.425</td><td>0.495</td><td><b>0.495 (5)</b></td></tr>
+<tr><td class="tx">Plan 2</td><td>0.411</td><td>0.470</td><td>0.470 (5)</td></tr>
+<tr><td class="tx">Plan 3</td><td><b>0.426</b></td><td><b>0.520</b></td><td>0.445 (2)</td></tr>
+<tr><td class="tx">Plan 3, taught to finish</td><td><mark>[TODAY]</mark></td><td><mark>[TODAY]</mark></td><td><mark>[TODAY]</mark></td></tr>
+</table>
+<p>We also replayed the saved answers with our time-aware program at T4 speed. Plan 3 then reaches 0.481. Plan 1 stays ahead (0.496) and is faster. A real run of Plan 1 on 2,000 puzzles took <mark>[TODAY: minutes]</mark> on one T4.</p>
+</div>
+</div>
+<ul>
+<li><b>Training effect with five votes:</b> Plan 3 is 6.4 points above the untrained model (95% range 2.3 to 10.1), Plan 1 is 3.9 above (0.7 to 7.1), and Plan 2 is 1.3 above (−1.7 to 3.9), which is not a proven gain. The lead of Plan 3 over Plan 1 is not proven either (2.5, −1.6 to 6.3).</li>
+<li><b>Votes:</b> Plan 1 scores 0.418, 0.436, 0.466, 0.479 and 0.495 with one to five votes. A second run with another seed scores <mark>[TODAY]</mark>.</li>
+<li><b>Strength of the training</b> (one answer): Plan 3 scores 0.426 at half strength and 0.374 at full strength. Plan 1 is best at full strength (0.457, against 0.440 at three quarters, development puzzles).</li>
+<li><b>Learning rate:</b> doubling it to 1e-4 changes Plan 1 from 0.457 to 0.453, and tripling it changes Plan 2 from 0.400 to 0.411. Both are within noise.</li>
+<li><b>Other starting models,</b> untrained, one answer: Noema-2B 0.318, Qwen3.5-2B 0.311, LFM3-1.7B 0.242. Between 31% and 70% of their answers do not end within 1,024 tokens, against 12% for Qwen3-1.7B.</li>
+<li><b>Checks on Plan 1's own tests</b> (five votes): 0.520 against 0.457 on the development puzzles, but only 0.306 against 0.286 on 500 puzzles of four very different types. That is a tie, so the gain does not reach every new type.</li>
+</ul>
+
+<h2>6. Error analysis</h2>
+<p class="cap"><b>Table 5. Share of correct answers by puzzle type, shared test, five votes</b> (U = untrained, P1 = Plan 1, P3 = Plan 3; 30 puzzles per seen and harder type, 80 per unseen type)</p>
+<table>
+<tr><th class="tx">Seen</th><th>U</th><th>P1</th><th>P3</th><th class="tx gap">Harder</th><th>U</th><th>P1</th><th>P3</th><th class="tx gap">Unseen</th><th>U</th><th>P1</th><th>P3</th></tr>
+<tr><td class="tx">Arithmetic</td><td>0.73</td><td>0.63</td><td>0.73</td><td class="tx gap">Arithmetic</td><td>0.80</td><td>0.83</td><td>0.90</td><td class="tx gap">Coin sums</td><td>0.88</td><td>0.84</td><td>0.97</td></tr>
+<tr><td class="tx">Blood relations</td><td>0.13</td><td>0.37</td><td>0.43</td><td class="tx gap">Blood relations</td><td>0.20</td><td>0.13</td><td>0.17</td><td class="tx gap">Dice rolling</td><td>0.23</td><td>0.21</td><td>0.10</td></tr>
+<tr><td class="tx">Calendar</td><td>0.47</td><td>0.53</td><td>0.77</td><td class="tx gap">Calendar</td><td>0.07</td><td>0.07</td><td>0.17</td><td class="tx gap">Digit riddles</td><td>0.90</td><td>0.95</td><td>0.94</td></tr>
+<tr><td class="tx">Coding</td><td>0.27</td><td>0.30</td><td>0.40</td><td class="tx gap">Coding</td><td>0.00</td><td>0.07</td><td>0.07</td><td class="tx gap">Grid paths</td><td>0.74</td><td>0.70</td><td>0.94</td></tr>
+<tr><td class="tx">Direction</td><td>0.33</td><td>0.50</td><td>0.43</td><td class="tx gap">Direction</td><td>0.20</td><td>0.20</td><td>0.23</td><td class="tx gap">Heads and legs</td><td>0.97</td><td>0.96</td><td>1.00</td></tr>
+<tr><td class="tx">Scheduling</td><td>0.43</td><td>0.43</td><td>0.33</td><td class="tx gap">Scheduling</td><td>0.07</td><td>0.07</td><td>0.00</td><td class="tx gap">Shortest route</td><td>0.82</td><td>0.90</td><td>0.94</td></tr>
+<tr><td class="tx">Seating</td><td>0.53</td><td>0.77</td><td>0.57</td><td class="tx gap">Seating</td><td>0.20</td><td>0.43</td><td>0.03</td><td class="gap"></td><td></td><td></td><td></td></tr>
+<tr><td class="tx">Series</td><td>0.40</td><td>0.50</td><td>0.73</td><td class="tx gap">Series</td><td>0.53</td><td>0.40</td><td>0.60</td><td class="gap"></td><td></td><td></td><td></td></tr>
+</table>
+<p><b>What training repaired.</b> Plan 1 gains most in seating (+23 points, seen and harder) and blood relations (+23, seen). Part of the gain is that it no longer rushes. The untrained model answers 31 puzzles in fewer than 60 tokens and gets 35% of them right. On the same 31, Plan 1 writes nearly three times as much and gets 55% right. An example:</p>
+<table>
+<tr><td class="tx"><b>Puzzle</b></td><td class="tx">Tanvi is Ishaan's daughter. Shreya is Ishaan's mother. […] Which relation does Tanvi bear to Shreya?</td></tr>
+<tr><td class="tx"><b>Untrained</b></td><td class="tx">Tanvi is Shreya's daughter. ANSWER: daughter <i>(the same wrong answer in all three votes)</i></td></tr>
+<tr><td class="tx"><b>Plan 1</b></td><td class="tx">Tanvi is Ishaan's daughter, and Shreya is Ishaan's mother. Therefore, Tanvi is Shreya's granddaughter. ANSWER: granddaughter</td></tr>
+</table>
+<p><b>What still fails.</b> Harder coding, scheduling and calendar puzzles stay at 7%, and dice rolling at 21%, close to the 17% of a blind guess.</p>
+<p><b>Length is part of the problem.</b> In harder scheduling, seating and coding, 88%, 65% and 61% of Plan 1's answers reach the token limit. Plan 3 shows the same trade-off more strongly. Over its four rounds, accuracy on training puzzles rose from 58% to 66%, but answers grew from 317 to 568 tokens and cut-offs from 6% to about 30%. It learned the coach's long, self-checking style along with its skill. Its finished answers are right in 71% of cases (Plan 1: 52%), partly because easier puzzles finish more often. But 36% of its answers never finish.</p>
+<p><b>What voting can and cannot repair.</b> Plan 1 misses 408 of the 960 puzzles. In 107 of them a right answer was present but outvoted; picking it every time would raise the objective from 0.495 to 0.615. In 95, all finished answers agree on the same wrong result, so more votes cannot help. In 168 the wrong answers differ, and in 38 no vote gave an answer. If the first three answers agree, the final result is right in 87% of cases; if none of them leads, in 26%. This is why our program spends spare time on the undecided puzzles.</p>
+<p class="cap"><b>Table 6. Causes of 40 wrong answers</b>, drawn at random from the 370 puzzles where Plan 1 voted for a wrong answer. Labels proposed by Claude Code from the written solutions, <mark>[TEAM: checked by us]</mark>; all are in <code>report/error_sample.csv</code>.</p>
+<table>
+<tr><th class="tx">Cause</th><th>Count</th><th class="tx gap">Example from the model's answers</th></tr>
+<tr><td class="tx">Loses track of a position or direction</td><td>9</td><td class="tx gap">facing north, turn 90° anticlockwise: "East"</td></tr>
+<tr><td class="tx">Breaks or misreads a condition of the puzzle</td><td>9</td><td class="tx gap">"19 more hens than goats" becomes 19 animals in total</td></tr>
+<tr><td class="tx">Slip in calculating or counting</td><td>9</td><td class="tx gap">Monday 06:30 to Tuesday 12:30 "is 12 hours"</td></tr>
+<tr><td class="tx">Invents a fact or misses a better route</td><td>5</td><td class="tx gap">"24 January 2027 is a Wednesday (given)": it was not given</td></tr>
+<tr><td class="tx">Forces a rule that does not fit the examples</td><td>4</td><td class="tx gap">claims a shift of 14 letters after noting that it fails for H</td></tr>
+<tr><td class="tx">Wrong family relation</td><td>4</td><td class="tx gap">the daughter of my father is "my daughter"</td></tr>
+</table>
+<p>The plan of a solution is usually sensible; a single step goes wrong, and the model does not notice. In at least five of the 40 it even reports a false check as passed, such as "39 mod 11 = 5". We think that teaching short, honest checks is the most promising next step.</p>
+
+<h2>7. Compute and reproducibility</h2>
+<table>
+<tr><th class="tx">Run (all on free Kaggle T4 x2 sessions)</th><th>Hours</th><th class="tx gap">Run</th><th>Hours</th></tr>
+<tr><td class="tx">Code-written and starter-kit comparisons</td><td>2.3</td><td class="tx gap">Test of other starting models</td><td>1.1</td></tr>
+<tr><td class="tx">Plan 1, first round (5,877 solutions)</td><td>3.6</td><td class="tx gap">Plan 2: solutions, two trainings, scoring</td><td>about 2.3</td></tr>
+<tr class="sub"><td class="tx"><b>Plan 1, final: solutions, two trainings, scoring</b></td><td><b>4.4</b></td><td class="tx gap">Plan 3: coaching and scoring</td><td>about 3.5</td></tr>
+<tr><td class="tx">Plan 1, merging, first timed run, final check</td><td>1.8</td><td class="tx gap">Voting comparison on the shared test</td><td>2.9</td></tr>
+<tr><td class="tx">Final timed run</td><td><mark>[TODAY]</mark></td><td class="tx gap">Plan 3, taught to finish</td><td><mark>[TODAY]</mark></td></tr>
+</table>
+<p>Training the submitted adapter took 1.31 GPU hours on one T4. The repository holds all generated training data, code, seeds, settings, loss logs and package versions, and the README gives the commands. The merged weights have SHA-256 <code>6c79460ed0129c011210ae72def47cd477aa424870eddd51f5bf5b13f5044d2d</code>. Weights: <mark>[FINAL: link and version]</mark>.</p>
+
+<h2>8. Limits</h2>
+<ul>
+<li>We verify final answers, not every step. At least one training solution reaches the right answer through wrong steps.</li>
+<li>Our unseen types are our own choice. The hidden test may contain types where training helps less, as our 500-puzzle check shows.</li>
+<li>The files of the first Plan 1 model (5,877 solutions) were lost in a session reset; its scores were kept.</li>
+</ul>
+
+<h2>9. Disclosure</h2>
+<p><b>Models:</b> Qwen3-1.7B (submitted), Qwen3-8B-AWQ and Qwen3-4B-Instruct-2507 (training only), Noema-2B and Qwen3.5-2B (tested only), all Apache 2.0; LFM3-1.7B (tested only), LFM Open License 1.0. <b>Data:</b> starter kit; GSM8K training split [9], MIT; our own generators; Reasoning Gym [10], Apache 2.0, for the 500-puzzle check only. <b>Software:</b> PyTorch, Transformers, PEFT (LoRA [11]), Accelerate, vLLM. <b>AI tool:</b> Claude Code (Anthropic) helped with planning, code, notebooks, analysis and the text of this report.</p>
+
+<h2>References</h2>
+<ol class="ref">
+<li>Ren et al., I Learn Better If You Speak My Language: Understanding the Superior Performance of Fine-Tuning LLMs with LLM-Generated Responses, EMNLP 2024.</li>
+<li>Wu et al., Clear Minds Think Alike: What Makes LLM Fine-tuning Robust? A Study of Token Perplexity, arXiv:2501.14315, 2025.</li>
+<li>Zelikman et al., STaR: Bootstrapping Reasoning With Reasoning, NeurIPS 2022.</li>
+<li>Yuan et al., Scaling Relationship on Learning Mathematical Reasoning with Large Language Models, arXiv:2308.01825, 2023.</li>
+<li>Agarwal et al., On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes, ICLR 2024.</li>
+<li>Lu and Thinking Machines Lab, On-Policy Distillation, 2025, thinkingmachines.ai/blog/on-policy-distillation.</li>
+<li>Wang et al., Self-Consistency Improves Chain of Thought Reasoning in Language Models, ICLR 2023.</li>
+<li>Aggarwal et al., Let's Sample Step by Step: Adaptive-Consistency for Efficient Reasoning and Coding with LLMs, EMNLP 2023.</li>
+<li>Cobbe et al., Training Verifiers to Solve Math Word Problems, arXiv:2110.14168, 2021.</li>
+<li>Stojanovski et al., Reasoning Gym: Reasoning Environments for Reinforcement Learning with Verifiable Rewards, NeurIPS 2025.</li>
+<li>Hu et al., LoRA: Low-Rank Adaptation of Large Language Models, ICLR 2022.</li>
+</ol>
+</body>
+</html>

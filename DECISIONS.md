@@ -147,6 +147,30 @@ Plain-language record of each major choice: what we chose, what else was possibl
 - **Checked before the run:** the new loss gives the same values and gradients as an independent calculation. The whole notebook ran with tiny models.
 - **Rule for using it:** it replaces Plan 1 only if it wins by section 15.
 
+## 19. Error analysis on the shared test (26 Dec)
+- **Chosen:** 40 wrong answers of Plan 1, drawn at random (seed 2026) from the 370 puzzles in `tune` where its five votes chose a wrong answer. Each has one cause and one line on what went wrong: `report/error_sample.csv`.
+- **Instead of:** the 100 errors in `plan1/results/errors_to_label.csv`. They come from Plan 1's own test, not from the puzzles that all three plans share.
+- **Who labelled:** Claude Code proposed the labels from the written solutions. The team checks them and marks each row in the column `checked_by_team`. The report says so.
+
+## 20. Plan 3 "mix" replaces Plan 1 as our candidate (results of 26 Dec)
+- **Rule used:** 5b, unchanged. The highest `tune` score with one answer wins if it leads by 2 points or more.
+
+| `tune`, 960 puzzles | One answer | Five votes | Expected on a T4 | Cut off (one answer) |
+|---|---|---|---|---|
+| **Plan 3 "mix"** | **0.464** | **0.541** | **0.516** | 17% |
+| Plan 3 "pairs", strength 1 / 0.5 | 0.434 / 0.461 | 0.486 / not run | not calculated | 13% / 18% |
+| Plan 3 before this step (round 3, strength 0.5) | 0.426 | 0.520 | 0.445 | 30% |
+| Plan 1, seed 0 / seed 1 | 0.418 / 0.420 | 0.495 / 0.488 | 0.482 | 11% / 12% |
+
+- **Result:** "mix" leads Plan 1 by 4.6 points with one answer (95% range 1.1 to 8.0) and by 4.5 with five votes (0.9 to 8.0). It is also ahead with the votes that fit on a T4.
+- **What it is:** the coached model of Plan 3, trained once more on 4,000 short, correct solutions. Most of them are its own.
+- **Caution:** it is the best of four new versions scored on the same puzzles, so its score is probably a little too high. The final test set is still closed.
+- **Checked:** the official scorer gives the same score. None of its training puzzles is in `tune`, `lockbox` or the rehearsal set.
+- **Preference training ("pairs") shortened the answers most, but lost part of what the coaching had taught.** Not used.
+- **Timed run of Plan 1:** passed, valid output, 102 minutes on one T4. Only four votes fitted, not five as calculated in sections 16 and 17. The rehearsal puzzles need about 20% more time each than the `tune` puzzles. "Expected on a T4" above takes this into account.
+- **Not done:** Kaggle did not allow us to cut the internet during the timed run (`internet_blocked: false`).
+- **Still missing:** a timed run of "mix".
+
 ## Results
 | Date | Model | Test set | Objective | Notes |
 |---|---|---|---|---|
@@ -171,3 +195,8 @@ Plain-language record of each major choice: what we chose, what else was possibl
 | 25 Dec | Plan 2 "strong", strength 1, five votes | tune, 960 | 0.470 | seen 0.438, harder 0.279, unseen 0.731; 1,610 tokens |
 | 25 Dec | Plan 3 round 3, strength 0.5, five votes | tune, 960 | 0.520 | does not fit in the time limit on a T4; seen 0.550, harder 0.271, unseen 0.815; 2,580 tokens |
 | 25 Dec | Plan 3 round 3, strength 0.5, two votes | tune, 960 | 0.445 | what fits on a T4; seen 0.492, harder 0.196, unseen 0.765 |
+| 26 Dec | Plan 3 "mix", one answer / five votes | tune, 960 | 0.464 / 0.541 | five votes: seen 0.567, harder 0.292, unseen 0.829; 2,273 tokens |
+| 26 Dec | Plan 3 "pairs", strength 1, one answer / five votes | tune, 960 | 0.434 / 0.486 | five votes: seen 0.508, harder 0.254, unseen 0.765; 1,755 tokens |
+| 26 Dec | Plan 3 "pairs", strength 0.5, one answer | tune, 960 | 0.461 | 18% cut off, 541 tokens |
+| 26 Dec | Plan 3 round 3, strength 0.3, one answer | tune, 960 | 0.431 | 22% cut off, 585 tokens |
+| 26 Dec | Plan 1, five votes, seed 1 | tune, 960 | 0.488 | seed 0 gave 0.495 |
