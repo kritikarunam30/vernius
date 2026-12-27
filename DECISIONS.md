@@ -171,6 +171,17 @@ Plain-language record of each major choice: what we chose, what else was possibl
 - **Not done:** Kaggle did not allow us to cut the internet during the timed run (`internet_blocked: false`).
 - **Still missing:** a timed run of "mix".
 
+## 21. Two experiments to improve "mix" (27 Dec)
+- **Both team members work on Plan 3,** each with a different experiment. Plan 1 stays unchanged as the backup.
+- **Experiment A, weak types** (`plan3/notebooks/4_kit_solutions.ipynb`): "mix" gets few blood relation, direction and coding puzzles right. Training only on the kit's solutions was much better on these types and on series, but cut the unseen score from 0.382 to 0.200. So the kit's procedures replace only these four types in the data of "mix": 1,600 of about 4,800 solutions. The notebook prints their share of the text.
+  - **Two versions with the same puzzles:** the kit's own wording, and the same solutions rewritten by Qwen3-4B. This shows whether the wording or the procedure matters.
+- **Experiment B, more puzzle types** (`plan3/notebooks/5_new_types.ipynb`): 12 new types, solved by "mix" itself. Ten are new, `mixture` and `letters` come from Plan 1. One version also gets more seating, scheduling, calendar and arithmetic.
+- **Left out on Ajay's advice:** `symbols` and `counting`. They are close to `sign_swap` and `match_count` in the final test set.
+- **Earlier evidence, from Ajay:** his mixed model "M1" scored 0.400 on his test, against 0.441 for the same kind of model without code-written solutions. It held only 123 code-written solutions and also masked surprising words, so it does not answer the question of experiment A.
+- **Rule, fixed before any result:** we compare with "mix" on two tests: `tune` with up to three votes (about what fits on a T4), and Plan 1's 1,500 puzzles with one answer. A change is kept if it gains at least 1 point on average over both tests, and if the unseen score is not more than 3 points lower on either test. If several versions pass, the highest average wins. What passes is combined and trained once more.
+- **If nothing passes:** "mix" is submitted.
+- **Checked before the run:** 5,000 new puzzles against independent answer checkers, no errors. No new puzzle is in any test set or in the first training pool. The final test set is not in the uploaded files.
+
 ## Results
 | Date | Model | Test set | Objective | Notes |
 |---|---|---|---|---|

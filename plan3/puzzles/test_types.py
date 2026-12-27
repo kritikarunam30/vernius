@@ -24,8 +24,9 @@ def make(gen, rng, level, tries=20000):
 def registry():
     from heldout_types import HELDOUT_TYPES
     from kit_harder import HARDER_TYPES
+    from new_types import NEW_TYPES
     from train_types import TRAIN_TYPES
-    return {"train": TRAIN_TYPES, "heldout": HELDOUT_TYPES, "harder": HARDER_TYPES}
+    return {"train": TRAIN_TYPES, "heldout": HELDOUT_TYPES, "harder": HARDER_TYPES, "new": NEW_TYPES}
 
 
 def test_chunk(job):
@@ -49,7 +50,7 @@ def test_chunk(job):
 if __name__ == "__main__":
     os.environ["OMP_NUM_THREADS"] = os.environ["OPENBLAS_NUM_THREADS"] = "1"   # one core per worker
     n, only, size = int(sys.argv[1]) if len(sys.argv) > 1 else 500, sys.argv[2:], 25
-    levels = {"train": [1, 2, 3, 4], "heldout": [1, 2, 3], "harder": [4]}
+    levels = {"train": [1, 2, 3, 4], "heldout": [1, 2, 3], "harder": [4], "new": [1, 2, 3]}
     jobs = [(g, t, c, min(size, n - c * size), levels[g]) for g, types in registry().items() for t in types if not only or t in only
             for c in range((n + size - 1) // size)]
     jobs.sort(key=lambda j: j[1] != "scheduling")   # slowest type first

@@ -1,0 +1,34 @@
+{
+ "kit_pick": {
+  "rows": 2400,
+  "sha256": "154f0e7fc98bce4b2f716d30823c7f7b60dc395b9eae195ed7fec9dc335dfab4",
+  "by_type": {
+   "blood": 600,
+   "coding": 600,
+   "direction": 600,
+   "series": 600
+  }
+ },
+ "new_pool": {
+  "rows": 6000,
+  "sha256": "0d70a55e8f67c69965de4b70bb66a95a7e3c52799cdc9bfcdbb2a74f49b9d857",
+  "by_type": {
+   "arith": 450,
+   "bells": 350,
+   "calendar": 450,
+   "climb": 350,
+   "code": 350,
+   "gaps": 350,
+   "letters": 350,
+   "matching": 350,
+   "mixture": 350,
+   "motion": 350,
+   "profit": 350,
+   "scheduling": 450,
+   "seating": 450,
+   "shares": 350,
+   "table": 350,
+   "tracking": 350
+  }
+ }
+}
