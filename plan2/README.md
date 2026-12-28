@@ -5,7 +5,7 @@ A model of at most 2.0B parameters solves up to 10,000 training puzzles. We keep
 ## Run it on Kaggle
 
 One-time preparation:
-1. Kaggle → **Create → New Dataset** → upload `plan2_upload.zip` → keep it **Private** → name it `plan2-code`.
+1. Kaggle → **Create → New Dataset** → upload a zip of this folder (`plan2/`) → keep it **Private** → name it `plan2-code`.
 2. For each notebook: **Create → New Notebook → File → Import Notebook** → choose the file from `notebooks/`.
 3. On the right: **Accelerator: GPU T4 x2**, **Internet: on**, **Add Input → Your Work → Datasets → plan2-code**.
 4. Press **Save Version → Save & Run All (Commit)**. You can close the tab.

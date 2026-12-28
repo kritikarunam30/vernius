@@ -58,7 +58,7 @@ Gaps under about 3 points are within noise. A1's files were lost when a Kaggle s
 | **`4_package_and_rehearsal.ipynb`** | 1.6 h | merges A2, timed run on 2,000 puzzles; also needs the output of notebook 3 |
 | `5_ablations.ipynb` | – | masking, second seed, kit types only; no results in this folder yet |
 | `6_final_check.ipynb` | 13 min | final scores and a run with outside connections blocked |
-| `7_compare_on_tune.ipynb` | about 1 h | Plan 1 on the tuning puzzles of Plans 2 and 3; needs `plan2_upload.zip` and the weights |
+| `7_compare_on_tune.ipynb` | about 1 h | Plan 1 on the tuning puzzles of Plans 2 and 3; needs a zip of the `plan2/` folder and the weights |
 | **`8_final_rehearsal.ipynb`** | about 2 h | timed run on 2,000 puzzles with the submitted `solve.py`; needs `plan1_upload.zip` and the weights |
 
 `plan1_upload.zip` is not in the repository. It holds `solve.py`, `eval_models.py`, `kaggle_env.py`, `merge_lora.py`, `kit/` and `eval/` from `plan2/`, and a file `PLAN.txt` with the word `plan1`.

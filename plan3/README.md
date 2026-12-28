@@ -4,7 +4,7 @@ Qwen3-1.7B writes its own answers. A larger open model, Qwen3-4B-Instruct-2507, 
 
 ## Run it on Kaggle
 
-1. Kaggle → **Create → New Dataset** → upload `plan3_upload.zip` → keep it **Private** → name it `plan3-code`.
+1. Kaggle → **Create → New Dataset** → upload a zip of this folder (`plan3/`) → keep it **Private** → name it `plan3-code`.
 2. **Create → New Notebook → File → Import Notebook** → choose the file from `notebooks/`.
 3. On the right: **Accelerator: GPU T4 x2**, **Internet: on**, **Add Input → Your Work → Datasets → plan3-code**.
 4. Press **Save Version → Save & Run All (Commit)**. You can close the tab.
