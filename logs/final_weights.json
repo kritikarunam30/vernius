@@ -1,0 +1,34 @@
+{
+ "plan": 3,
+ "model": "longer",
+ "parameters": 1720574976,
+ "sha256": {
+  "base/model.safetensors": "23878c9050618a6d5d18634ee76573c9221099d9e77f02329acb6d18427428fb"
+ },
+ "base_model": "Qwen/Qwen3-1.7B",
+ "solve_py_sha256": "5d9ad461859b7a1ea60d451ff33ebc00dcbd0f2ab4fefa635398bf8995375088",
+ "settings": {
+  "max_samples": 9,
+  "thinking": false,
+  "seed": 0
+ },
+ "timed_run_minutes": 100.8,
+ "timed_run_passed": true,
+ "internet_blocked": false,
+ "gpus": [
+  "Tesla T4"
+ ],
+ "adapters": {
+  "step 1, coaching (round 3 of 0 to 3), used at strength 0.5": "6057c481ae734a101bd936f898b43c64fd0a107d5ad9adde3b434587aaf42a86",
+  "step 2, \"longer\", used at strength 1": "67494a4b4de09718a8785f1b786e95adf7117287fe57e9e13e55779a9302113f"
+ },
+ "training": {
+  "hardware": "Kaggle, NVIDIA Tesla T4 16 GB: two for step 1, one for step 2",
+  "gpu_hours": {
+   "step 1, coaching": 4.81,
+   "step 2, longer": 0.645,
+   "total": 5.46
+  },
+  "note": "GPU hours of the training steps only. Writing the training solutions and scoring are listed in the report."
+ }
+}

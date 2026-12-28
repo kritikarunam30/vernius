@@ -1,0 +1,42 @@
+{
+ "answers": {
+  "usable": 1213,
+  "not finished": 1123,
+  "loop": 32,
+  "second-guessing": 118,
+  "too long": 9,
+  "wrong answer": 3
+ },
+ "puzzles_tried": 1800,
+ "usable_share_by_type": {
+  "blood": 0.93,
+  "calendar": 0.66,
+  "coding": 0.15,
+  "direction": 0.95
+ },
+ "series_back": {
+  "rows": 4555,
+  "sha256": "37c365123768597a0f73f9692dad6467f3b366b043322148aee55a58f16e38a1",
+  "median_tokens": 302,
+  "added_rows": 1135,
+  "added_share_of_tokens": 0.218,
+  "added_by_type": {
+   "blood": 400,
+   "coding": 335,
+   "direction": 400
+  }
+ },
+ "longer": {
+  "rows": 5521,
+  "sha256": "60b7ec0c1b447dbf12f02d44a901125e3bd4d2144d076d84923cc535dfc04e13",
+  "median_tokens": 307,
+  "added_rows": 2101,
+  "added_share_of_tokens": 0.359,
+  "added_by_type": {
+   "blood": 700,
+   "calendar": 299,
+   "coding": 402,
+   "direction": 700
+  }
+ }
+}

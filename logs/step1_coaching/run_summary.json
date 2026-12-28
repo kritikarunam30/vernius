@@ -1,0 +1,80 @@
+{
+ "gpus": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "wall_seconds": 8661,
+ "gpu_hours": 4.81,
+ "rounds": 4,
+ "global_steps": 80,
+ "student_and_tutor_check": {
+  "student": {
+   "objective": 0.5661,
+   "families": {
+    "all": {
+     "ages": 0.68,
+     "arith": 0.65,
+     "blood": 0.067,
+     "calendar": 0.6,
+     "coding": 0.333,
+     "direction": 0.174,
+     "gsm8k": 0.718,
+     "inequality": 0.792,
+     "machine": 0.515,
+     "ranking": 0.44,
+     "scheduling": 0.348,
+     "seating": 0.45,
+     "series": 0.765,
+     "syllogism": 0.765,
+     "truth_liar": 0.71,
+     "venn": 0.652,
+     "work": 0.967
+    }
+   },
+   "cut_off": 0.06,
+   "tokens_per_puzzle": 325.4
+  },
+  "tutor": {
+   "objective": 0.7801,
+   "families": {
+    "all": {
+     "ages": 1.0,
+     "arith": 0.9,
+     "blood": 0.733,
+     "calendar": 0.8,
+     "coding": 0.733,
+     "direction": 0.609,
+     "gsm8k": 0.949,
+     "inequality": 1.0,
+     "machine": 0.788,
+     "ranking": 0.76,
+     "scheduling": 0.261,
+     "seating": 0.3,
+     "series": 0.882,
+     "syllogism": 1.0,
+     "truth_liar": 0.677,
+     "venn": 0.87,
+     "work": 1.0
+    }
+   },
+   "cut_off": 0.172,
+   "tokens_per_puzzle": 514.3
+  }
+ },
+ "peak_gb": [
+  5.9,
+  8.0
+ ],
+ "rollouts_sha256": {
+  "round_00.jsonl": "cb990fd6cab2d0253feb65146a367474bf384077354238832d84e256a953bd39",
+  "round_01.jsonl": "e589f0feab1dbe580e34f21782c852781df8e6367010dd6e9c192903ab49d433",
+  "round_02.jsonl": "744e71499dd73e631db93ae762377867334a18975bca38acda3fb250af06b256",
+  "round_03.jsonl": "54abe25ff836f338df6f544a7206da7a0eceec52f00ccc8f405332de724c358a"
+ },
+ "weight_sha256": {
+  "round_00/adapter/adapter_model.safetensors": "cca21e46ff7c7bb444cf1b0df8b1b796b63330f6defe24128a5f17974417fb5f",
+  "round_01/adapter/adapter_model.safetensors": "eea9fb7524890764fdf58d65bc6a9678aac9f4fdcb3a671c5f8989e7f9354f6f",
+  "round_02/adapter/adapter_model.safetensors": "4a2b65e10fabe7f1923726779f5cc6fb8eb8ddd4f2d44b9e769cdc432eab4bbc",
+  "round_03/adapter/adapter_model.safetensors": "6057c481ae734a101bd936f898b43c64fd0a107d5ad9adde3b434587aaf42a86"
+ }
+}

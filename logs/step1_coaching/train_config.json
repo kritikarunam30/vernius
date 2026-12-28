@@ -1,0 +1,32 @@
+{
+ "command": "/tmp/code_plan3/distill.py --student /tmp/models/qwen3 --tutor /tmp/models/tutor --out /kaggle/working/runs/coach --hours 3.0",
+ "args": {
+  "student": "/tmp/models/qwen3",
+  "tutor": "/tmp/models/tutor",
+  "out": "/kaggle/working/runs/coach",
+  "pool": "/tmp/code_plan3/data/pool.jsonl",
+  "hours": 3.0,
+  "rounds": 20,
+  "per_round": 1280,
+  "batch": 64,
+  "lr": 0.0001,
+  "rank": 32,
+  "max_answer": 768,
+  "max_batch_tokens": 5000,
+  "min_gap": 0.05,
+  "seed": 0,
+  "job": "all",
+  "round": 0,
+  "shard": 0,
+  "weights_dir": null
+ },
+ "versions": {
+  "python": "3.14.11",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.19.0",
+  "peft": "0.22.0",
+  "vllm": "0.32.0"
+ },
+ "data_sha256": "e015eafb150fa16d5f936ba990b20ef082206d5cba8a93e11381c6a7f90b6ef8",
+ "method": "on-policy distillation, exact reverse KL, batched rounds"
+}

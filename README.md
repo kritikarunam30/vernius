@@ -4,24 +4,25 @@ Submission for **Innov-AI-tion, "Small Brain, Big Reasoning"** (Elan & nVision, 
 
 A small language model (Qwen3-1.7B, limit 2.0B parameters) that solves logic and aptitude puzzles, including puzzle types it was never trained on.
 
-| | Score on our final test (800 puzzles, opened once) |
-|---|---|
-| Untrained Qwen3-1.7B | [FILL] |
-| **Our model** | **[FILL]** |
+| Our 960 test puzzles, none of them used in training | One answer | Up to 5 votes | Up to 9 votes |
+|---|---|---|---|
+| Untrained Qwen3-1.7B | 0.389 | 0.457 | – |
+| **Our model** | **0.544** | **0.603** | **0.635** |
 
-Score = seen^0.3 × harder^0.3 × unseen^0.4, computed with the official scorer.
+Score = seen^0.3 × harder^0.3 × unseen^0.4, computed with the official scorer. We also used these 960 puzzles to choose between versions, so the scores are slightly optimistic. A second test of 800 puzzles stays closed until our last model is fixed.
 
 ## The idea
 
-Training on ready-made solutions made the model better at practised puzzles (45% → 62%) and much worse at new types (38% → 20%). It copied the short style and stopped reasoning. So we train on solutions written by language models, mostly by **the small model itself**, and never on solutions written by code.
+Training on the supplied solutions made the model better at practised puzzles (45% → 62%) and much worse at new types (38% → 20%). It copied the short style and stopped reasoning. **What matters is who writes the training solutions.** So our model learns only from solutions written by language models, in two steps:
 
-We built three methods and submit the best one. All are compared on the same 960 puzzles, by a rule fixed before any trained model was scored on them. Its tie-breaker was changed once, before the deciding scores were known ([DECISIONS.md](DECISIONS.md), sections 5b and 15):
+1. **Coaching.** The small model answers puzzles. A larger open model (Qwen3-4B) gives its own probabilities for every token of those answers, and the small model moves towards them. We use this change at half strength.
+2. **Training on 5,521 written solutions.** The small model wrote 3,420 of them itself (366 before and 3,054 after coaching). For the other 2,101, a program worked out the solution (1,135 from the starter kit, 966 from our generators), and Qwen3-4B rewrote it in its own words. This teaches puzzle types that the small model could not solve alone, such as directions and family relations.
 
-- **[Plan 1](plan1/README.md), verified solutions:** the model trains on 8,574 checked solutions. It wrote 88% of them; Qwen3-8B wrote the rest, for puzzles the small model had missed.
-- **[Plan 2](plan2/README.md), own correct answers:** the model solves up to 10,000 puzzles and is fine-tuned on its own correct, short solutions.
-- **[Plan 3](plan3/README.md), word-by-word coaching:** a larger open model (Qwen3-4B) gives its probabilities for every token of the small model's answers, and the small model moves towards them. The larger model is used only in training.
+In a direct comparison on the same puzzles, the rewritten solutions scored 3.3 points higher than the original wording (95% range 0.9 to 5.5).
 
-**Submitted: [FILL: Plan 1, 2 or 3, run, strength].** Details, ablations and error analysis are in the [report](report/).
+The larger model is used only in training. The submitted program runs Qwen3-1.7B alone.
+
+We first built three methods and compared them on the same puzzles: [Plan 1](plan1/README.md) (verified solutions), [Plan 2](plan2/README.md) (own correct answers) and [Plan 3](plan3/README.md) (coaching). **The submitted model, called "longer", is a further development of Plan 3.** Every later step was kept or dropped by a rule fixed before its results. The rule for the first three plans was changed once, before the deciding scores were known. All of this is in [DECISIONS.md](DECISIONS.md) (sections 5b, 15 and 21 to 27). Ablations and error analysis are in the [report](report/).
 
 ## Run it
 
@@ -34,13 +35,13 @@ python3.14 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Download the weights and put them in `weights/base/`:
+Download the folder `base/` with the weights and put it in `weights/`, so that `weights/base/model.safetensors` exists. Keep all its files: `run_settings.json` holds the number of votes.
 
 | | |
 |---|---|
 | Link (fixed version) | [FILL] |
-| Parameters | [FILL] |
-| SHA-256 of `base/model.safetensors` | [FILL] |
+| Parameters | 1,720,574,976 |
+| SHA-256 of `base/model.safetensors` | `23878c9050618a6d5d18634ee76573c9221099d9e77f02329acb6d18427428fb` |
 
 Then run:
 
@@ -48,7 +49,7 @@ Then run:
 python solve.py --input test_inputs.jsonl --output-dir out/ --weights-dir weights/
 ```
 
-It writes `predictions.csv`, `generations.jsonl` and `run_info.json` to `out/`. Our timed run on 2,000 puzzles took [FILL] minutes on one Kaggle T4.
+It writes `predictions.csv`, `generations.jsonl` and `run_info.json` to `out/`. Our timed run on 2,000 puzzles took 100.8 minutes on one Kaggle T4 (limit 120).
 
 To try it and score the result on our tuning puzzles:
 
@@ -60,17 +61,17 @@ python plan2/kit/evaluate.py out/predictions.csv plan2/eval/tune.jsonl --details
 
 ### How `solve.py` works
 1. It answers every puzzle once with vLLM, at most 1,024 new tokens per call.
-2. It samples more answers (up to [FILL] in total) and takes a majority vote. The least decided puzzles come first, and it stops asking about a puzzle once the vote cannot change.
-3. It starts a batch only if it should end in time, saves after every batch and stops by itself at 105 minutes (limit 120). If vLLM fails, it continues with plain transformers.
+2. It samples more answers and takes a majority vote. Every puzzle can get up to five answers, the least decided puzzles first, and it stops asking about a puzzle once the vote cannot change. If time is left, close votes get up to nine.
+3. It starts a batch only if it should end in time, saves after every batch and stops by itself at 105 minutes (limit 120). On one T4, 2,000 puzzles get about three answers each. A faster GPU gets further. If vLLM fails, it continues with plain transformers.
 
 The puzzle text is only passed to the model. There is no solver, lookup, tool or internet access.
 
 ## Reproduce the weights
 
-Everything runs on free Kaggle GPUs (T4 x2). Step-by-step instructions are in the README of [Plan 1](plan1/README.md), [Plan 2](plan2/README.md) and [Plan 3](plan3/README.md), under "Run it on Kaggle" and "Reproduce the weights".
+Everything ran on free Kaggle GPUs (T4 x2). The commands for the submitted model are in the README of [Plan 3](plan3/README.md), under "Reproduce the weights". The READMEs of [Plan 1](plan1/README.md) and [Plan 2](plan2/README.md) describe the other two methods.
 
-- Generated training data: `generated_data/`
-- Settings, loss and learning-rate log, hardware, GPU hours and hash of the final weights: `logs/`
+- Generated training data: [`generated_data/`](generated_data/README.md)
+- Settings, loss and learning-rate log, hardware, GPU hours and hash of the final weights: [`logs/`](logs/README.md)
 
 ## Repository
 
@@ -78,7 +79,7 @@ Everything runs on free Kaggle GPUs (T4 x2). Step-by-step instructions are in th
 |---|---|
 | `solve.py`, `requirements.txt` | the submitted program and its packages |
 | `plan1/`, `plan2/`, `plan3/` | the three methods: code, notebooks, training puzzles, test sets, puzzle generators |
-| `logs/`, `generated_data/` | from the run that produced the submitted weights |
+| `logs/`, `generated_data/` | from the runs that produced the submitted weights |
 | `experiments/` | logs of the earlier experiments and of the model comparison; notebook that compares Plans 2 and 3 with voting |
 | `report/` | technical report |
 | `DECISIONS.md` | every major decision, the alternatives and the evidence |
@@ -88,13 +89,13 @@ Everything runs on free Kaggle GPUs (T4 x2). Step-by-step instructions are in th
 | Item | Use | Licence |
 |---|---|---|
 | [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) | starting model | Apache 2.0 |
-| [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) | tutor in Plan 3, training only | Apache 2.0 |
-| [Qwen3-8B-AWQ](https://huggingface.co/Qwen/Qwen3-8B-AWQ) | wrote 1,057 training solutions in Plan 1, training only | Apache 2.0 |
+| [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) | coach, and writer of 2,101 rewritten solutions; training only | Apache 2.0 |
+| [Qwen3-8B-AWQ](https://huggingface.co/Qwen/Qwen3-8B-AWQ) | wrote 1,057 training solutions in Plan 1; not part of the submitted model | Apache 2.0 |
 | [Noema-2B](https://huggingface.co/NoemaAI-labs/Noema-2B), [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) | compared, not submitted | Apache 2.0 |
 | [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) | compared, not submitted | LFM Open License 1.0 |
-| Organisers' starter kit | 4,000 training puzzles, scorer, validator, parts of the inference template | competition material |
-| [GSM8K](https://huggingface.co/datasets/openai/gsm8k) | 1,000 training problems (600 in Plan 1) | MIT |
-| Our own generators (`puzzles/` in each plan) | 5,000 training puzzles (4,639 in Plan 1) and the test sets | ours |
+| Organisers' starter kit | training puzzles and worked solutions, scorer, validator, parts of the inference template | competition material |
+| [GSM8K](https://huggingface.co/datasets/openai/gsm8k) | training problems: 1,000 in the puzzle pool, 424 in the final training set (600 in Plan 1) | MIT |
+| Our own generators (`puzzles/` in each plan) | training puzzles, longer puzzles with worked solutions, and the test sets | ours |
 | [Reasoning Gym](https://github.com/open-thought/reasoning-gym) 0.1.25 | Plan 1's lockbox test, never training | Apache 2.0 |
 | vLLM, PyTorch, Transformers, PEFT, Accelerate | software | open source |
 | Claude Code (Anthropic) | AI assistant: wrote and tested code, helped with planning and documentation | – |

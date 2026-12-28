@@ -260,6 +260,29 @@ The base is the average of the two trainings of own_words (seeds 0 and 1): 0.539
 - **Rule, fixed before any result:** the base is "longer" (0.582 on `tune` with up to 3 votes, 0.589 on Plan 1's test with one answer). A version replaces it only if it gains at least 1 point on average over both tests, and the unseen score is not more than 3 points lower on either. This is strict, because "longer" was itself picked as the best of several and may have been a little lucky.
 - **The final test set stays closed** until the last model is fixed.
 
+## 27. Results of notebooks 8 and 9: "longer" passes its timed run, "rest" is the last candidate (28 Dec)
+**Timed run of "longer":** the organisers' command on 2,000 puzzles finished in 100.8 minutes on one T4. All 2,000 puzzles got two votes and 1,750 got a third. 1,827 have an answer; for the other 173 no attempt reached an `ANSWER:` line. Kaggle did not allow us to cut the internet for this run, so it ran in offline mode only by its settings.
+
+**Votes:** "longer" scores 0.582 on `tune` with up to three votes, 0.603 with five and 0.635 with nine. Nine is 5.2 points better than three (95% range +3.2 to +7.2). On a T4 only about three votes fit for 2,000 puzzles. The organisers' GPU should fit more, but we have not measured it.
+
+**Round 3**, against "longer" (0.582 / 0.589):
+
+| Model | `tune`, up to 3 votes | Plan 1's test, one answer | Average change | Unseen, `tune` / Plan 1's test | Rule of section 26 |
+|---|---|---|---|---|---|
+| **rest** | **0.606** | **0.591** | **+1.3** (95% range -0.7 to +3.2) | -1.3 / -0.5 | **passed** |
+| rest_more | 0.619 | 0.576 | +1.2 (-0.8 to +3.1) | -1.0 / -4.3 | failed: unseen on Plan 1's test |
+
+- **Choice:** "rest" becomes the last candidate, because it passes the rule that we fixed before the results. The gain is small and not proven: the range includes zero. In 91% of the resampled tests it is better than "longer".
+- **What it did not repair:** harder scheduling stays at 3%, and only 19% of the rewritten scheduling and 30% of the seating solutions were usable. Most were not finished in time.
+- **Order:** "longer" is submitted first, because it is complete and timed. "rest" replaces it only if its own timed run passes.
+- **No more training after this.** `plan3/notebooks/10_final_model.ipynb` does the timed run of "rest" and opens the final test set once, for "rest" and for the untrained model with the same number of votes. The result is reported as it is and does not change the choice.
+
+## 28. One submission, no trial run (28 Dec, evening)
+- **New information:** the organisers told us that there is no trial run. We can submit only once, until 29 December, 11:59 PM. This replaces the plan of sections 22 and 27 to submit "longer" first.
+- **What changes:** nothing is submitted on 28 December. "longer" stays complete and ready as the fallback.
+- **Our own check instead of the trial run:** before submitting, we take a fresh copy of the final commit, download the weights from the link in the README and follow the README's commands exactly on Kaggle. A failure on the real server would score 0, so this check is not optional.
+- **Target:** submit by about 6 PM on 29 December, to leave time for problems. Repository and weights become public only after the deadline.
+
 ## Results
 | Date | Model | Test set | Objective | Notes |
 |---|---|---|---|---|
@@ -304,3 +327,8 @@ The base is the average of the two trainings of own_words (seeds 0 and 1): 0.539
 | 28 Dec | "own_words", five / seven / nine votes | tune, 960 | 0.571 / 0.596 / 0.591 | nine votes: seen 0.604, harder 0.363, unseen 0.838; 3,658 tokens |
 | 28 Dec | **"longer"**, one answer | Plan 1's test, 1,500 | **0.589** | seen 0.645, harder 0.492, unseen 0.628 |
 | 28 Dec | "two_epochs" / "series_back" / "own_words" seed 1, one answer | Plan 1's test, 1,500 | 0.588 / 0.541 / 0.559 | unseen 0.620 / 0.598 / 0.608 |
+| 28 Dec | **"longer"**, five / nine votes | tune, 960 | 0.603 / **0.635** | nine votes: seen 0.654, harder 0.442, unseen 0.815; 2,883 tokens |
+| 28 Dec | **"rest"**, one answer / three votes | tune, 960 | 0.549 / **0.606** | three votes: seen 0.642, harder 0.408, unseen 0.781 |
+| 28 Dec | "rest_more", one answer / three votes | tune, 960 | 0.568 / 0.619 | three votes: seen 0.671, harder 0.417, unseen 0.783 |
+| 28 Dec | **"rest"**, one answer | Plan 1's test, 1,500 | **0.591** | seen 0.637, harder 0.510, unseen 0.623 |
+| 28 Dec | "rest_more", one answer | Plan 1's test, 1,500 | 0.576 | seen 0.660, harder 0.492, unseen 0.585 |
