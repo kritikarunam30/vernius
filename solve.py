@@ -8,8 +8,9 @@ weights/adapter/  optional LoRA adapter (used only by the transformers engine)
 How it works
   1. A small parent process starts a worker that uses vLLM. If the worker fails, the parent starts a second worker that
      uses plain transformers. The second worker keeps every answer the first one already saved.
-  2. Pass 1 answers every puzzle once (greedy). Later passes add sampled answers for a majority vote, only for puzzles
-     whose vote is still open, the least decided ones first.
+  2. Pass 1 answers every puzzle once (greedy). Passes 2 to 5 add sampled answers for a majority vote, only for puzzles
+     whose vote is still open, the least decided ones first. If time is left, puzzles that are still close after that
+     (the best answer leads by at most one vote) get more answers, up to the limit in run_settings.json.
   3. All three output files are rewritten after every chunk, so a valid submission exists from the first minute.
   4. A batch of extra answers starts only if it should end before 105 minutes. The time it needs is estimated from the
      length of the earlier answers. The parent stops everything at 105 minutes (limit: 120).
@@ -36,6 +37,7 @@ from collections import Counter
 MAX_NEW_TOKENS = 1024
 NO_NEW_PASS_S = 100 * 60       # start no extra answers after this
 HARD_STOP_S = 105 * 60         # everything stops here, files already written
+FIRST_VOTES = 5                # votes for every open puzzle; more votes only for close ones
 SYSTEM = ("You are an expert at logic and aptitude puzzles. Solve the puzzle step by step, "
           "concisely. Finish with a final line of the form 'ANSWER: <answer>'.")      # identical in training
 ANSWER_RE = re.compile(r"ANSWER[*_`]*\s*[:：]\s*(.+)", re.IGNORECASE)                  # same rules as evaluate.py
@@ -278,8 +280,13 @@ def worker(args):
 
     def needed(ids):        # expected seconds: each puzzle's earlier answers show how long its next one will be; 25% and a minute in reserve
         return 60 + 1.25 * sum(sum(g["n_tokens"] for g in store.gens[i]) / max(1, len(store.gens[i])) for i in ids) / speed
+
+    def open_vote(g, k):    # does this puzzle need another answer in pass k + 1?
+        if k < FIRST_VOTES:
+            return k == 0 or undecided(g, min(FIRST_VOTES, args.max_samples))
+        return lead(g) <= 1 and undecided(g, args.max_samples)
     for k in range(args.max_samples):
-        todo = [r["id"] for r in rows if len(store.gens[r["id"]]) <= k and (k == 0 or undecided(store.gens[r["id"]], args.max_samples))]
+        todo = [r["id"] for r in rows if len(store.gens[r["id"]]) <= k and open_vote(store.gens[r["id"]], k)]
         if not todo:
             continue
         if k or args.engine == "hf":        # least decided first, so that a shortage of time costs little; then similar lengths together (less padding)

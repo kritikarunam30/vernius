@@ -230,6 +230,36 @@ Plain-language record of each major choice: what we chose, what else was possibl
 - **Votes:** the limit in `solve.py` goes from five to nine only if nine votes score at least 1 point more than five.
 - **Checked before the run:** 4,000 longer puzzles against independent answer checkers, no errors.
 
+## 25. Results of notebooks 6 and 7: "longer" is the new best model (28 Dec)
+The base is the average of the two trainings of own_words (seeds 0 and 1): 0.539 on `tune` with up to 3 votes, 0.560 on Plan 1's test with one answer.
+
+| Model | `tune`, up to 3 votes | Plan 1's test, one answer | Average change against the base | Unseen, `tune` / Plan 1's test | Rule of section 24 |
+|---|---|---|---|---|---|
+| **longer** | **0.582** | **0.589** | **+3.6** (95% range +1.7 to +5.5) | -1.2 / +2.3 | **kept** |
+| two_epochs | 0.520 | 0.588 | +0.4 (-1.4 to +2.2) | 0.0 / +1.5 | dropped |
+| series_back | 0.566 | 0.541 | +0.4 (-1.5 to +2.2) | +0.8 / -0.7 | dropped |
+| own_words, seed 0 / seed 1 | 0.549 / 0.529 | 0.560 / 0.559 | | | base |
+
+- **Choice:** "longer" is the model we submit, unless a later one passes the same kind of rule. It is the only version that passes, and the whole range is above zero. No settings change passed, so nothing is combined.
+- **Where the gain comes from:** mostly direction puzzles. On `tune`, harder ones rose from 0.23 to 0.80 and normal ones from 0.53 to 0.90 (against own_words, seed 0). Harder blood relations rose from 0.28 to 0.48 on Plan 1's test, but not on `tune`.
+- **What did not work:** coding. Only 15% of the rewritten longer coding solutions were usable, because Qwen3-4B often did not finish them, so just 67 were added. Coding, scheduling and harder calendar puzzles are still weak.
+- **How much is luck:** two trainings that differ only in the random seed scored 0.549 and 0.529 on `tune`, and 0.560 and 0.559 on Plan 1's test. A gain of 2 points on `tune` alone therefore proves little.
+
+**Votes.** own_words with up to nine votes: 0.571 with five, 0.596 with seven, 0.591 with nine. Nine is 1.9 points better than five (95% range +0.1 to +3.7), so the limit goes up, as fixed in section 24.
+- **Changed order in `solve.py`:** five votes for every open puzzle first, as before. If time is left, only puzzles where the best answer leads by at most one vote get more, up to nine.
+- **Why:** nine votes for every open puzzle scored lower than five at medium GPU speed in our simulation (0.561 against 0.572), because time went into puzzles that were almost decided. The new order scores the same as nine for all (0.590 against 0.591) with 20% fewer tokens, and it was never worse than five votes at the speeds we simulated.
+- **Time:** in the simulation it stops by 102 minutes at every speed, from two thirds of a T4 to 2.5 times a T4. The timed run in `plan3/notebooks/8_package_and_rehearsal.ipynb` checks this for real.
+
+## 26. One more round: scheduling, seating and calendar (28 Dec)
+- **What:** `plan3/notebooks/9_other_weak_types.ipynb`, on Ajay's account, while the timed run of "longer" goes on.
+  - "rest": the data of longer, plus up to 1,000 rewritten solutions of scheduling, seating and calendar puzzles from the kit.
+  - "rest_more": the same plus up to 600 more solutions of longer blood relation and calendar puzzles.
+- **Why:** these types are still weak, and the training data of "longer" has only 128 scheduling and 225 seating solutions. Rewritten solutions helped blood relations and direction.
+- **Why short scheduling solutions:** our model often runs out of tokens on this type. So only puzzles whose worked solution in the kit is short are used.
+- **Alternatives:** stop here. That is safer for the schedule, but "longer" is ready to submit either way, so the round costs only GPU hours.
+- **Rule, fixed before any result:** the base is "longer" (0.582 on `tune` with up to 3 votes, 0.589 on Plan 1's test with one answer). A version replaces it only if it gains at least 1 point on average over both tests, and the unseen score is not more than 3 points lower on either. This is strict, because "longer" was itself picked as the best of several and may have been a little lucky.
+- **The final test set stays closed** until the last model is fixed.
+
 ## Results
 | Date | Model | Test set | Objective | Notes |
 |---|---|---|---|---|
@@ -267,3 +297,10 @@ Plain-language record of each major choice: what we chose, what else was possibl
 | 27 Dec | A "own_words", one answer | Plan 1's test, 1,500 | 0.560 | seen 0.600, harder 0.476, unseen 0.602 |
 | 27 Dec | A "kit_words", one answer | Plan 1's test, 1,500 | 0.551 | seen 0.600, harder 0.442, unseen 0.608 |
 | 27 Dec | B "new_types" / "new_types_more", one answer | Plan 1's test, 1,500 | 0.544 / 0.546 | unseen 0.595 / 0.580 |
+| 28 Dec | **"longer"**, one answer / three votes | tune, 960 | 0.541 / **0.582** | three votes: seen 0.592, harder 0.379, unseen 0.794; 15% cut off |
+| 28 Dec | "series_back", one answer / three votes | tune, 960 | 0.495 / 0.566 | three votes: seen 0.583, harder 0.338, unseen 0.815 |
+| 28 Dec | "two_epochs", one answer / three votes | tune, 960 | 0.477 / 0.520 | three votes: seen 0.633, harder 0.238, unseen 0.806 |
+| 28 Dec | "own_words", seed 1, one answer / three votes | tune, 960 | 0.477 / 0.529 | three votes: seen 0.567, harder 0.283, unseen 0.802 |
+| 28 Dec | "own_words", five / seven / nine votes | tune, 960 | 0.571 / 0.596 / 0.591 | nine votes: seen 0.604, harder 0.363, unseen 0.838; 3,658 tokens |
+| 28 Dec | **"longer"**, one answer | Plan 1's test, 1,500 | **0.589** | seen 0.645, harder 0.492, unseen 0.628 |
+| 28 Dec | "two_epochs" / "series_back" / "own_words" seed 1, one answer | Plan 1's test, 1,500 | 0.588 / 0.541 / 0.559 | unseen 0.620 / 0.598 / 0.608 |

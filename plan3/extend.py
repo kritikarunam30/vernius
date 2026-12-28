@@ -18,6 +18,12 @@ Next round (27 Dec, evening), built on the winner of the two experiments, own_wo
   series_back.jsonl     own_words, but series gets its old solutions from mix back, because the rewritten ones made series worse
   longer.jsonl          the same plus rewritten solutions for longer direction, blood relation, coding and calendar puzzles
 
+Third round (28 Dec), built on the winner of the second one, longer.jsonl:
+    python extend.py rewrite --pool data/rest_pick.jsonl --max-tokens 750 ...     rewrites the kit's scheduling, seating and calendar solutions and more longer puzzles
+    python extend.py data-d  --traces rewrites/ --own data/longer.jsonl --model MODEL --out data/
+  rest.jsonl            longer, plus rewritten scheduling, seating and calendar solutions from the kit
+  rest_more.jsonl       the same plus more of the longer blood relation and calendar puzzles
+
 The solution is shown to the writer only here, to make training data. It plays no part in the final program."""
 import argparse
 import glob
@@ -165,18 +171,36 @@ def data_c(a):
     save(a, {"series_back": base, "longer": [dict(r) for r in base] + long}, rep)
 
 
+def data_d(a):
+    pool, best, _, rep = shortest(a, usable)
+    eos, rng, part = eos_ids(a.model), random.Random(0), defaultdict(list)
+    for i in sorted(best):
+        part[pool[i]["source"], pool[i]["family"]].append(i)
+    rep["usable_by_source"] = {f"{f} ({s})": len(v) for (s, f), v in sorted(part.items())}
+
+    def take(source, most):
+        out = []
+        for (s, f), ids in sorted(part.items()):
+            if s == source:
+                rng.shuffle(ids)
+                out += [row(pool[i], best[i], "rewritten" if s == "kit" else "rewritten, longer", eos) for i in ids[:most.get(f, 0)]]
+        return out
+    base = load(a.own) + take("kit", {"scheduling": 400, "seating": 400, "calendar": 200})
+    save(a, {"rest": base, "rest_more": [dict(r) for r in base] + take("long2", {"blood": 300, "calendar": 300})}, rep)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["rewrite", "data-a", "data-b", "data-c"])
-    ap.add_argument("--pool", help="default: data/kit_pick.jsonl (rewrite, A), data/new_pool.jsonl (B) or data/long_pick.jsonl (C)")
+    ap.add_argument("cmd", choices=["rewrite", "data-a", "data-b", "data-c", "data-d"])
+    ap.add_argument("--pool", help="default: data/kit_pick.jsonl (rewrite, A), data/new_pool.jsonl (B), data/long_pick.jsonl (C) or data/rest_pick.jsonl (D)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--weights-dir"), ap.add_argument("--shard", default="0/1"), ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--passes", type=int, default=2), ap.add_argument("--minutes", type=float, default=45)
-    ap.add_argument("--max-tokens", type=int, default=0, help="longer solutions are not used (default 450 for A, 600 for B, 650 for C)")
+    ap.add_argument("--max-tokens", type=int, default=0, help="longer solutions are not used (default 450 for A, 600 for B, 650 for C, 750 for D)")
     ap.add_argument("--traces"), ap.add_argument("--own"), ap.add_argument("--mix"), ap.add_argument("--model")
     ap.add_argument("--per-type", type=int, default=0, help="solutions per added type (default 400 for A, 200 for B, 300 for C)")
     ap.add_argument("--per-kit-type", type=int, default=300, help="extra solutions per kit type in new_types_more")
     a = ap.parse_args()
-    pool, tokens, per_type = {"data-b": ("new_pool", 600, 200), "data-c": ("long_pick", 650, 300)}.get(a.cmd, ("kit_pick", 450, 400))
+    pool, tokens, per_type = {"data-b": ("new_pool", 600, 200), "data-c": ("long_pick", 650, 300), "data-d": ("rest_pick", 750, 0)}.get(a.cmd, ("kit_pick", 450, 400))
     a.pool, a.max_tokens, a.per_type = a.pool or f"{HERE}/data/{pool}.jsonl", a.max_tokens or tokens, a.per_type or per_type
-    {"rewrite": rewrite, "data-a": data_a, "data-b": data_b, "data-c": data_c}[a.cmd](a)
+    {"rewrite": rewrite, "data-a": data_a, "data-b": data_b, "data-c": data_c, "data-d": data_d}[a.cmd](a)

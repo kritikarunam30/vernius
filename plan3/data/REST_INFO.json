@@ -1,0 +1,13 @@
+{
+ "rest_pick": {
+  "rows": 2300,
+  "sha256": "a3210017ef863b71511ad5f6309d5508b6484c89e46615d53892b8c87f9a9f29",
+  "by_type": {
+   "blood (long2)": 350,
+   "calendar (kit)": 300,
+   "calendar (long2)": 350,
+   "scheduling (kit)": 700,
+   "seating (kit)": 600
+  }
+ }
+}
