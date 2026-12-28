@@ -1,0 +1,54 @@
+{
+ "answers": {
+  "not finished": 1656,
+  "usable": 1133,
+  "second-guessing": 82,
+  "loop": 14,
+  "too long": 12,
+  "wrong answer": 3
+ },
+ "puzzles_tried": 2300,
+ "usable_share_by_type": {
+  "blood": 0.91,
+  "calendar": 0.77,
+  "scheduling": 0.19,
+  "seating": 0.3
+ },
+ "usable_by_source": {
+  "calendar (kit)": 248,
+  "scheduling (kit)": 134,
+  "seating (kit)": 183,
+  "blood (long2)": 318,
+  "calendar (long2)": 250
+ },
+ "rest": {
+  "rows": 6038,
+  "sha256": "40d3f964f287fd6b016ce8c3d79812bb5f1a1bb9e9aeed04adf66cc8c17bb7ba",
+  "median_tokens": 315.0,
+  "added_rows": 2618,
+  "added_share_of_tokens": 0.439,
+  "added_by_type": {
+   "blood": 700,
+   "calendar": 499,
+   "coding": 402,
+   "direction": 700,
+   "scheduling": 134,
+   "seating": 183
+  }
+ },
+ "rest_more": {
+  "rows": 6588,
+  "sha256": "8648e5b4ee3883205162aa4c737b5cf968380751c6cc9fb74946f7904763127a",
+  "median_tokens": 312.0,
+  "added_rows": 3168,
+  "added_share_of_tokens": 0.482,
+  "added_by_type": {
+   "blood": 1000,
+   "calendar": 749,
+   "coding": 402,
+   "direction": 700,
+   "scheduling": 134,
+   "seating": 183
+  }
+ }
+}

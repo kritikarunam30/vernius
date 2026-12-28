@@ -275,13 +275,41 @@ The base is the average of the two trainings of own_words (seeds 0 and 1): 0.539
 - **Choice:** "rest" becomes the last candidate, because it passes the rule that we fixed before the results. The gain is small and not proven: the range includes zero. In 91% of the resampled tests it is better than "longer".
 - **What it did not repair:** harder scheduling stays at 3%, and only 19% of the rewritten scheduling and 30% of the seating solutions were usable. Most were not finished in time.
 - **Order:** "longer" is submitted first, because it is complete and timed. "rest" replaces it only if its own timed run passes.
-- **No more training after this.** `plan3/notebooks/10_final_model.ipynb` does the timed run of "rest" and opens the final test set once, for "rest" and for the untrained model with the same number of votes. The result is reported as it is and does not change the choice.
+- **No more training after this.** `plan3/notebooks/10_final_model.ipynb` (later replaced, see section 29) does the timed run of "rest" and opens the final test set once, for "rest" and for the untrained model with the same number of votes. The result is reported as it is and does not change the choice.
 
 ## 28. One submission, no trial run (28 Dec, evening)
 - **New information:** the organisers told us that there is no trial run. We can submit only once, until 29 December, 11:59 PM. This replaces the plan of sections 22 and 27 to submit "longer" first.
 - **What changes:** nothing is submitted on 28 December. "longer" stays complete and ready as the fallback.
 - **Our own check instead of the trial run:** before submitting, we take a fresh copy of the final commit, download the weights from the link in the README and follow the README's commands exactly on Kaggle. A failure on the real server would score 0, so this check is not optional.
 - **Target:** submit by about 6 PM on 29 December, to leave time for problems. Repository and weights become public only after the deadline.
+
+## 29. Final plan: test one mix of our three best versions, then stop (28 Dec, night)
+Both of us agreed on this plan before any of its results were known. We are at college from 9 am to 5 pm on 29 December, so everything runs unattended.
+
+- **What:** "mix" is the coached model plus the average of the three changes learned by "longer", "rest" and "rest_more". All three were trained from the same coached model with the same settings. Nothing is trained. (This is not the "mix" of section 20, an earlier version trained on 4,000 own solutions.)
+- **Why it may help:** the three changes point in a similar direction (similarity 0.63 to 0.71 over all layers) but each has its own noise. Averaging keeps the shared part and cancels some of the noise. The model keeps its size and speed.
+- **How:** for each version we compute the full change of every weight matrix (B x A x scaling), add one third of each to the coached model in fp32, and convert to fp16 once (`plan3/mix_lora.py`). Averaging the A and B parts separately would be wrong.
+- **Checks before scoring:** same base and same layers for all three; mixing three copies of "rest" must give "rest"; the mixed change must be 0.88 to 0.92 times as long as the average of the three (computed from the files: 0.881); 1,720,574,976 parameters.
+- **Only this one equal mix is tested.** No other weights or strengths, because every extra try makes a lucky pass more likely.
+
+**Rule, fixed before the result.** We checked the numbers of "rest" against the raw output of notebook 9: 0.6062 on `tune` with up to 3 votes and 0.5909 on Plan 1's test with one answer, average 0.5985. "mix" replaces "rest" only if
+
+1. the average of both tests is at least **0.6085**, and
+2. unseen is not more than 3 points below "rest" on either test: at least 0.7512 on `tune` (rest: 0.7812) and 0.5933 on Plan 1's test (rest: 0.6233).
+
+Otherwise "rest" is our final model.
+
+| Notebook | When | What |
+|---|---|---|
+| `10_A_mix_test.ipynb` | tonight | builds, checks and scores "mix", prints PASS or FAIL |
+| `11_B_timed_run_rest.ipynb` | tonight | the organisers' command with "rest" on 2,000 puzzles |
+| `12_C_final_model.ipynb` | 29 Dec, before 8:30 am | for the final model only: the timed run if it is "mix", then the final test set |
+
+- **Fallbacks:** if the timed run of "mix" fails, we submit "rest". If that of "rest" fails too, we submit "longer", which passed its timed run in 100.8 minutes.
+- **The final test set** is opened once, by notebook C, for the final model and the untrained one with the same settings. The result is only reported. Notebook C keeps it closed if the timed run fails.
+- **This changes section 27**, where "rest" was the last candidate. These three notebooks replace the earlier notebook 10, which would have opened the final test set for "rest" right away.
+- **Reproducibility:** training data, settings, seeds, losses and learning rates, hardware and GPU hours of the coaching and of all three versions are in `logs/` and `generated_data/`, whichever model wins.
+- **Submission:** together, by 9 pm on 29 December. No new training.
 
 ## Results
 | Date | Model | Test set | Objective | Notes |

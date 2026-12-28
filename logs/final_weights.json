@@ -23,7 +23,7 @@
   "step 2, \"longer\", used at strength 1": "67494a4b4de09718a8785f1b786e95adf7117287fe57e9e13e55779a9302113f"
  },
  "training": {
-  "hardware": "Kaggle, NVIDIA Tesla T4 16 GB: two for step 1, one for step 2",
+  "hardware": "Kaggle, NVIDIA Tesla T4 16 GB: two for step 1, one for each training of step 2",
   "gpu_hours": {
    "step 1, coaching": 4.81,
    "step 2, longer": 0.645,

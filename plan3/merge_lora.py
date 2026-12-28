@@ -18,8 +18,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from solve import count_params, sha256
 
 
+def load(base):
+    return AutoModelForCausalLM.from_pretrained(base, device_map={"": "cpu"}, dtype=torch.float32, trust_remote_code=True)
+
+
 def merge(base, adapter, scale, out):
-    model = AutoModelForCausalLM.from_pretrained(base, device_map={"": "cpu"}, dtype=torch.float32, trust_remote_code=True)
+    model = load(base)
     if adapter and scale:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, adapter)
@@ -30,6 +34,11 @@ def merge(base, adapter, scale, out):
                 n += 1
         assert n, "no LoRA weights found"
         model = model.merge_and_unload()
+    return save(model, base, out, {"base": base, "adapter": adapter, "scale": scale if adapter else 0})
+
+
+def save(model, base, out, info):
+    """Saves the finished model in fp16 with all files that solve.py needs."""
     os.makedirs(out, exist_ok=True)
     model.half().save_pretrained(out)
     skip = ("config.json", "preprocessor_config.json", "video_preprocessor_config.json", "README.md")
@@ -37,7 +46,7 @@ def merge(base, adapter, scale, out):
         f = os.path.basename(p)
         if os.path.isfile(p) and "safetensors" not in f and f not in skip and not f.endswith((".bin", ".pt", ".gguf")):
             shutil.copy(p, f"{out}/{f}")
-    info = {"base": base, "adapter": adapter, "scale": scale if adapter else 0, "weight_sha256": {os.path.basename(p): sha256(p) for p in sorted(glob.glob(f"{out}/*.safetensors"))}}
+    info["weight_sha256"] = {os.path.basename(p): sha256(p) for p in sorted(glob.glob(f"{out}/*.safetensors"))}
     if os.path.basename(os.path.abspath(out)) == "base":
         info["n_params"] = count_params(os.path.dirname(os.path.abspath(out)))
         assert info["n_params"] <= 2_000_000_000, f"{info['n_params']:,} parameters is over the limit"
