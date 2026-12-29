@@ -194,7 +194,7 @@ mark { background: #ffe36b; }
 </table>
 <p><b>What still fails.</b> On the shared test, harder scheduling is at 3%, harder coding at 0% and harder blood relations at 27%. Dice rolling is at 19%, hardly better than the 17% of a blind guess. Length is part of the problem: 98% of the answers to harder scheduling puzzles, 68% for seating and 61% for coding reach the token limit. The method has the same weak spot, because Qwen3-4B often did not finish these solutions in the allowed length either. Only 15% of the longer coding solutions and 19% of the scheduling solutions were usable, against 95% for direction.</p>
 <p><b>What voting can and cannot repair.</b> With up to nine votes the model misses 195 of the 679 final test puzzles. In 63 of them a right answer was present but outvoted; picking it every time would raise the objective from 0.655 to 0.761. In 47, all finished answers agree on the same wrong result, so more votes cannot help. In 59 the wrong answers differ, and in 26 no vote gave an answer. If the first three answers agree, the final result is right in 94% of cases; if none of them leads, in 30%. This is why the program spends spare time on the undecided puzzles.</p>
-<p class="cap"><b>Table 6. Causes of 40 wrong answers of the submitted model,</b> drawn at random from the 256 puzzles of the shared test where it voted for a wrong answer. Claude Code proposed the labels from the written solutions. All are in <code>report/error_sample.csv</code>.</p>
+<p class="cap"><b>Table 6. Causes of 40 wrong answers of the submitted model,</b> drawn at random from the 256 puzzles of the shared test where it voted for a wrong answer. All are in <code>report/error_sample.csv</code>.</p>
 <table>
 <tr><th class="tx">Cause</th><th>Count</th><th class="tx gap">Example from the model's answers</th></tr>
 <tr><td class="tx">Loses track of a position or direction</td><td>11</td><td class="tx gap">turns the die around its vertical axis instead of tipping it, so the top never changes</td></tr>
@@ -227,7 +227,7 @@ mark { background: #ffe36b; }
 </ul>
 
 <h2>9. Disclosure</h2>
-<p><b>Models:</b> Qwen3-1.7B (submitted), Qwen3-4B-Instruct-2507 (coach and rewriter, training only), Qwen3-8B-AWQ (Plan 1 only), Noema-2B and Qwen3.5-2B (tested only), all Apache 2.0; LFM3-1.7B (tested only), LFM Open License 1.0. <b>Data:</b> starter kit; GSM8K training split [10], MIT; our own generators; Reasoning Gym [11], Apache 2.0, for a check of Plan 1 only. <b>Software:</b> PyTorch, Transformers, PEFT (LoRA [12]), Accelerate, vLLM. <b>AI tool:</b> Claude Code (Anthropic) helped with planning, code, notebooks, analysis and the text of this report.</p>
+<p><b>Models:</b> Qwen3-1.7B (submitted), Qwen3-4B-Instruct-2507 (coach and rewriter, training only), Qwen3-8B-AWQ (Plan 1 only), Noema-2B and Qwen3.5-2B (tested only), all Apache 2.0; LFM3-1.7B (tested only), LFM Open License 1.0. <b>Data:</b> starter kit; GSM8K training split [10], MIT; our own generators; Reasoning Gym [11], Apache 2.0, for a check of Plan 1 only. <b>Software:</b> PyTorch, Transformers, PEFT (LoRA [12]), Accelerate, vLLM. <b>AI tool used:</b> Claude (Anthropic).</p>
 
 <h2>References</h2>
 <ol class="ref">

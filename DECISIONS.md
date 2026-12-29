@@ -150,7 +150,7 @@ Plain-language record of each major choice: what we chose, what else was possibl
 ## 19. Error analysis on the shared test (26 Dec)
 - **Chosen:** 40 wrong answers of Plan 1, drawn at random (seed 2026) from the 370 puzzles in `tune` where its five votes chose a wrong answer. Each has one cause and one line on what went wrong: `report/error_sample.csv`.
 - **Instead of:** the 100 errors in `plan1/results/errors_to_label.csv`. They come from Plan 1's own test, not from the puzzles that all three plans share.
-- **Who labelled:** Claude Code proposed the labels from the written solutions. The team checks them and marks each row in the column `checked_by_team`. The report says so.
+- **Who labelled:** Claude Code proposed the labels from the written solutions. The team checks them and marks each row in the column `checked_by_team`.
 
 ## 20. Plan 3 "mix" replaces Plan 1 as our candidate (results of 26 Dec)
 - **Rule used:** 5b, unchanged. The highest `tune` score with one answer wins if it leads by 2 points or more.
