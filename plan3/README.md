@@ -24,6 +24,7 @@ Qwen3-1.7B writes its own answers. A larger open model, Qwen3-4B-Instruct-2507, 
 | `11_B_timed_run_rest.ipynb` | about 2.5 h | the same dataset | `timed_run.zip` from the output |
 | `12_C_final_model.ipynb` | about 3.5 h for "mix", 2 h for "rest" | the same dataset; set `MODEL` in the first cell | `send_back.zip` from the output |
 | `13_D_check_submission.ipynb` | about 30 min | a fresh copy of this repository and the weights dataset from the link | `check.zip` from the output |
+| `14_E_weights_folder.ipynb` | 10 min, no GPU | the weights dataset | none; it uploads the same weights again inside the folder `base/` |
 
 Notebook 2 was replaced by notebooks 8, 11 and 12. Only notebook 12 opens the final test set, once, for the final model. That set must not be used to choose between models. Notebook 13 checks the finished submission: it follows the main README literally on a fresh copy.
 

@@ -9,7 +9,9 @@ A small language model (Qwen3-1.7B, limit 2.0B parameters) that solves logic and
 | Untrained Qwen3-1.7B | 0.389 | 0.427 |
 | **Our model** | **0.549** | **0.606** |
 
-Score = seen^0.3 × harder^0.3 × unseen^0.4, computed with the official scorer. We also used these 960 puzzles to choose between versions, so the scores are slightly optimistic. A final test with four more puzzle types was opened only once, after the model was fixed. Its result is in the [report](report/report.pdf).
+**Final test, 679 puzzles never used before, up to nine votes: 0.655, untrained 0.496.** We opened it only once, after the model was fixed. Details are in the [report](report/report.pdf).
+
+Score = seen^0.3 × harder^0.3 × unseen^0.4, computed with the official scorer. We also used these 960 puzzles to choose between versions, so the scores are slightly optimistic.
 
 ## The idea
 
@@ -39,7 +41,7 @@ Download the folder `base/` with the weights and put it in `weights/`, so that `
 
 | | |
 |---|---|
-| Link (fixed version) | https://www.kaggle.com/datasets/kritikarunam/vernius-weights/versions/1 |
+| Link (fixed version) | https://www.kaggle.com/datasets/kritikarunam/vernius-weights/versions/2 |
 | Parameters | 1,720,574,976 |
 | SHA-256 of `base/model.safetensors` | `541b5a0a32741ad1fcf890bdc7da55c2a036ab9615f9e7f107850ed1dc36b88b` |
 

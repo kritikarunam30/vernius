@@ -36,7 +36,7 @@ mark { background: #ffe36b; }
 <p class="by">Team Vernius (C. Ajay, K. Kriti) · Innov-AI-tion, Small Brain, Big Reasoning · Code: github.com/kritikarunam30/vernius (commit: see the submission form)</p>
 
 <h2>1. Summary</h2>
-<p>We submit Qwen3-1.7B (1,720,574,976 parameters), trained in two steps on solutions written by language models. It answers each puzzle several times and takes a majority vote. On 960 puzzles kept out of training it scores <b>0.606</b> on the official objective with up to three votes, which is what fits on a free T4 GPU. The untrained model scores 0.427 with the same voting, so training adds 17.9 points (95% range 14.1 to 22.0). Our main findings:</p>
+<p>We submit Qwen3-1.7B (1,720,574,976 parameters), trained in two steps on solutions written by language models. It answers each puzzle several times and takes a majority vote. On a final test of 679 puzzles that we had never used before, opened once after the model was fixed, it scores <b>0.655</b> on the official objective with up to nine votes. The untrained model scores 0.496 with the same voting, so training adds 15.9 points (95% range 10.6 to 21.4). Most of the gain is on harder puzzles; on unseen types it is small (0.792 to 0.830). Our main findings:</p>
 <ol>
 <li><b>Who writes the training solutions decides whether training helps.</b> The supplied solutions raised the score on familiar puzzle types and nearly halved it on new ones.</li>
 <li><b>Rewording is enough to turn harmful solutions into useful ones.</b> On the same 1,535 puzzles, worked solutions rewritten by a language model score 3.3 points higher than the original wording (0.9 to 5.5).</li>
@@ -91,7 +91,7 @@ mark { background: #ffe36b; }
 
 <h2>4. How we tested and chose</h2>
 <ul>
-<li><b>Shared test, 960 puzzles:</b> 240 seen, 240 harder and 480 of six unseen types. <b>Development test, 1,500 puzzles</b> (section 2), written separately; five of its six unseen types are different, grid paths are in both. 138 seen puzzles are also in both, because both take them from the kit's labelled puzzles. We used both tests to choose, so their scores are slightly optimistic.</li>
+<li><b>Shared test, 960 puzzles:</b> 240 seen, 240 harder and 480 of six unseen types. <b>Development test, 1,500 puzzles</b> (section 2), written separately; five of its six unseen types are different, grid paths are in both. 138 seen puzzles are also in both, because both take them from the kit's labelled puzzles. We used both tests to choose, so their scores are slightly optimistic. The <b>final test</b> has 800 puzzles with four other unseen types: number bases, handshakes, swapped signs and balance scales. The last two resemble types of the development test. We opened it once, after the model was fixed. 121 of its seen puzzles are also in the development test, so we leave them out and report the other 679. We decided this before the result.</li>
 <li><b>Rule, fixed before each round:</b> a change is kept if it gains at least 1 point on average over both tests (up to three votes on the first, which is what fits on a T4, and one answer on the second), and if the unseen score is not more than 3 points lower on either. The first three plans were compared with an earlier rule. We changed its tie-breaker once, before the deciding scores were known.</li>
 <li><b>Leakage:</b> a script confirmed that no training puzzle is in any of our tests, and no training type plays the "unseen" role in the shared test.</li>
 <li><b>Noise:</b> the same training with another random seed scored 0.549 and 0.529 on the shared test. All 95% ranges come from resampling the puzzles.</li>
@@ -116,15 +116,20 @@ mark { background: #ffe36b; }
 <tr><td class="tx">Average of the weights of the last three versions</td><td>0.622</td><td>0.594</td><td class="tx gap">dropped: +0.9 points (−1.0 to 2.7)</td></tr>
 </table>
 <p>The average of the last three versions missed our pass mark of 1.0 point by less than a tenth of a point. We had fixed the mark before the result, so we did not move it.</p>
+<p class="cap"><b>Table 4. Final test, 679 puzzles, up to nine votes,</b> same program and settings for both models. With all 800 puzzles: untrained 0.503, submitted 0.683.</p>
+<table>
+<tr><th class="tx">Model</th><th>Objective</th><th>Seen</th><th>Harder</th><th>Unseen</th><th class="gap">One answer</th><th>Three votes</th><th>Five votes</th></tr>
+<tr><td class="tx">Untrained</td><td>0.496</td><td>0.424</td><td>0.310</td><td>0.792</td><td class="gap">0.397</td><td>0.472</td><td>0.495</td></tr>
+<tr class="sub"><td class="tx"><b>Submitted model</b></td><td><b>0.655</b></td><td><b>0.596</b></td><td><b>0.525</b></td><td><b>0.830</b></td><td class="gap">0.542</td><td>0.596</td><td>0.627</td></tr>
+</table>
 <div class="two">
 <div>
-<p class="cap"><b>Figure 1. Score against time on the shared test,</b> for the version before the submitted one. Times are scaled from the runs on 960 puzzles.</p>
+<p class="cap"><b>Figure 1. Score against time on the final test.</b> Times are scaled from the runs on 800 puzzles.</p>
 <svg viewBox="0 0 430 236" role="img" aria-label="Score against time for different numbers of votes">
-<line x1="34" x2="416" y1="204.0" y2="204.0" stroke="#e3e3e3"/><text x="29" y="207.0" text-anchor="end" class="s">0.38</text>
-<line x1="34" x2="416" y1="156.0" y2="156.0" stroke="#e3e3e3"/><text x="29" y="159.0" text-anchor="end" class="s">0.45</text>
-<line x1="34" x2="416" y1="108.0" y2="108.0" stroke="#e3e3e3"/><text x="29" y="111.0" text-anchor="end" class="s">0.52</text>
-<line x1="34" x2="416" y1="60.0" y2="60.0" stroke="#e3e3e3"/><text x="29" y="63.0" text-anchor="end" class="s">0.59</text>
-<line x1="34" x2="416" y1="12.0" y2="12.0" stroke="#e3e3e3"/><text x="29" y="15.0" text-anchor="end" class="s">0.66</text>
+<line x1="34" x2="416" y1="204.0" y2="204.0" stroke="#e3e3e3"/><text x="29" y="207.0" text-anchor="end" class="s">0.35</text>
+<line x1="34" x2="416" y1="149.1" y2="149.1" stroke="#e3e3e3"/><text x="29" y="152.1" text-anchor="end" class="s">0.45</text>
+<line x1="34" x2="416" y1="94.3" y2="94.3" stroke="#e3e3e3"/><text x="29" y="97.3" text-anchor="end" class="s">0.55</text>
+<line x1="34" x2="416" y1="39.4" y2="39.4" stroke="#e3e3e3"/><text x="29" y="42.4" text-anchor="end" class="s">0.65</text>
 <text x="34.0" y="218" text-anchor="middle" class="s">0</text>
 <text x="97.7" y="218" text-anchor="middle" class="s">30</text>
 <text x="161.3" y="218" text-anchor="middle" class="s">60</text>
@@ -134,44 +139,42 @@ mark { background: #ffe36b; }
 <text x="416.0" y="218" text-anchor="middle" class="s">180</text>
 <text x="225.0" y="233" text-anchor="middle" class="s">Minutes for 2,000 puzzles on one T4 (each dot is one more vote)</text>
 <line x1="288.7" x2="288.7" y1="12" y2="204" stroke="#666" stroke-width="1.5" stroke-dasharray="6 4"/><text x="293.7" y="198" class="s">time limit: 120 min</text>
-<polyline fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" points="101.9,91.5 167.3,79.9 231.1,64.8 273.6,58.6 293.4,51.1 329.4,40.8 360.4,39.4 387.8,31.2 409.5,29.1"/>
-<circle cx="101.9" cy="91.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
-<circle cx="167.3" cy="79.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
-<circle cx="231.1" cy="64.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
-<circle cx="273.6" cy="58.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
-<circle cx="293.4" cy="51.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
-<circle cx="329.4" cy="40.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
-<circle cx="360.4" cy="39.4" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
-<circle cx="387.8" cy="31.2" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
-<circle cx="409.5" cy="29.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
-<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="85.0,177.9 133.5,165.6 179.0,145.0 215.1,136.1 233.8,125.1"/>
-<circle cx="85.0" cy="177.9" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
-<circle cx="133.5" cy="165.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
-<circle cx="179.0" cy="145.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
-<circle cx="215.1" cy="136.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
-<circle cx="233.8" cy="125.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
-<polyline fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" points="84.7,197.8 132.0,183.4 177.7,171.8 213.9,151.9 232.4,151.2"/>
-<circle cx="84.7" cy="197.8" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
-<circle cx="132.0" cy="183.4" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
-<circle cx="177.7" cy="171.8" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
-<circle cx="213.9" cy="151.9" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
-<circle cx="232.4" cy="151.2" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
-<text x="101.9" y="81.5" text-anchor="middle" class="n">Version before</text>
-<text x="411.5" y="44.1" text-anchor="middle" class="n">0.635</text>
-<text x="299.4" y="67.1" text-anchor="start" class="n">0.603</text>
-<text x="233.8" y="115.1" text-anchor="middle" class="n">Plan 1: 0.495</text>
-<text x="93.7" y="207.8" text-anchor="start" class="n">Untrained</text>
-<text x="234.4" y="167.2" text-anchor="middle" class="n">0.457</text></svg>
+<polyline fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" points="85.3,98.8 131.7,88.0 179.1,69.3 211.7,59.3 229.6,51.9 259.9,50.8 288.6,47.6 314.7,41.7 333.6,36.6"/>
+<circle cx="85.3" cy="98.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<circle cx="131.7" cy="88.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<circle cx="179.1" cy="69.3" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<circle cx="211.7" cy="59.3" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<circle cx="229.6" cy="51.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<circle cx="259.9" cy="50.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<circle cx="288.6" cy="47.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<circle cx="314.7" cy="41.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<circle cx="333.6" cy="36.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" points="74.3,178.0 108.8,163.1 144.7,137.2 172.9,131.0 187.8,124.6 213.3,122.0 237.4,125.1 258.4,125.4 275.0,124.1"/>
+<circle cx="74.3" cy="178.0" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="108.8" cy="163.1" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="144.7" cy="137.2" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="172.9" cy="131.0" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="187.8" cy="124.6" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="213.3" cy="122.0" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="237.4" cy="125.1" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="258.4" cy="125.4" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<circle cx="275.0" cy="124.1" r="4" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
+<text x="79.3" y="81.8" text-anchor="middle" class="n">Submitted model</text>
+<text x="179.1" y="59.3" text-anchor="middle" class="n">0.596</text>
+<text x="331.6" y="26.6" text-anchor="middle" class="n">0.655</text>
+<text x="74.3" y="195.0" text-anchor="middle" class="n">Untrained</text>
+<text x="273.0" y="141.1" text-anchor="middle" class="n">0.496</text></svg>
 </div>
 <div>
-<p><b>Votes.</b> For the version before the submitted one, nine votes beat three by 5.2 points (3.2 to 7.2): it scores 0.544 with one answer, 0.583 with three, 0.603 with five and 0.635 with nine.</p>
-<p><b>Time decides how many votes we get.</b> In the timed run on 2,000 puzzles, one T4 finished in 101.1 minutes with 2.9 answers per puzzle. For the same earlier version, we replayed the saved answers of the shared test with our program at other GPU speeds. It scores 0.583 at T4 speed, 0.602 on a GPU 1.25 times as fast and 0.627 at 1.66 times, and always stops by minute 102.</p>
+<p><b>Where the gain comes from.</b> Harder puzzles gain 21.5 points (14 to 29), unseen types 3.8 (0.6 to 6.7). Three unseen types were already near their limit (88% to 98%); swapped signs rose from 36% to 51%. Harder direction rose from 8% to 92% and harder calendar from 8% to 56%. Harder scheduling stayed at 20%, and harder blood relations fell from 32% to 16% (25 puzzles per type).</p>
+<p><b>Votes.</b> Nine votes beat three by 5.9 points (3.3 to 8.8). The untrained model gains 2.4 (0.472 to 0.496).</p>
+<p><b>Time decides how many votes we get.</b> In the timed run on 2,000 puzzles, one T4 finished in 101.1 minutes with 2.9 answers per puzzle. For the version before the submitted one, we replayed the saved answers of the shared test with our program at other GPU speeds. It scores 0.583 at T4 speed, 0.602 on a GPU 1.25 times as fast and 0.627 at 1.66 times, and always stops by minute 102.</p>
 <p><b>Other starting models,</b> untrained, one answer: Noema-2B 0.318, Qwen3.5-2B 0.311, LFM3-1.7B 0.242. Between 31% and 70% of their answers do not end within 1,024 tokens, against 12% for Qwen3-1.7B (0.394).</p>
 </div>
 </div>
 
 <h2>6. Error analysis</h2>
-<p class="cap"><b>Table 4. Share of correct answers by puzzle type, shared test, up to three votes</b> (U = untrained, P1 = Plan 1, S = submitted; 30 puzzles per seen and harder type, 80 per unseen type)</p>
+<p class="cap"><b>Table 5. Share of correct answers by puzzle type, shared test, up to three votes</b> (U = untrained, P1 = Plan 1, S = submitted; 30 puzzles per seen and harder type, 80 per unseen type)</p>
 <table>
 <tr><th class="tx">Seen</th><th>U</th><th>P1</th><th>S</th><th class="tx gap">Harder</th><th>U</th><th>P1</th><th>S</th><th class="tx gap">Unseen</th><th>U</th><th>P1</th><th>S</th></tr>
 <tr><td class="tx">Arithmetic</td><td>0.70</td><td>0.63</td><td>0.73</td><td class="tx gap">Arithmetic</td><td>0.80</td><td>0.80</td><td>0.93</td><td class="tx gap">Coin sums</td><td>0.81</td><td>0.81</td><td>0.99</td></tr>
@@ -189,9 +192,9 @@ mark { background: #ffe36b; }
 <tr><td class="tx"><b>Untrained</b></td><td class="tx">Priya […] walks 2 km North, then 5 km Left (which is West), then 3 km Right (which is North). She ends up 2 km North of her starting point. ANSWER: North</td></tr>
 <tr><td class="tx"><b>Submitted</b></td><td class="tx">[…] I walk 5 km West, so my new position is (−5, 2). […] I walk 3 km North, so my new position is (−5, 5). […] ANSWER: North-West</td></tr>
 </table>
-<p><b>What still fails.</b> Harder scheduling is at 3%, harder coding at 0% and harder blood relations at 27%. Dice rolling is at 19%, hardly better than the 17% of a blind guess. Length is part of the problem: 98% of the answers to harder scheduling puzzles, 68% for seating and 61% for coding reach the token limit. The method has the same weak spot, because Qwen3-4B often did not finish these solutions in the allowed length either. Only 15% of the longer coding solutions and 19% of the scheduling solutions were usable, against 95% for direction.</p>
-<p><b>What voting can and cannot repair.</b> We studied this on the version before the submitted one, because it was run with nine votes. It misses 306 of the 960 puzzles. In 100 of them a right answer was present but outvoted; picking it every time would raise the objective from 0.635 to 0.748. In 70, all finished answers agree on the same wrong result, so more votes cannot help. In 114 the wrong answers differ, and in 22 no vote gave an answer. If the first three answers agree, the final result is right in 96% of cases; if none of them leads, in 29%. This is why the program spends spare time on the undecided puzzles.</p>
-<p class="cap"><b>Table 5. Causes of 40 wrong answers of the submitted model,</b> drawn at random from the 256 puzzles of the shared test where it voted for a wrong answer. Claude Code proposed the labels from the written solutions. All are in <code>report/error_sample.csv</code>.</p>
+<p><b>What still fails.</b> On the shared test, harder scheduling is at 3%, harder coding at 0% and harder blood relations at 27%. Dice rolling is at 19%, hardly better than the 17% of a blind guess. Length is part of the problem: 98% of the answers to harder scheduling puzzles, 68% for seating and 61% for coding reach the token limit. The method has the same weak spot, because Qwen3-4B often did not finish these solutions in the allowed length either. Only 15% of the longer coding solutions and 19% of the scheduling solutions were usable, against 95% for direction.</p>
+<p><b>What voting can and cannot repair.</b> With up to nine votes the model misses 195 of the 679 final test puzzles. In 63 of them a right answer was present but outvoted; picking it every time would raise the objective from 0.655 to 0.761. In 47, all finished answers agree on the same wrong result, so more votes cannot help. In 59 the wrong answers differ, and in 26 no vote gave an answer. If the first three answers agree, the final result is right in 94% of cases; if none of them leads, in 30%. This is why the program spends spare time on the undecided puzzles.</p>
+<p class="cap"><b>Table 6. Causes of 40 wrong answers of the submitted model,</b> drawn at random from the 256 puzzles of the shared test where it voted for a wrong answer. Claude Code proposed the labels from the written solutions. All are in <code>report/error_sample.csv</code>.</p>
 <table>
 <tr><th class="tx">Cause</th><th>Count</th><th class="tx gap">Example from the model's answers</th></tr>
 <tr><td class="tx">Loses track of a position or direction</td><td>11</td><td class="tx gap">turns the die around its vertical axis instead of tipping it, so the top never changes</td></tr>
@@ -212,7 +215,7 @@ mark { background: #ffe36b; }
 <tr><td class="tx sub">Rewritten kit solutions</td><td class="sub">2.3</td><td class="tx gap">More puzzle types; other settings and votes</td><td>6.3</td></tr>
 <tr><td class="tx sub">Rewritten longer puzzles, with training and scoring</td><td class="sub">2.5</td><td class="tx gap">Earlier version: timed run, nine votes</td><td>1.7</td></tr>
 <tr><td class="tx sub">Rewritten scheduling, seating, calendar; step 2</td><td class="sub">3.4</td><td class="tx gap">Test of the averaged weights</td><td>0.9</td></tr>
-<tr><td class="tx sub">Timed run</td><td class="sub">2.0</td><td class="tx gap"><b>Total, about</b></td><td><b>46</b></td></tr>
+<tr><td class="tx sub">Timed run; final test</td><td class="sub">3.4</td><td class="tx gap"><b>Total, about</b></td><td><b>47</b></td></tr>
 </table>
 <p>The rows with a blue background belong to the submitted model. Training it took 5.6 GPU hours: 4.8 for step 1 and 0.8 for step 2. The repository holds all generated training data, code, seeds, settings, loss logs and package versions, and the README gives the commands. The merged weights have SHA-256 <code>541b5a0a32741ad1fcf890bdc7da55c2a036ab9615f9e7f107850ed1dc36b88b</code>. The link is in the README.</p>
 

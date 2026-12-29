@@ -1,0 +1,71 @@
+{
+ "engine": "vllm",
+ "max_samples": 9,
+ "seed": 0,
+ "thinking": false,
+ "n_params": 1720574976,
+ "weight_sha256": {
+  "base/model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+  "base/model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+ },
+ "torch": "2.13.0+cu130",
+ "transformers": "5.19.0",
+ "python": "3.14.11",
+ "gpus": [
+  "Tesla T4"
+ ],
+ "load_seconds": 124.3,
+ "n_puzzles": 800,
+ "n_answered": 790,
+ "n_generations": 3929,
+ "mean_generated_tokens": 1927.9625,
+ "wall_seconds": 2802.5,
+ "passes": [
+  {
+   "pass": 1,
+   "puzzles": 800,
+   "seconds": 406.2
+  },
+  {
+   "pass": 2,
+   "puzzles": 800,
+   "seconds": 389.6
+  },
+  {
+   "pass": 3,
+   "puzzles": 800,
+   "seconds": 406.4
+  },
+  {
+   "pass": 4,
+   "puzzles": 417,
+   "seconds": 319.0
+  },
+  {
+   "pass": 5,
+   "puzzles": 155,
+   "seconds": 168.6
+  },
+  {
+   "pass": 6,
+   "puzzles": 318,
+   "seconds": 288.7
+  },
+  {
+   "pass": 7,
+   "puzzles": 253,
+   "seconds": 272.4
+  },
+  {
+   "pass": 8,
+   "puzzles": 229,
+   "seconds": 237.0
+  },
+  {
+   "pass": 9,
+   "puzzles": 157,
+   "seconds": 188.0
+  }
+ ],
+ "finished": true
+}

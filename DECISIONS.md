@@ -323,6 +323,7 @@ Otherwise "rest" is our final model.
 - **What we learned:** averaging three versions was at least not worse than the best of them, without any training. With more test puzzles it might be a proven gain.
 - **Timed run of "rest":** the organisers' command on 2,000 puzzles finished in 101.1 minutes on one T4. The validator accepts the output. All puzzles got two votes and 1,750 got a third; 1,792 have an answer. As before, Kaggle did not let us cut the internet.
 - **Next:** notebook C uploads the weights of "rest" and opens the final test set, for "rest" and the untrained model.
+- **Weights link:** version 1 of the Kaggle dataset has the right files but not the folder `base/`, which `solve.py` needs. Notebook `14_E_weights_folder.ipynb` checked the SHA-256 and uploaded the same files inside `base/`. We submit **version 2**.
 - **Notebooks:** A and B are in the repository as they ran. They contain an extra cell that uploads the results to a private Kaggle dataset; the experiments themselves are unchanged.
 - **Error analysis of the final model:** `report/error_sample.csv` now holds 40 wrong answers of "rest" instead of Plan 1's (section 19 describes the old sample). They were drawn at random (seed 29) from the 256 puzzles in `tune` where its three votes chose a wrong answer. Claude Code read the solutions and proposed the causes.
 
@@ -336,6 +337,21 @@ Found in a last cross-check of all files:
 - **Decision, fixed before the result:** we used Plan 1's test to choose, so the main result of the final test leaves out the 121 shared puzzles: 679 puzzles (79 seen, 200 harder, 400 unseen). The score of all 800 is reported next to it. Notebook C runs unchanged on all 800, and the 121 are left out when we calculate the score from the saved answers.
 - **Instead of:** drawing new seen puzzles. That would mean changing the test and the notebook an hour before the run.
 - **Weakness:** only 8 to 12 puzzles per seen type are left, so the seen score has a larger statistical error.
+
+## 32. Result of the final test (29 Dec)
+Notebook C opened the final test once, for "rest" and the untrained model, with up to nine votes. We report it as fixed in section 31.
+
+| Objective | One answer | Three votes | Five votes | Nine votes | Seen | Harder | Unseen |
+|---|---|---|---|---|---|---|---|
+| Untrained, 679 puzzles | 0.397 | 0.472 | 0.495 | 0.496 | 0.424 | 0.310 | 0.792 |
+| **"rest", 679 puzzles** | 0.542 | 0.596 | 0.627 | **0.655** | 0.596 | 0.525 | 0.830 |
+| Untrained, all 800 | 0.418 | 0.478 | 0.500 | 0.503 | 0.445 | 0.310 | 0.792 |
+| "rest", all 800 | 0.559 | 0.625 | 0.660 | 0.683 | 0.685 | 0.525 | 0.830 |
+
+- **Gain:** 15.9 points on the 679 puzzles (95% range 10.6 to 21.4), 18.0 on all 800 (14.0 to 22.0).
+- **Where it comes from:** harder puzzles +21.5 points, seen +17.2, unseen +3.8 (0.6 to 6.7). Three of the four unseen types were easy for the untrained model too; swapped signs rose from 36% to 51%.
+- **What did not work:** harder scheduling stayed at 20%. Harder blood relations fell from 32% to 16%; on `tune` they had risen from 17% to 27%, so with 25 and 30 puzzles this may be chance.
+- **Effect on the choice of the model:** none, as decided before. The model has the SHA-256 that was timed and submitted.
 
 ## Results
 | Date | Model | Test set | Objective | Notes |
@@ -388,3 +404,5 @@ Found in a last cross-check of all files:
 | 28 Dec | "rest_more", one answer | Plan 1's test, 1,500 | 0.576 | seen 0.660, harder 0.492, unseen 0.585 |
 | 28 Dec | "mix" of longer, rest and rest_more, three votes | tune, 960 | 0.622 | seen 0.675, harder 0.421, unseen 0.783 |
 | 28 Dec | "mix" of longer, rest and rest_more, one answer | Plan 1's test, 1,500 | 0.594 | seen 0.645, harder 0.516, unseen 0.620 |
+| 29 Dec | **"rest"**, nine votes | **final test, 679** | **0.655** | seen 0.596, harder 0.525, unseen 0.830; all 800: 0.683 |
+| 29 Dec | Qwen3-1.7B untrained, nine votes | final test, 679 | 0.496 | seen 0.424, harder 0.310, unseen 0.792; all 800: 0.503 |
