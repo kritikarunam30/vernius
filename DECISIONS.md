@@ -310,6 +310,32 @@ Otherwise "rest" is our final model.
 - **This changes section 27**, where "rest" was the last candidate. These three notebooks replace the earlier notebook 10, which would have opened the final test set for "rest" right away.
 - **Reproducibility:** training data, settings, seeds, losses and learning rates, hardware and GPU hours of the coaching and of all three versions are in `logs/` and `generated_data/`, whichever model wins.
 - **Submission:** together, by 9 pm on 29 December. No new training.
+- **Check before submitting** (section 28): `13_D_check_submission.ipynb` takes a fresh copy of the final commit and the weights from the link, installs only what the README says, and runs the organisers' command on 96 `tune` puzzles with downloads blocked. This matters because our notebooks also ran `vllm download-kernels`, which the README does not mention. We do not know yet whether the program runs as well without it.
+
+## 30. The mix misses the pass mark, so "rest" is the final model (29 Dec)
+| | `tune`, up to 3 votes | Plan 1's test, one answer | Average | Unseen, `tune` / Plan 1's test |
+|---|---|---|---|---|
+| **rest** | 0.6062 | 0.5909 | **0.5985** | 0.7812 / 0.6233 |
+| mix | 0.6217 | 0.5938 | 0.6078 | 0.7833 / 0.6200 |
+
+- **Rule of section 29:** an average of at least 0.6085 was needed. "mix" reached 0.6078, so it failed, by less than a tenth of a point. Its unseen scores were fine. We calculated the scores again from the saved answers and got the same numbers.
+- **Decision:** "rest" is submitted. The gain of the mix is 0.9 points, with a 95% range from -1.0 to +2.7, so it may be luck. We fixed the pass mark before the result for exactly this case and do not move it afterwards.
+- **What we learned:** averaging three versions was at least not worse than the best of them, without any training. With more test puzzles it might be a proven gain.
+- **Timed run of "rest":** the organisers' command on 2,000 puzzles finished in 101.1 minutes on one T4. The validator accepts the output. All puzzles got two votes and 1,750 got a third; 1,792 have an answer. As before, Kaggle did not let us cut the internet.
+- **Next:** notebook C uploads the weights of "rest" and opens the final test set, for "rest" and the untrained model.
+- **Notebooks:** A and B are in the repository as they ran. They contain an extra cell that uploads the results to a private Kaggle dataset; the experiments themselves are unchanged.
+- **Error analysis of the final model:** `report/error_sample.csv` now holds 40 wrong answers of "rest" instead of Plan 1's (section 19 describes the old sample). They were drawn at random (seed 29) from the 256 puzzles in `tune` where its three votes chose a wrong answer. Claude Code read the solutions and proposed the causes.
+
+## 31. Our tests share some puzzles, and how we report the final test (29 Dec, morning, before the final test was opened)
+Found in a last cross-check of all files:
+
+- **What is shared:** the "seen" puzzles of all our tests come from the 1,000 labelled puzzles of the starter kit (`dev.jsonl`). Plan 1's test was written separately, so nobody compared it with the other two until now. 138 of the 240 seen puzzles in `tune` and 121 of the 200 seen puzzles in `lockbox` are also in Plan 1's test. `tune` and `lockbox` share none. No harder or unseen puzzle is shared.
+- **Similar types:** grid paths are an unseen type in both `tune` and Plan 1's test. Two unseen types of `lockbox` resemble types in Plan 1's test: `balance_scale` (its `balance`) and `sign_swap` (its `symbols`). None of these types is in the training of the submitted model.
+- **Not affected:** training. We checked again that no training puzzle is in any test.
+- **Does it change the choice of the model?** No. Without the 138 shared puzzles in Plan 1's test, "rest" is 1.35 points better than "longer" (before: 1.3), and "mix" is 0.75 points better than "rest" (before: 0.9). If we leave out its grid paths too, the values are 1.3 and 0.6.
+- **Decision, fixed before the result:** we used Plan 1's test to choose, so the main result of the final test leaves out the 121 shared puzzles: 679 puzzles (79 seen, 200 harder, 400 unseen). The score of all 800 is reported next to it. Notebook C runs unchanged on all 800, and the 121 are left out when we calculate the score from the saved answers.
+- **Instead of:** drawing new seen puzzles. That would mean changing the test and the notebook an hour before the run.
+- **Weakness:** only 8 to 12 puzzles per seen type are left, so the seen score has a larger statistical error.
 
 ## Results
 | Date | Model | Test set | Objective | Notes |
@@ -360,3 +386,5 @@ Otherwise "rest" is our final model.
 | 28 Dec | "rest_more", one answer / three votes | tune, 960 | 0.568 / 0.619 | three votes: seen 0.671, harder 0.417, unseen 0.783 |
 | 28 Dec | **"rest"**, one answer | Plan 1's test, 1,500 | **0.591** | seen 0.637, harder 0.510, unseen 0.623 |
 | 28 Dec | "rest_more", one answer | Plan 1's test, 1,500 | 0.576 | seen 0.660, harder 0.492, unseen 0.585 |
+| 28 Dec | "mix" of longer, rest and rest_more, three votes | tune, 960 | 0.622 | seen 0.675, harder 0.421, unseen 0.783 |
+| 28 Dec | "mix" of longer, rest and rest_more, one answer | Plan 1's test, 1,500 | 0.594 | seen 0.645, harder 0.516, unseen 0.620 |

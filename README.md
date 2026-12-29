@@ -4,25 +4,25 @@ Submission for **Innov-AI-tion, "Small Brain, Big Reasoning"** (Elan & nVision, 
 
 A small language model (Qwen3-1.7B, limit 2.0B parameters) that solves logic and aptitude puzzles, including puzzle types it was never trained on.
 
-| Our 960 test puzzles, none of them used in training | One answer | Up to 5 votes | Up to 9 votes |
-|---|---|---|---|
-| Untrained Qwen3-1.7B | 0.389 | 0.457 | – |
-| **Our model** | **0.544** | **0.603** | **0.635** |
+| Our 960 test puzzles, none of them used in training | One answer | Up to 3 votes |
+|---|---|---|
+| Untrained Qwen3-1.7B | 0.389 | 0.427 |
+| **Our model** | **0.549** | **0.606** |
 
-Score = seen^0.3 × harder^0.3 × unseen^0.4, computed with the official scorer. We also used these 960 puzzles to choose between versions, so the scores are slightly optimistic. A second test of 800 puzzles stays closed until our last model is fixed.
+Score = seen^0.3 × harder^0.3 × unseen^0.4, computed with the official scorer. We also used these 960 puzzles to choose between versions, so the scores are slightly optimistic. A final test with four more puzzle types was opened only once, after the model was fixed. Its result is in the [report](report/report.pdf).
 
 ## The idea
 
 Training on the supplied solutions made the model better at practised puzzles (45% → 62%) and much worse at new types (38% → 20%). It copied the short style and stopped reasoning. **What matters is who writes the training solutions.** So our model learns only from solutions written by language models, in two steps:
 
 1. **Coaching.** The small model answers puzzles. A larger open model (Qwen3-4B) gives its own probabilities for every token of those answers, and the small model moves towards them. We use this change at half strength.
-2. **Training on 5,521 written solutions.** The small model wrote 3,420 of them itself (366 before and 3,054 after coaching). For the other 2,101, a program worked out the solution (1,135 from the starter kit, 966 from our generators), and Qwen3-4B rewrote it in its own words. This teaches puzzle types that the small model could not solve alone, such as directions and family relations.
+2. **Training on 6,038 written solutions.** The small model wrote 3,420 of them itself (366 before and 3,054 after coaching). For the other 2,618, a program worked out the solution (1,652 from the starter kit, 966 from our generators), and Qwen3-4B rewrote it in its own words. This teaches puzzle types that the small model could not solve alone, such as directions and family relations.
 
 In a direct comparison on the same puzzles, the rewritten solutions scored 3.3 points higher than the original wording (95% range 0.9 to 5.5).
 
 The larger model is used only in training. The submitted program runs Qwen3-1.7B alone.
 
-We first built three methods and compared them on the same puzzles: [Plan 1](plan1/README.md) (verified solutions), [Plan 2](plan2/README.md) (own correct answers) and [Plan 3](plan3/README.md) (coaching). **The submitted model, called "longer", is a further development of Plan 3.** Every later step was kept or dropped by a rule fixed before its results. The rule for the first three plans was changed once, before the deciding scores were known. All of this is in [DECISIONS.md](DECISIONS.md) (sections 5b, 15 and 21 to 27). Ablations and error analysis are in the [report](report/).
+We first built three methods and compared them on the same puzzles: [Plan 1](plan1/README.md) (verified solutions), [Plan 2](plan2/README.md) (own correct answers) and [Plan 3](plan3/README.md) (coaching). **The submitted model, called "rest", is a further development of Plan 3.** Every later step was kept or dropped by a rule fixed before its results. The rule for the first three plans was changed once, before the deciding scores were known. All of this is in [DECISIONS.md](DECISIONS.md) (sections 5b, 15 and 21 to 30). Ablations and error analysis are in the [report](report/).
 
 ## Run it
 
@@ -39,9 +39,9 @@ Download the folder `base/` with the weights and put it in `weights/`, so that `
 
 | | |
 |---|---|
-| Link (fixed version) | [FILL] |
+| Link (fixed version) | https://www.kaggle.com/datasets/kritikarunam/vernius-weights/versions/1 |
 | Parameters | 1,720,574,976 |
-| SHA-256 of `base/model.safetensors` | `23878c9050618a6d5d18634ee76573c9221099d9e77f02329acb6d18427428fb` |
+| SHA-256 of `base/model.safetensors` | `541b5a0a32741ad1fcf890bdc7da55c2a036ab9615f9e7f107850ed1dc36b88b` |
 
 Then run:
 
@@ -49,7 +49,7 @@ Then run:
 python solve.py --input test_inputs.jsonl --output-dir out/ --weights-dir weights/
 ```
 
-It writes `predictions.csv`, `generations.jsonl` and `run_info.json` to `out/`. Our timed run on 2,000 puzzles took 100.8 minutes on one Kaggle T4 (limit 120).
+It writes `predictions.csv`, `generations.jsonl` and `run_info.json` to `out/`. Our timed run on 2,000 puzzles took 101.1 minutes on one Kaggle T4 (limit 120).
 
 To try it and score the result on our tuning puzzles:
 
@@ -89,7 +89,7 @@ Everything ran on free Kaggle GPUs (T4 x2). The commands for the submitted model
 | Item | Use | Licence |
 |---|---|---|
 | [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) | starting model | Apache 2.0 |
-| [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) | coach, and writer of 2,101 rewritten solutions; training only | Apache 2.0 |
+| [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) | coach, and writer of 2,618 rewritten solutions; training only | Apache 2.0 |
 | [Qwen3-8B-AWQ](https://huggingface.co/Qwen/Qwen3-8B-AWQ) | wrote 1,057 training solutions in Plan 1; not part of the submitted model | Apache 2.0 |
 | [Noema-2B](https://huggingface.co/NoemaAI-labs/Noema-2B), [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) | compared, not submitted | Apache 2.0 |
 | [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) | compared, not submitted | LFM Open License 1.0 |

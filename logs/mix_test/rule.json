@@ -1,0 +1,10 @@
+{
+ "passed": false,
+ "average": 0.60775,
+ "pass_mark": 0.6085,
+ "unseen_change_in_points": {
+  "tune": 0.21,
+  "proxy": -0.33
+ },
+ "mix_sha256": "26255d75aac5187d727a7f0f19f5a648ec41ff4c032d5d0efc38110d93f3f30b"
+}

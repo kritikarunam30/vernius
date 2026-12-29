@@ -1,6 +1,6 @@
 # Generated training data
 
-The final model is either "rest" or "mix", the average of "longer", "rest" and "rest_more"; "longer" is the fallback. The records of all three are kept here. See `DECISIONS.md`, section 29. Everything here was written by a model and used to train our final versions. The puzzles themselves are in `plan3/data/`.
+The submitted model is "rest". Everything here was written by a model and used to train our final versions. The puzzles themselves are in `plan3/data/`.
 
 | File | Contents | Rows |
 |---|---|---|

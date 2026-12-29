@@ -23,8 +23,9 @@ Qwen3-1.7B writes its own answers. A larger open model, Qwen3-4B-Instruct-2507, 
 | `10_A_mix_test.ipynb` | about 1.5 h | none; uses only the dataset from `plan3_finish.zip` | `send_back.zip` from the output |
 | `11_B_timed_run_rest.ipynb` | about 2.5 h | the same dataset | `timed_run.zip` from the output |
 | `12_C_final_model.ipynb` | about 3.5 h for "mix", 2 h for "rest" | the same dataset; set `MODEL` in the first cell | `send_back.zip` from the output |
+| `13_D_check_submission.ipynb` | about 30 min | a fresh copy of this repository and the weights dataset from the link | `check.zip` from the output |
 
-Notebook 2 was replaced by notebooks 8, 11 and 12. Only notebook 12 opens the final test set, once, for the final model. That set must not be used to choose between models.
+Notebook 2 was replaced by notebooks 8, 11 and 12. Only notebook 12 opens the final test set, once, for the final model. That set must not be used to choose between models. Notebook 13 checks the finished submission: it follows the main README literally on a fresh copy.
 
 **To continue an interrupted run:** add the output of the interrupted version as an input and run notebook 1 again. Finished rounds and saved answers are reused.
 
@@ -32,7 +33,7 @@ Notebook 2 was replaced by notebooks 8, 11 and 12. Only notebook 12 opens the fi
 
 ## Reproduce the weights
 
-Our final versions are trained in two steps. Install `requirements.txt` and download both models at the revisions listed in `kaggle_env.py`: `STUDENT` is Qwen3-1.7B and `TUTOR` is Qwen3-4B-Instruct-2507. Then run this in the folder `plan3/`:
+The submitted model is "rest". It and its two sister versions, "longer" and "rest_more", are trained in two steps. Install `requirements.txt` and download both models at the revisions listed in `kaggle_env.py`: `STUDENT` is Qwen3-1.7B and `TUTOR` is Qwen3-4B-Instruct-2507. Then run this in the folder `plan3/`:
 
 ```bash
 # Step 1: word-by-word coaching (two GPUs). With the saved answers in place, it trains on exactly those.
@@ -46,13 +47,13 @@ for v in longer rest rest_more; do
 done
 ```
 
-Then make the weights of the version you want in `weights/base/`:
+Then make the weights in `weights/base/`:
 
 ```bash
-# "rest" (or "longer", in the same way)
+# "rest", the submitted model ("longer" works in the same way)
 python merge_lora.py --base coached/base --adapter runs/rest/adapter --scale 1 --out weights/base
 
-# "mix", the average: one third of the full change of each version (no training; not the earlier version "mix" of notebook 3)
+# "mix", tested but not submitted: one third of the full change of each version (no training; not the earlier version "mix" of notebook 3)
 python mix_lora.py --base coached/base --adapters runs/longer/adapter runs/rest/adapter runs/rest_more/adapter --out weights/base
 ```
 
